@@ -102,7 +102,7 @@ describe('CLI Commands', () => {
     assert.match(result, /Claude Code/, 'Should mention Claude Code client');
 
     // Verify paths were created in the mocked homedir (tempDir)
-    const antigravityGlobalPath = join(tempDir, '.gemini', 'antigravity', 'skills', 'clean-architecture', 'SKILL.md');
+    const antigravityGlobalPath = join(tempDir, '.gemini', 'config', 'skills', 'clean-architecture', 'SKILL.md');
     const claudeGlobalPath = join(tempDir, '.claude', 'skills', 'clean-architecture', 'SKILL.md');
     
     assert.ok(existsSync(antigravityGlobalPath), 'Skill should be installed in global antigravity path');
@@ -111,7 +111,7 @@ describe('CLI Commands', () => {
 
   it('update command should check and update globally installed skills', () => {
     // Overwrite the SKILL.md of one of the globally installed skills in the sandbox
-    const skillPath = join(tempDir, '.gemini', 'antigravity', 'skills', 'clean-architecture', 'SKILL.md');
+    const skillPath = join(tempDir, '.gemini', 'config', 'skills', 'clean-architecture', 'SKILL.md');
     const content = readFileSync(skillPath, 'utf8');
     
     try {

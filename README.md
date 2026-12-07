@@ -197,7 +197,11 @@ npx github:fabioferreccio/antigravity-skills install backend-architect clean-arc
 #### 2. 🔍 Full Code Review & Architecture Suite
 Installs the complete review ecosystem with deep module auditing, security, database, and visual PR craft:
 ```bash
+# Antigravity (Global)
 npx github:fabioferreccio/antigravity-skills install code-review codebase-design clean-architecture dba-agent security-engineer qa-engineer pr-craftsman --global
+
+# Claude Code (Global)
+npx github:fabioferreccio/antigravity-skills install code-review codebase-design clean-architecture dba-agent security-engineer qa-engineer pr-craftsman --claude --global
 ```
 
 #### 3. 🛡️ Autonomous Quality & Production Gate
@@ -225,7 +229,6 @@ npx github:fabioferreccio/antigravity-skills install local-ai-orchestrator apply
 ```
 
 > 💡 **This registry grows with contributions.** See [Creating Skills](#-creating-skills) to add yours.
-
 ---
 
 ## 🛠️ Creating Skills
