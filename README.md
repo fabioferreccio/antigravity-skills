@@ -125,6 +125,7 @@ Additionally, the CLI automatically injects a `postinstall` script pointing to t
 |---|---|---|---|
 | `ai-onboarding` | 1.0.0 | Supreme autonomous skill that analyzes any repository and generates all AI initialization files for 7+ tools (Antigravity, Claude Code, Cursor, Copilot, Windsurf, Aider, Gemini) | onboarding, multi-tool, ai-config, bootstrap |
 | `apply-structural-patch` | 1.0.0 | Apply surgical code changes using unified Git patch format to drastically reduce output tokens and speed up file modifications | patch, git, token-optimization, surgical-edit |
+| `backend-architect` | 1.1.0 | Supreme Backend Architecture & Engineering Skill (NestJS, Clean Arch, DDD, 1-by-1 Adaptive Discovery, Conflict-Free Multi-Agent Layer Waves, Pure Unit & Testcontainers Integration Tests, Redis Cache/BullMQ, OTel/Pino Observability, LGPD/GDPR/PCI DSS, Monorepos, CVE Audits) | backend, nestjs, clean-architecture, ddd, redis, opentelemetry, security |
 | `bug-hunter` | 1.2.0 | Supreme autonomous skill that performs a comprehensive, multi-agent codebase sweep to identify concrete bugs with adversarial verification | auditing, bug-hunting, multi-agent, adversarial-review |
 | `clean-architecture` | 1.2.0 | Expert cognitive system for designing and refactoring systems using Clean Architecture, SOLID, DDD, CQRS, and comprehensive contracts catalog | architecture, clean-code, ddd, cqrs |
 | `codebase-design` | 1.0.0 | Supreme software design skill based on John Ousterhout's Philosophy of Software Design — identifies deep modules, collapses shallow abstractions, eliminates classitis, and finds high-leverage architectural seams | architecture, software-design, deep-modules, refactoring |
@@ -137,17 +138,18 @@ Additionally, the CLI automatically injects a `postinstall` script pointing to t
 | `local-ai-orchestrator` | 1.0.0 | A unified TypeScript orchestrator that exposes hyper-optimized local AI tools with strict JSON Schemas and async execution wrappers compatible with Ollama, Claude, and Antigravity | orchestrator, typescript, ollama, mcp, local-ai |
 | `migration-reviewer` | 1.1.0 | Migration Reviewer Agent that analyzes migrations (Knex, Prisma, SQL, etc.), evaluates reversibility doors, and generates Slack-ready approval reports | migration, dba, approval, slack |
 | `pr-craftsman` | 1.0.0 | Supreme Pull Request engineering skill that analyzes changesets, calculates blast radius, classifies One-Way vs. Two-Way Doors, and renders Mermaid visual diagrams | pull-request, blast-radius, one-way-door, mermaid |
-| `product-manager` | 1.0.0 | Guides product discovery, prioritization, and strategy as a Senior Product Manager Agent | product-management, strategy, prd |
-| `prompt-engineering` | 1.0.0 | Elite system for designing, auditing, and optimizing high-performance prompt architectures | prompts, optimization, llm |
+| `product-manager` | 1.1.0 | Senior Product Manager Agent with silent codebase feasibility reconnaissance, 1-by-1 stakeholder interviews, RICE/WSJF/Kano prioritization, and conflict-free Multi-Agent Engineering Handoff Packs | product-management, strategy, prd, multi-agent-handoff |
+| `prompt-engineering` | 1.1.0 | Elite system for designing, auditing, and optimizing single-LLM and Multi-Agent Orchestration Prompt Packs via 1-by-1 decision-tree discovery and strict I/O contracts | prompts, optimization, multi-agent, llm |
 | `qa-engineer` | 1.1.0 | QA Engineer Agent specialized in defect prevention, anti-tautological test checks, and destructive testing | qa, testing, edge-cases, automation |
 | `quality-gate` | 1.2.0 | Unforgiving polyglot Quality Gate with project indexing, ruthless review, OWASP security audit, adversarial verification, and automated test infrastructure | quality-assurance, release-gate, security-audit, test-automation |
 | `query-homelab-state` | 1.0.0 | Query the health, CPU/RAM, and logs of containers in Docker or Kubernetes to debug infrastructure autonomously | devops, monitoring, docker, kubernetes, sre |
 | `read-file-chunked` | 1.0.0 | Reads large files in specific chunks with pagination, providing exact lines to prevent context window overflow | context-optimization, file-reading, pagination |
 | `repository-maintainer` | 1.0.0 | AI-powered repository governance, auditing, and quality enforcement | governance, validation |
 | `retrospective-agent` | 1.0.0 | Autonomous compound learning and institutional memory engine that audits AI coding sessions, PR review outcomes, and git history to update coding-standards.md and AGENTS.md while pruning obsolete rules | retrospective, compound-learning, governance, prompt-engineering |
+| `scope-architect` | 1.0.0 | Autonomous decision-tree client interviewer, zero-ambiguity scope locker, and multi-agent execution planner & orchestrator — interviews 1-by-1 with recommendations, compiles full step/agent/wave plans, and coordinates checkpointed delivery with zero external skill dependencies | scoping, discovery-interview, planning, multi-agent, requirements-engineering, orchestration |
 | `security-engineer` | 1.0.0 | Security Engineer Agent specialized in Security by Design and defense in depth | security, appsec, threat-modeling |
 | `skill-creator` | 2.0.0 | Guided skill scaffolding with modular architecture and internal agentic reasoning | scaffolding, meta-skill |
-| `spec-driven-development` | 1.1.0 | Guide the team through SDD workflow with Specs, Plans, Tasks, Active Review, and retrospective loop | sdd, specification, architecture |
+| `spec-driven-development` | 1.2.0 | Guides the team through an 8-stage SDD workflow with silent repo recon, 1-by-1 decision-tree discovery, Specs, Conflict-Free Multi-Agent Wave Plans, Tasks, Active Review, and retrospective loop | sdd, specification, discovery-interview, multi-agent, architecture |
 | `staff-engineer` | 1.0.0 | Staff Engineer Agent for cross-functional engineering diagnosis, redundancy elimination, and DORA analysis | staff-engineer, refactoring, dora |
 | `frontend-architect` | 1.1.0 | Supreme Front-End Architecture & Component Engineering Skill (Atomic, Compound, Headless, State, Monorepos, A11y/WCAG 2.2, TDD/Triple AAA, Mobile DS, Yuno SDK) | frontend, react, typescript, component-architecture, ux, accessibility, monorepo, performance, mobile-design-system, yuno-sdk |
 | `image-media-engine` | 1.1.0 | Supreme Image Processing, Color Engineering, AI Generation, Branding Identity Systems, Retouching, Print Preflight, Web Optimization, High-Precision Vectorization, Automated 300 DPI PDF Brandbook Export, Sub-Agent Orchestration, Persistent Project Memory, State Locking (`/frontend-architect` Synergy) | image-processing, color-engineering, branding-identity, brandbook, vectorization, pdf-exporter, state-locking, subagent-orchestration, persistent-memory |
@@ -167,9 +169,11 @@ However, high-order cognitive skills feature **dynamic delegation hooks**: when 
 
 | Core Skill | Role | Recommended Companion Skills | Status | What it Unlocks |
 |---|---|---|---|---|
+| **`backend-architect`** | Backend Engineering | `clean-architecture`<br>`codebase-design`<br>`dba-agent`<br>`migration-reviewer`<br>`qa-engineer`<br>`ai-onboarding`<br>`quality-gate` | **Optional** *(Highly Recommended)* | Clean Architecture layers, deep module leverage, database query tuning, migration lock safety, AI context bootstrapping, CVE auditing, and step-by-step test verification. |
 | **`code-review`** | Code Review & Audit | `codebase-design`<br>`clean-architecture`<br>`dba-agent`<br>`security-engineer`<br>`qa-engineer`<br>`pr-craftsman` | **Optional** *(Highly Recommended)* | Deep module analysis, anti-overengineering audit, SQL/migration checks, OWASP threat modeling, anti-tautological test checks, and visual Mermaid PR diagrams. |
 | **`quality-gate`** | Production Gatekeeper | `code-review`<br>`bug-hunter`<br>`security-engineer`<br>`qa-engineer`<br>`execute-in-sandbox` | **Optional** *(Highly Recommended)* | End-to-end ruthless release auditing, adversarial bug verification, automated docker test execution, and strict coverage gating. |
 | **`spec-driven-development`** | Autonomous Delivery | `pr-craftsman`<br>`retrospective-agent` | **Optional** *(Recommended)* | Automated high-signal PR generation from specs, post-session retrospective learning, and institutional rule pruning. |
+| **`scope-architect`** | Autonomous Scoping & Multi-Agent Planning | *100% Standalone* *(Zero Dependencies)* | **Self-Contained** | Native 1-by-1 decision-tree client interview, Zero-Ambiguity Scope Contract (`*-scope.md`), conflict-free Multi-Agent Wave Plan (`*-plan.md` + approval artifact), and checkpointed delivery. |
 | **`migration-reviewer`** | Migration Auditor | `dba-agent` | **Optional** *(Recommended)* | DBA-grade query analysis, lock risk mitigation, table-rewrite detection, and Slack-ready rollback plans. |
 | **`frontend-architect`** | Component Architect | `image-media-engine`<br>`ux-specialist` | **Optional** *(Recommended)* | Automated high-precision vectorization, 300 DPI brandbook generation, WCAG 2.2 accessibility, and design system token alignment. |
 | **`web-pentest-agent`** | Web Penetration Testing | `security-engineer`<br>`prompt-engineering`<br>`quality-gate` | **Optional** *(Recommended)* | Deep OWASP verification, adversarial exploit refutation, CVSS v3.1 scoring, and executive HTML/PDF report synthesis. |
@@ -180,32 +184,36 @@ However, high-order cognitive skills feature **dynamic delegation hooks**: when 
 
 Install complete, pre-configured skill suites with a single command:
 
-#### 1. 🔍 Full Code Review & Architecture Suite
+#### 1. 🏗️ Enterprise Backend & Data Engineering Suite
+Installs the complete NestJS, Clean Architecture, and database architecture stack:
+```bash
+# Antigravity (Global)
+npx github:fabioferreccio/antigravity-skills install backend-architect clean-architecture codebase-design dba-agent migration-reviewer --global
+
+# Claude Code (Global)
+npx github:fabioferreccio/antigravity-skills install backend-architect clean-architecture codebase-design dba-agent migration-reviewer --claude --global
+```
+
+#### 2. 🔍 Full Code Review & Architecture Suite
 Installs the complete review ecosystem with deep module auditing, security, database, and visual PR craft:
 ```bash
-# Antigravity (Workspace)
-npx github:fabioferreccio/antigravity-skills install code-review codebase-design clean-architecture dba-agent security-engineer qa-engineer pr-craftsman
+# Antigravity (Global)
+npx github:fabioferreccio/antigravity-skills install code-review codebase-design clean-architecture dba-agent security-engineer qa-engineer pr-craftsman --global
 
 # Claude Code (Global)
 npx github:fabioferreccio/antigravity-skills install code-review codebase-design clean-architecture dba-agent security-engineer qa-engineer pr-craftsman --claude --global
 ```
 
-#### 2. 🛡️ Autonomous Quality & Production Gate
+#### 3. 🛡️ Autonomous Quality & Production Gate
 Installs the full testing and defect-prevention stack:
 ```bash
 npx github:fabioferreccio/antigravity-skills install quality-gate bug-hunter security-engineer qa-engineer execute-in-sandbox --global
 ```
 
-#### 3. 📋 Spec-Driven Delivery & Team Memory
-Installs the structured specification, PR craftsmanship, and compound learning loop:
+#### 4. 📋 Spec-Driven Delivery & Team Memory
+Installs the autonomous client scoping, structured specification, PR craftsmanship, and compound learning loop:
 ```bash
-npx github:fabioferreccio/antigravity-skills install spec-driven-development pr-craftsman retrospective-agent --global
-```
-
-#### 4. 🗄️ Database & Backend Performance Suite
-Installs the complete data-layer architecture and migration review toolkit:
-```bash
-npx github:fabioferreccio/antigravity-skills install clean-architecture codebase-design dba-agent migration-reviewer --global
+npx github:fabioferreccio/antigravity-skills install scope-architect spec-driven-development pr-craftsman retrospective-agent --global
 ```
 
 #### 5. 🎨 Frontend Architecture & Design System Suite
@@ -220,6 +228,7 @@ Installs token-saving tools for offline or local AI workflows (Ollama, Claude, A
 npx github:fabioferreccio/antigravity-skills install local-ai-orchestrator apply-structural-patch explore-codebase-ast read-file-chunked execute-in-sandbox --global
 ```
 
+> 💡 **This registry grows with contributions.** See [Creating Skills](#-creating-skills) to add yours.
 ---
 
 ## 🛠️ Creating Skills

@@ -2,7 +2,7 @@
 
 eval_suite:
   skill_name: product-manager
-  version: 1.0.0
+  version: 1.1.0
 
   primary_tests:
     - id: "test-001"

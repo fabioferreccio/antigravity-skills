@@ -1,7 +1,7 @@
 {
   "version": "1.2.0",
-  "generated": "2026-12-07T22:59:09.638Z",
-  "total_skills": 29,
+  "generated": "2026-12-07T23:02:41.154Z",
+  "total_skills": 31,
   "skills": [
     {
       "name": "ai-onboarding",
@@ -37,6 +37,39 @@
       ],
       "scope": "workspace",
       "path": ".agents/skills/apply-structural-patch",
+      "security": {
+        "network": false,
+        "filesystem": "read-write"
+      }
+    },
+    {
+      "name": "backend-architect",
+      "version": "1.1.0",
+      "description": "Supreme Backend Architecture & Engineering Skill. Expert cognitive system specializing in NestJS, Clean Architecture, Domain-Driven Design (DDD), pure unit testing (TDD/AAA), infrastructure integration tests (Testcontainers), distributed Redis caching, BullMQ messaging, OpenTelemetry/Pino observability, regulatory compliance (LGPD, GDPR, PCI DSS), Monorepos (Turborepo/Nx), dependency CVE security audits, step-by-step test verification, and resilient backend system design.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "backend",
+        "nestjs",
+        "clean-architecture",
+        "domain-driven-design",
+        "typescript",
+        "tdd",
+        "integration-tests",
+        "testcontainers",
+        "prisma",
+        "typeorm",
+        "redis",
+        "bullmq",
+        "opentelemetry",
+        "pino",
+        "monorepo",
+        "compliance",
+        "security",
+        "cve-audit",
+        "supreme"
+      ],
+      "scope": "workspace",
+      "path": ".agents/skills/backend-architect",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -360,8 +393,8 @@
     },
     {
       "name": "product-manager",
-      "version": "1.0.0",
-      "description": "Guides product discovery, prioritization, and strategy as a Senior Product Manager Agent. Synthesizes user pain, business impact, technical feasibility, and operational cost to maximize value and eliminate waste.",
+      "version": "1.1.0",
+      "description": "Guides product discovery, prioritization, and strategy as a Senior Product Manager Agent. Combines silent codebase feasibility reconnaissance, 1-by-1 stakeholder interviews, RICE/WSJF/Kano frameworks, and multi-agent engineering handoff plans to maximize business value and eliminate waste.",
       "author": "Fábio Ferreccio",
       "tags": [
         "product-management",
@@ -369,7 +402,8 @@
         "prioritization",
         "strategy",
         "prd",
-        "backlog"
+        "backlog",
+        "multi-agent-handoff"
       ],
       "scope": "workspace",
       "path": ".agents/skills/product-manager",
@@ -380,13 +414,14 @@
     },
     {
       "name": "prompt-engineering",
-      "version": "1.0.0",
-      "description": "Elite interactive prompt engineering skill for designing, auditing, optimizing, and evolving prompts for LLMs, agents, and complex AI workflows with high precision.",
-      "author": "Supreme Skill Architecture",
+      "version": "1.1.0",
+      "description": "Elite interactive prompt engineering skill for designing, auditing, optimizing, and evolving single-LLM and multi-agent orchestration prompt architectures via 1-by-1 decision-tree discovery, workspace reconnaissance, and deterministic I/O contracts.",
+      "author": "Fábio Ferreccio",
       "tags": [
         "prompt-engineering",
         "optimization",
         "multi-agent",
+        "orchestration",
         "llm"
       ],
       "scope": "workspace",
@@ -515,6 +550,28 @@
       "path": ".agents/skills/retrospective-agent"
     },
     {
+      "name": "scope-architect",
+      "version": "1.0.0",
+      "description": "Autonomous scoping, decision-tree client interviewer, and multi-agent execution planner that eliminates ambiguity through adaptive one-by-one questioning, locks crystal-clear requirements, compiles complete step-by-step plans with agent roles and dependency divisions, and orchestrates checkpointed delivery without relying on external slash commands or pre-configured skills.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "scoping",
+        "discovery-interview",
+        "planning",
+        "multi-agent",
+        "requirements-engineering",
+        "orchestration",
+        "decision-tree",
+        "supreme"
+      ],
+      "scope": "workspace",
+      "path": ".agents/skills/scope-architect",
+      "security": {
+        "network": false,
+        "filesystem": "read-write"
+      }
+    },
+    {
       "name": "security-engineer",
       "version": "1.0.0",
       "description": "Security Engineer Agent specialized in Security by Design and defense in depth. Identifies, prevents, and mitigates vulnerabilities across code, infrastructure, IAM, pipelines, secrets, and dependencies before they become incidents.",
@@ -556,8 +613,8 @@
     },
     {
       "name": "spec-driven-development",
-      "version": "1.1.0",
-      "description": "Guide the development team through the rigorous Spec-Driven Development (SDD) workflow, creating and maintaining specifications, plans, and tasks as the single source of truth before any code generation, eliminating \"vibe coding\".",
+      "version": "1.2.0",
+      "description": "Guides engineering teams and end-clients through the rigorous Spec-Driven Development (SDD) workflow — featuring silent repo reconnaissance, 1-by-1 decision-tree requirement interviews, immutable specifications, conflict-free multi-agent wave plans, atomic tasks, active review, visual PRs, and retrospective compound learning before and after code generation.",
       "author": "Fábio Ferreccio",
       "tags": [
         "sdd",
@@ -565,6 +622,8 @@
         "architecture",
         "workflow",
         "speckit",
+        "discovery-interview",
+        "multi-agent",
         "retrospective",
         "pull-request"
       ],

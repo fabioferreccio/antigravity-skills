@@ -13,7 +13,7 @@
     "validate:frontmatter": "node scripts/validate.js --frontmatter",
     "validate:catalog": "node scripts/validate.js --catalog",
     "catalog:sync": "node scripts/sync-catalog.js",
-    "test": "node --test tests/",
+    "test": "node --test tests/cli.test.js tests/repository.test.js",
     "lint": "node scripts/validate.js --all",
     "doctor": "node cli/commands/doctor.js",
     "ci:local": "bash scripts/ci-local.sh",
@@ -52,11 +52,11 @@
     "LICENSE"
   ],
   "dependencies": {
-    "commander": "^15.0.0"
+    "commander": "^15.1.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.0.2",
-    "@commitlint/config-conventional": "^21.2.0",
-    "yaml": "^2.9.0"
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "yaml": "^2.9.1"
   }
 }
