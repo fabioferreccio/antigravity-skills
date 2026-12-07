@@ -1,7 +1,7 @@
 {
   "version": "1.2.0",
-  "generated": "2026-10-09T11:30:18.096Z",
-  "total_skills": 30,
+  "generated": "2026-12-07T22:45:38.162Z",
+  "total_skills": 31,
   "skills": [
     {
       "name": "ai-onboarding",
@@ -546,6 +546,28 @@
       ],
       "scope": "workspace",
       "path": ".agents/skills/retrospective-agent"
+    },
+    {
+      "name": "scope-architect",
+      "version": "1.0.0",
+      "description": "Autonomous scoping, decision-tree client interviewer, and multi-agent execution planner that eliminates ambiguity through adaptive one-by-one questioning, locks crystal-clear requirements, compiles complete step-by-step plans with agent roles and dependency divisions, and orchestrates checkpointed delivery without relying on external slash commands or pre-configured skills.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "scoping",
+        "discovery-interview",
+        "planning",
+        "multi-agent",
+        "requirements-engineering",
+        "orchestration",
+        "decision-tree",
+        "supreme"
+      ],
+      "scope": "workspace",
+      "path": ".agents/skills/scope-architect",
+      "security": {
+        "network": false,
+        "filesystem": "read-write"
+      }
     },
     {
       "name": "security-engineer",

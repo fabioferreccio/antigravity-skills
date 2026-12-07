@@ -1,0 +1,100 @@
+# Decision Branches & Heuristics Knowledge Graph
+# Native decision-tree engine for scope-architect (zero external dependencies)
+
+interview_traversal:
+  max_questions_per_turn: 1
+  final_confirmation_max_bundled: 2
+  mandatory_recommended_prefix: "(Recommended)"
+  recon_first_rule: "Never ask the user a fact discoverable from workspace files, schemas, package manifests, or git history."
+
+root_decision_tree:
+  - branch_id: B1_OBJECTIVE_AND_ACTORS
+    priority: 1
+    parent: null
+    probes:
+      business_mode: "Quem vai usar essa funcionalidade e qual resultado principal ela precisa entregar no dia a dia?"
+      technical_mode: "Qual o objetivo primário, atores/roles autorizados e SLA esperado deste fluxo?"
+    unlocks_children:
+      - B2_CORE_WORKFLOW_AND_RULES
+      - B3_PERMISSIONS_AND_BOUNDARIES
+
+  - branch_id: B2_CORE_WORKFLOW_AND_RULES
+    priority: 2
+    parent: B1_OBJECTIVE_AND_ACTORS
+    probes:
+      business_mode: "Qual é a regra de negócio principal para aprovar, calcular ou concluir essa ação?"
+      technical_mode: "Quais invariantes de domínio, transições de estado e contratos de entrada/saída governam o fluxo?"
+    unlocks_children:
+      - B4_EDGE_CASES_AND_FAILURES
+      - B5_DATA_AND_LEGACY_IMPACT
+
+  - branch_id: B3_PERMISSIONS_AND_BOUNDARIES
+    priority: 3
+    parent: B1_OBJECTIVE_AND_ACTORS
+    probes:
+      business_mode: "Quem pode executar, visualizar ou reverter essa ação, e existe algum limite ou alçada?"
+      technical_mode: "Quais políticas RBAC/ABAC, isolamento multi-tenant e rate limits se aplicam?"
+    unlocks_children:
+      - B6_NON_GOALS_AND_ROLLOUT
+
+  - branch_id: B4_EDGE_CASES_AND_FAILURES
+    priority: 4
+    parent: B2_CORE_WORKFLOW_AND_RULES
+    probes:
+      business_mode: "Se ocorrer falha externa, tentativa duplicada ou cancelamento no meio do caminho, o que o cliente deve ver e o que deve acontecer nos bastidores?"
+      technical_mode: "Qual a estratégia de idempotência, concorrência, retry/DLQ e compensação em falha parcial?"
+    unlocks_children:
+      - B6_NON_GOALS_AND_ROLLOUT
+
+  - branch_id: B5_DATA_AND_LEGACY_IMPACT
+    priority: 5
+    parent: B2_CORE_WORKFLOW_AND_RULES
+    condition: "Only ask if existing data, production records, or external integrations are affected"
+    probes:
+      business_mode: "Como os cadastros/pedidos que já existem hoje no sistema devem se comportar com essa novidade?"
+      technical_mode: "Qual a política de backfill/migração para registros legados e compatibilidade retroativa?"
+    unlocks_children:
+      - B6_NON_GOALS_AND_ROLLOUT
+
+  - branch_id: B6_NON_GOALS_AND_ROLLOUT
+    priority: 6
+    parent: B2_CORE_WORKFLOW_AND_RULES
+    probes:
+      business_mode: "Para entregarmos com foco total e zero erro agora, o que fica explicitamente fora desta primeira entrega?"
+      technical_mode: "Quais non-goals travam o escopo desta entrega e há necessidade de feature flag/rollout gradual?"
+    unlocks_children: []
+
+zero_ambiguity_stop_conditions:
+  required_pillars:
+    - objective_and_value_defined
+    - actors_and_permissions_locked
+    - happy_path_deterministic
+    - edge_and_failure_modes_specified
+    - data_and_legacy_behavior_resolved
+    - explicit_non_goals_declared
+    - measurable_acceptance_criteria_derived
+  halt_interview_when: "All 7 pillars are resolved via Phase 0 Recon + Phase 1 Answers"
+
+door_reversibility_classification:
+  one_way_door_signals:
+    - destructive_database_migration
+    - public_api_breaking_change
+    - authentication_or_billing_ledger_mutation
+    - cross_service_event_contract_change
+    - irreversible_data_deletion_or_pii_exposure_surface
+  two_way_door_signals:
+    - additive_feature_behind_route_or_flag
+    - isolated_ui_component_or_internal_refactor
+    - additive_nullable_column_or_new_table_with_zero_legacy_mutation
+
+agent_wave_heuristics:
+  wave_1_foundation:
+    purpose: "Lock shared types, domain entities, DB schema, and API contracts first"
+    parallelizable: false
+  wave_2_implementation:
+    purpose: "Fan out independent domain/API/UI builders over disjoint file globs"
+    parallelizable: true
+    invariant: "intersection(write_globs_agent_a, write_globs_agent_b) == empty"
+  wave_3_verification:
+    purpose: "Wire integration seams and run adversarial QA against all AC-* items"
+    parallelizable: false

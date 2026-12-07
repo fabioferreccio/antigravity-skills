@@ -8,7 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **New Supreme Skill**:
+- **New Supreme Skills**:
+  - `scope-architect` (v1.0.0) — Autonomous scoping, decision-tree client interviewer, and multi-agent execution planner & orchestrator. Performs silent Phase 0 codebase reconnaissance, adaptive 1-by-1 questioning (bridging non-technical end-clients and technical leads with `(Recommended)` options), locks deterministic Zero-Ambiguity Scope Contracts (`docs/plans/<slug>-scope.md`), compiles Master Multi-Agent Execution Plans (`docs/plans/<slug>-plan.md` + interactive session plan artifact) with conflict-free parallel wave file boundaries, Mermaid architecture diagrams, and One-Way/Two-Way Door risk classification, and orchestrates checkpointed step-by-step delivery with zero reliance on external slash commands or pre-configured skills.
   - `backend-architect` (v1.0.0) — Supreme Backend Architecture & Engineering Skill. Expert cognitive system specializing in NestJS, Clean Architecture, Domain-Driven Design (DDD), pure unit testing without framework overhead, integration tests with Testcontainers, decoupled Inversion of Control via Symbol injection tokens, distributed reliability patterns (Transactional Outbox, Result Pattern, Idempotency), Redis caching & BullMQ queues with DLQ, end-to-end OpenTelemetry & Pino observability with universal data masking (LGPD, GDPR, PCI DSS), high availability (Terminus health, graceful shutdown, Redis-backed Throttler), Monorepos (Turborepo/Nx change-based deploy, dependency-cruiser), AI context awareness with `ai-onboarding` delegation, and strict plan-first interactive user validation.
 - **Skill Ecosystems, Dependency Synergy & Bundles in README**: Comprehensive documentation of skill relationships, companion delegation, and one-liner bundled installation commands for enterprise engineering suites.
 

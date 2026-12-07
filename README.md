@@ -146,6 +146,7 @@ Additionally, the CLI automatically injects a `postinstall` script pointing to t
 | `read-file-chunked` | 1.0.0 | Reads large files in specific chunks with pagination, providing exact lines to prevent context window overflow | context-optimization, file-reading, pagination |
 | `repository-maintainer` | 1.0.0 | AI-powered repository governance, auditing, and quality enforcement | governance, validation |
 | `retrospective-agent` | 1.0.0 | Autonomous compound learning and institutional memory engine that audits AI coding sessions, PR review outcomes, and git history to update coding-standards.md and AGENTS.md while pruning obsolete rules | retrospective, compound-learning, governance, prompt-engineering |
+| `scope-architect` | 1.0.0 | Autonomous decision-tree client interviewer, zero-ambiguity scope locker, and multi-agent execution planner & orchestrator — interviews 1-by-1 with recommendations, compiles full step/agent/wave plans, and coordinates checkpointed delivery with zero external skill dependencies | scoping, discovery-interview, planning, multi-agent, requirements-engineering, orchestration |
 | `security-engineer` | 1.0.0 | Security Engineer Agent specialized in Security by Design and defense in depth | security, appsec, threat-modeling |
 | `skill-creator` | 2.0.0 | Guided skill scaffolding with modular architecture and internal agentic reasoning | scaffolding, meta-skill |
 | `spec-driven-development` | 1.1.0 | Guide the team through SDD workflow with Specs, Plans, Tasks, Active Review, and retrospective loop | sdd, specification, architecture |
@@ -172,6 +173,7 @@ However, high-order cognitive skills feature **dynamic delegation hooks**: when 
 | **`code-review`** | Code Review & Audit | `codebase-design`<br>`clean-architecture`<br>`dba-agent`<br>`security-engineer`<br>`qa-engineer`<br>`pr-craftsman` | **Optional** *(Highly Recommended)* | Deep module analysis, anti-overengineering audit, SQL/migration checks, OWASP threat modeling, anti-tautological test checks, and visual Mermaid PR diagrams. |
 | **`quality-gate`** | Production Gatekeeper | `code-review`<br>`bug-hunter`<br>`security-engineer`<br>`qa-engineer`<br>`execute-in-sandbox` | **Optional** *(Highly Recommended)* | End-to-end ruthless release auditing, adversarial bug verification, automated docker test execution, and strict coverage gating. |
 | **`spec-driven-development`** | Autonomous Delivery | `pr-craftsman`<br>`retrospective-agent` | **Optional** *(Recommended)* | Automated high-signal PR generation from specs, post-session retrospective learning, and institutional rule pruning. |
+| **`scope-architect`** | Autonomous Scoping & Multi-Agent Planning | *100% Standalone* *(Zero Dependencies)* | **Self-Contained** | Native 1-by-1 decision-tree client interview, Zero-Ambiguity Scope Contract (`*-scope.md`), conflict-free Multi-Agent Wave Plan (`*-plan.md` + approval artifact), and checkpointed delivery. |
 | **`migration-reviewer`** | Migration Auditor | `dba-agent` | **Optional** *(Recommended)* | DBA-grade query analysis, lock risk mitigation, table-rewrite detection, and Slack-ready rollback plans. |
 | **`frontend-architect`** | Component Architect | `image-media-engine`<br>`ux-specialist` | **Optional** *(Recommended)* | Automated high-precision vectorization, 300 DPI brandbook generation, WCAG 2.2 accessibility, and design system token alignment. |
 | **`web-pentest-agent`** | Web Penetration Testing | `security-engineer`<br>`prompt-engineering`<br>`quality-gate` | **Optional** *(Recommended)* | Deep OWASP verification, adversarial exploit refutation, CVSS v3.1 scoring, and executive HTML/PDF report synthesis. |
@@ -205,9 +207,9 @@ npx github:fabioferreccio/antigravity-skills install quality-gate bug-hunter sec
 ```
 
 #### 4. 📋 Spec-Driven Delivery & Team Memory
-Installs the structured specification, PR craftsmanship, and compound learning loop:
+Installs the autonomous client scoping, structured specification, PR craftsmanship, and compound learning loop:
 ```bash
-npx github:fabioferreccio/antigravity-skills install spec-driven-development pr-craftsman retrospective-agent --global
+npx github:fabioferreccio/antigravity-skills install scope-architect spec-driven-development pr-craftsman retrospective-agent --global
 ```
 
 #### 5. 🎨 Frontend Architecture & Design System Suite
