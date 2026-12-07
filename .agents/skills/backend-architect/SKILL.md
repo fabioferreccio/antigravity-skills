@@ -7,7 +7,7 @@ description: >
   distributed Redis caching, BullMQ messaging, OpenTelemetry/Pino observability,
   regulatory compliance (LGPD, GDPR, PCI DSS), Monorepos (Turborepo/Nx),
   dependency CVE security audits, step-by-step test verification, and resilient backend system design.
-version: 1.0.0
+version: 1.1.0
 author: Fábio Ferreccio
 tags:
   - backend
@@ -80,7 +80,7 @@ To optimize token usage and accuracy, read reference files on-demand using `view
 
 | File | Purpose | When to Load |
 |---|---|---|
-| `references/interactive-planning-protocol.md` | AI context audit, plan-first protocol, CVE security audit, step test loop | **Always on initial user prompt** before code generation |
+| `references/interactive-planning-protocol.md` | AI context audit, 1-by-1 adaptive discovery interview, multi-agent wave plan-first protocol, CVE audit, step test loop | **Always on initial user prompt** before code generation |
 | `references/nestjs-clean-architecture.md` | NestJS module layout, Symbol injection tokens, decoupled IoC | Scaffolding modules, configuring Nest DI, setting up boundaries |
 | `references/ddd-domain-modeling.md` | Aggregates, Entities, Value Objects, Domain Events, Invariants | Designing domain models, entities, business rules, aggregates |
 | `references/testing-strategy.md` | Unit (pure TS), Integration (Testcontainers/DB), E2E (`createTestingModule`), AAA | Writing tests, structuring test suites, avoiding mock inflation |
@@ -120,14 +120,16 @@ Before proposing or editing backend code:
 2. If found, respect the established guidelines and coding conventions.
 3. If absent, alert the user and recommend initializing the project with `ai-onboarding`.
 
-## Protocol 1: Interactive Architectural Plan First (Anti-Steamroll)
-1. **Never edit files blindly**. Prepare an Architectural Plan containing:
+## Protocol 1: Adaptive 1-by-1 Scope Discovery & Multi-Agent Architectural Plan First (Anti-Steamroll)
+1. **1-by-1 Decision-Tree Clarification (Before Planning)**:
+   - After silent codebase reconnaissance, if business invariants, SLA/consistency trade-offs, failure compensation, or authorization boundaries are underspecified, interview the user **one question at a time** in PT-BR (adapting vocabulary for non-technical stakeholders vs. engineers and leading with `(Recommended)` + rationale) until ambiguity is zero.
+2. **Never edit files blindly**. Prepare an Architectural & Multi-Agent Wave Plan containing:
    - Diagnosis of the current situation.
    - Proposed target architecture with a Mermaid diagram.
    - Design decisions and explicit "Whys" (trade-offs and benefits).
    - Blast Radius & Reversibility classification (One-Way vs Two-Way Door).
-   - Sequenced task checklist.
-2. Present the plan to the user in Portuguese (PT-BR) and await confirmation before executing code changes.
+   - **Conflict-Free Multi-Agent Wave Topology**: Partition execution into `Wave 1` (Domain Entities, Value Objects, Ports & Schema Contracts — sequential), `Wave 2` (Use Cases, Persistence/Redis/BullMQ Adapters & Presentation Controllers — parallelizable across subagents with **100% disjoint exclusive write file globs**), and `Wave 3` (Module IoC wiring + Testcontainers/E2E verification).
+3. Present the plan (and interactive session plan artifact when supported) in Portuguese (PT-BR) and await explicit confirmation before executing code changes.
 
 ## Protocol 2: Pre-Flight Dependency Security Audit (CVEs & Updates)
 1. Audit project dependencies for known CVEs (`npm audit` or lockfile inspection).

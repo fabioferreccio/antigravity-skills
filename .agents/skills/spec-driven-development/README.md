@@ -1,31 +1,51 @@
 # Spec-Driven Development (SDD) Skill
 
-This skill implements the methodological rigor of Spec-Driven Development in your workspace, enforcing the separation between intention ("The What") and technical implementation ("The How").
+> **Version**: 1.2.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
 
-Inspired by the GitHub Spec Kit and technical articles on eliminating "vibe coding", this skill acts as an orchestrator that guides the developer through the 7 essential phases before, during, and after AI code generation.
+This skill implements the methodological rigor of Spec-Driven Development in your workspace, enforcing zero-ambiguity discovery and strict separation between intention ("The What") and technical multi-agent execution ("The How").
+
+Inspired by GitHub Spec Kit and compound AI engineering practices, `spec-driven-development` guides both end-clients and developers through an 8-stage closed-loop lifecycle before, during, and after AI code generation.
 
 ## Workflow Phases
 
-0. **Constitution**: The non-negotiable rules and stack of the project.
-1. **Specify**: Definition of business rules, user stories, and constraints.
-2. **Plan**: System architecture, DB schema, and APIs for the spec functionality.
-3. **Tasks**: Breaking down the plan into granular verifiable tasks.
-4. **Implement**: Execution with human checkpoints at each step.
+0. **Constitution & Silent Recon**: Reads the repository first (never asking discoverable stack facts) and loads/establishes `constitution.md`.
+0.5. **Decision-Tree Discovery Interview**: Walks unresolved business/edge-case branches **one question at a time** (adapting vocabulary to non-technical clients or engineers, always leading with `(Recommended)`) until ambiguity is zero.
+1. **Specify (`<feature>.spec.md`)**: Deterministic business invariants (`REQ-*`), actors, failure modes, explicit non-goals (`NG-*`), and Given/When/Then criteria (`AC-*`) — zero tech stack leakage.
+2. **Wave Plan (`<feature>.plan.md`)**: Architecture blueprint, DB/API contracts, Mermaid diagram, and **Conflict-Free Multi-Agent Wave Topology** (disjoint exclusive file write globs).
+3. **Tasks (`<feature>.tasks.md`)**: Wave-grouped atomic `[ ]` tasks tagged with specialist agent role, owned files, and verification commands.
+4. **Implement**: Sequential or parallel-wave execution (with graceful single-agent fallback), TDD verification gates, and Blue Diamond human checkpoints.
 5. **Active Review**: Pre-PR automated audit against `constitution.md` with auto-fix suggestions.
 6. **Visual PR**: Crafting a PR with Blast Radius, Decision Doors (One-Way vs. Two-Way), and Mermaid diagrams.
 7. **Retrospective**: Feeding human review feedback and edge cases back into `constitution.md` for compound learning.
 
+## Installation
+
+```bash
+# Workspace
+npx github:fabioferreccio/antigravity-skills install spec-driven-development
+
+# Global (Antigravity + Claude Code)
+npx github:fabioferreccio/antigravity-skills install spec-driven-development --all-clients --global
+```
+
 ## How to Use
 
-### Triggering the Skill
+Speak to the agent in Portuguese:
 
-Just speak to the agent in Portuguese:
-
-- *"iniciar sdd para o sistema de login"*
+- *"iniciar sdd para o sistema de reembolso — me entreviste até fechar a spec"*
 - *"criar spec de compartilhamento de fotos"*
-- *"gerar tasks do sdd para o carrinho de compras"*
+- *"planejar waves do sdd e gerar tasks para o carrinho de compras"*
 - *"speckit constitution"*
 
-The agent will read the current context of the project, identify which SDD phase you are in, and suggest the next step and artifacts (e.g., `login.spec.md`, `login.plan.md`, etc). 
+## Limitations
 
-**Note**: As per the internal rules, all internal files (specs, plans, tasks) will be generated in **English**, while the agent will chat with you in **Portuguese**.
+- Requires explicit human checkpoint validation between Spec, Wave Plan, and Implementation phases by design (prevents unaligned "vibe coding").
+- Parallel subagent wave dispatch in Phase 4 requires a subagent-capable host runtime (degrades cleanly to sequential wave execution otherwise).
+
+## Security
+
+| Access | Level |
+|---|---|
+| Filesystem | `read-write` |
+| Terminal | `sandboxed` |
+| Network | `false` |

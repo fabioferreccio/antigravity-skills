@@ -1,6 +1,6 @@
 # backend-architect
 
-> **Version**: 1.0.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
+> **Version**: 1.1.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
 
 ## Overview
 
@@ -12,7 +12,7 @@ It bridges the gap between high-level architectural theory and concrete framewor
 
 ## Key Pillars & Capabilities
 
-1. **Interactive Planning & Anti-Steamroll Protocol**: Always performs situational diagnosis, generates a visual Mermaid architecture plan with explicit trade-offs and "whys", and requests user approval before touching files.
+1. **Adaptive 1-by-1 Discovery & Multi-Agent Wave Plan First**: Performs silent codebase diagnosis, resolves open business/SLA branches **one question at a time** with `(Recommended)` defaults, generates a visual Mermaid architecture plan + **Conflict-Free Multi-Agent Layer/Wave Division** (disjoint write paths across Domain, Adapters, and Presentation), and requests user approval before touching files.
 2. **AI Context Awareness**: Inspects if the project already has AI rules (`.agents/`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`). If missing, guides the user and recommends running `ai-onboarding`.
 3. **Decoupled Clean Architecture in NestJS**: 4 strict layers where Domain and Application layers are 100% pure TypeScript without `@Injectable()` or ORM imports.
 4. **Rich Domain Modeling (DDD)**: Aggregate Roots, immutable Value Objects, domain invariants, and decoupled repository ports.

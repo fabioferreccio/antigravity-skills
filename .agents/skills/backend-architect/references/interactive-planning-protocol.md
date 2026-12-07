@@ -28,17 +28,21 @@ Check for the presence of:
 
 ---
 
-## 2. Protocol 1: Architectural Plan First (Anti-Steamroll)
+## 2. Protocol 1: Adaptive 1-by-1 Discovery & Multi-Agent Wave Plan First (Anti-Steamroll)
 
-**Golden Rule**: *Never write code or modify files without presenting an Architectural Plan and receiving explicit user approval.*
+**Golden Rule**: *Never guess underspecified business invariants, and never write code without presenting an Architectural & Multi-Agent Wave Plan and receiving explicit user approval.*
 
-### The Architectural Plan Structure
+### Step A: 1-by-1 Decision-Tree Discovery (Pre-Plan Ambiguity Elimination)
+1. **Recon First**: Inspect `package.json`, ORM schema, existing bounded contexts, queues, and auth guards silently. Never ask what the repo already answers.
+2. **One Branch per Turn**: When domain invariants, idempotency boundaries, failure compensation, or legacy data rules have open branches, ask **1 question at a time** in PT-BR (calibrating tone to non-technical founders or Staff Engineers) with `(Recommended)` first + rationale until zero ambiguity remains.
+
+### Step B: The Architectural & Multi-Agent Wave Plan Structure
 When responding to a user request that involves designing, scaffolding, or refactoring backend systems, provide a structured plan containing:
 
 1. **Current State Diagnosis**:
    - Analysis of current codebase, file locations, existing patterns, or technical bottlenecks.
 2. **Proposed Target Architecture (Show Me)**:
-   - Visual Mermaid diagram illustrating the layers, ports, adapters, and flow of data:
+   - Visual Mermaid diagram illustrating the layers, ports, adapters, and execution waves:
      ```mermaid
      graph LR
        A[Controller] --> B[Use Case]
@@ -52,8 +56,13 @@ When responding to a user request that involves designing, scaffolding, or refac
 4. **Blast Radius & Reversibility**:
    - Classify as 🟢 **Porta de Mão Dupla (Two-Way Door)** or 🔴 **Porta de Mão Única (One-Way Door)**.
    - Operational impact and rollback strategy.
-5. **Execution Task List**:
-   - Sequenced task checklist (Phase 1: Domain, Phase 2: Application, Phase 3: Infrastructure, Phase 4: Observability/Tests).
+5. **Conflict-Free Multi-Agent Wave Division**:
+   - Partition tasks so parallel subagents never collide on the same files (and degrade gracefully to sequential execution in single-agent runtimes):
+     - **Wave 1 (`Domain & Ports Architect` — Sequential)**: Pure TypeScript Aggregates, Value Objects, Domain Events, Repository/Queue Ports (`domain/**`, `application/ports/**`, ORM schema) + pure unit tests.
+     - **Wave 2A (`Application Use-Case Builder` — Parallel)**: Pure Commands/Queries (`application/use-cases/**`) + unit tests.
+     - **Wave 2B (`Infrastructure Adapter Builder` — Parallel)**: Prisma/TypeORM Mappers, Redis Cache, BullMQ Workers (`infrastructure/**`).
+     - **Wave 2C (`Presentation Transport Builder` — Parallel)**: Controllers, Zod/Validation DTOs, RFC 7807 Filters (`presentation/**`).
+     - **Wave 3 (`IoC Wiring & Testcontainers QA Gatekeeper` — Sequential)**: `<context>.module.ts` Symbol wiring + real DB/Redis Testcontainers integration & E2E verification.
 
 ### User Interaction Gate
 Always conclude the plan with:
