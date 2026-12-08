@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Enhanced `code-review` Companion Documentation**: Detailed guide in `code-review/README.md` explaining how companion skills (`codebase-design`, `clean-architecture`, `dba-agent`, `security-engineer`, `qa-engineer`, `pr-craftsman`) enrich reviews.
 
 ### Changed
+- **`code-review` (bumped to v1.4.1) & 24KB Plugin Body Guard**: Extracted verbatim Phase 6 report templates and Phase 7 posting details into `skills/code-review/references/output-and-posting-templates.md`, reducing `SKILL.md` body from 27,940 B to ~11,500 B so 100% of the kernel loads without truncation in the Antigravity Plugin runtime, and added a 24,000-byte `SKILL.md` body limit assertion to `scripts/validate.js`.
 - **Audited Skills Upgraded with Silent Recon, 1-by-1 Decision-Tree Interviews & Multi-Agent Wave Division**:
   - `spec-driven-development` (bumped to **v1.2.0**): Added Phase 0.5 silent codebase reconnaissance + 1-by-1 decision-tree stakeholder interviews (`references/discovery-and-agent-waves.md`), and upgraded Phases 2–4 (`*.plan.md` & `*.tasks.md`) with Conflict-Free Multi-Agent Execution Waves (disjoint exclusive write file globs + single-agent runtime fallback).
   - `product-manager` (bumped to **v1.1.0**): Added Phase 0 codebase feasibility reconnaissance to ground RICE/WSJF Effort & Confidence in real repository inspection, 1-by-1 stakeholder discovery with `(Recommended)` options, and a new `Engineering & Multi-Agent Handoff` execution mode (`references/codebase-recon-and-handoff.md`).
