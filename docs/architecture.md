@@ -8,10 +8,18 @@ The Antigravity Skills Registry is designed as an **Antigravity-native workspace
 
 ```
 antigravity-skills/
-├── .agents/                          # Antigravity workspace root
-│   ├── skills/                       # Published skills registry
-│   │   ├── repository-maintainer/    # Self-governance meta-skill
-│   │   └── skill-creator/            # Skill scaffolding meta-skill
+├── .antigravity-plugin/              # Native Antigravity Plugin manifest
+│   └── plugin.json                   # ferreccio-engineering-suite (all 31 skills)
+├── assets/                           # Square 1:1 plugin vector logo
+│   └── logo.svg
+├── skills/                           # Canonical published skills registry (31 skills)
+│   ├── repository-maintainer/        # Self-governance meta-skill
+│   ├── scope-architect/              # Autonomous scoping & multi-agent planner
+│   └── skill-creator/                # Skill scaffolding meta-skill
+├── config/                           # Declarative thematic sub-plugin suites
+│   └── plugin-bundles.json
+├── .agents/                          # Antigravity workspace configuration
+│   ├── skills.json                   # Maps workspace discovery to ./skills
 │   ├── templates/                    # Templates for new skills
 │   │   ├── SKILL.template.md         # SKILL.md template
 │   │   └── README.template.md        # README template

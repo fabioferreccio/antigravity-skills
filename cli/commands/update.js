@@ -15,7 +15,7 @@ import { CLIENTS, getTargetDir } from './install.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const REGISTRY_ROOT = resolve(__dirname, '..', '..', '.agents', 'skills');
+const REGISTRY_ROOT = resolve(__dirname, '..', '..', 'skills');
 
 /**
  * Extract version from a SKILL.md frontmatter.

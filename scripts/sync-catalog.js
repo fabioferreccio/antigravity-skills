@@ -18,9 +18,10 @@ import { dirname } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = resolve(__dirname, '..');
-const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, '.agents', 'skills');
+const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, 'skills');
 const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents', 'catalog.json');
 const PKG_PATH = join(ROOT, 'package.json');
+const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
 
 /**
  * Parse YAML frontmatter from SKILL.md content.
@@ -144,7 +145,7 @@ for (const dir of skillDirs) {
     author: fm.author || 'Unknown',
     tags: Array.isArray(fm.tags) ? fm.tags : [],
     scope: fm.scope || 'workspace',
-    path: `.agents/skills/${dir}`,
+    path: `skills/${dir}`,
     security: Object.keys(security).length > 0 ? security : undefined,
   });
 
@@ -156,6 +157,20 @@ let packageVersion = '1.0.0';
 if (existsSync(PKG_PATH)) {
   const pkg = JSON.parse(readFileSync(PKG_PATH, 'utf8'));
   packageVersion = pkg.version;
+}
+
+// Sync root Antigravity plugin.json version when running on main repository
+if (!process.env.ANTIGRAVITY_SKILLS_ROOT && existsSync(PLUGIN_MANIFEST_PATH)) {
+  try {
+    const pluginManifest = JSON.parse(readFileSync(PLUGIN_MANIFEST_PATH, 'utf8'));
+    if (pluginManifest.version !== packageVersion) {
+      pluginManifest.version = packageVersion;
+      writeFileSync(PLUGIN_MANIFEST_PATH, JSON.stringify(pluginManifest, null, 2) + '\n');
+      console.log(`  🧩 Synced .antigravity-plugin/plugin.json version to v${packageVersion}`);
+    }
+  } catch {
+    // Ignore parse errors here; validate.js --plugin reports them
+  }
 }
 
 const sortedSkills = skills.sort((a, b) => a.name.localeCompare(b.name));

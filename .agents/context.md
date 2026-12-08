@@ -8,8 +8,11 @@ This is the **official public registry** of reusable Antigravity Skills. It is d
 
 ```
 antigravity-skills/
-├── .agents/              # Antigravity workspace root
-│   ├── skills/           # All published skills
+├── .antigravity-plugin/  # Native Antigravity Plugin manifest (ferreccio-engineering-suite)
+├── skills/               # All published skills (single source of truth)
+├── config/               # Thematic sub-plugin bundle definitions
+├── .agents/              # Antigravity workspace configuration
+│   ├── skills.json       # Maps workspace discovery to root ./skills
 │   ├── templates/        # Skill templates and scaffolding resources
 │   ├── rules/            # Repository governance rules (always active)
 │   ├── catalog.json      # Auto-generated skill index
@@ -23,7 +26,7 @@ antigravity-skills/
 
 ## Key Conventions
 
-1. **Every skill** lives in `.agents/skills/<skill-name>/`
+1. **Every skill** lives in `skills/<skill-name>/` (discovered in this workspace via `.agents/skills.json`)
 2. **Every skill** must have: `SKILL.md`, `README.md`, `examples/`, `tests/`
 3. **SKILL.md** must have valid YAML frontmatter with: name, description, version, author, tags
 4. **Versioning** follows Semantic Versioning (MAJOR.MINOR.PATCH)

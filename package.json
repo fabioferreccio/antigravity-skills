@@ -1,6 +1,6 @@
 {
   "name": "@antigravity-skills/registry",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Production-grade public registry of reusable Antigravity Skills — versioned, documented, testable, and installable via npx.",
   "type": "module",
   "main": "cli/index.js",
@@ -12,7 +12,9 @@
     "validate:structure": "node scripts/validate.js --structure",
     "validate:frontmatter": "node scripts/validate.js --frontmatter",
     "validate:catalog": "node scripts/validate.js --catalog",
+    "validate:plugin": "node scripts/validate.js --plugin",
     "catalog:sync": "node scripts/sync-catalog.js",
+    "plugins:build": "node scripts/build-plugin-bundles.js",
     "test": "node --test tests/cli.test.js tests/repository.test.js",
     "lint": "node scripts/validate.js --all",
     "doctor": "node cli/commands/doctor.js",
@@ -46,8 +48,13 @@
   },
   "files": [
     "cli/",
-    ".agents/skills/",
+    "skills/",
+    "config/",
+    "scripts/build-plugin-bundles.js",
+    ".antigravity-plugin/",
+    "assets/",
     ".agents/catalog.json",
+    ".agents/skills.json",
     "README.md",
     "LICENSE"
   ],

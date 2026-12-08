@@ -130,4 +130,35 @@ describe('CLI Commands', () => {
       writeFileSync(skillPath, content);
     }
   });
+
+  it('plugin list and plugin install commands should manage Antigravity plugin bundles', () => {
+    const listJson = JSON.parse(runCLI('plugin list --json'));
+    assert.ok(Array.isArray(listJson) && listJson.length >= 7, 'Should list master + 6 thematic plugin bundles');
+    assert.ok(listJson.some((b) => b.name === 'ferreccio-engineering-suite' && b.isMaster), 'Master bundle present');
+
+    const installResult = runCLI('plugin install ferreccio-scoping-sdd', { cwd: tempDir });
+    assert.match(installResult, /ferreccio-scoping-sdd/, 'Should confirm installing ferreccio-scoping-sdd');
+
+    const installedPluginManifest = join(
+      tempDir,
+      '.gemini',
+      'config',
+      'plugins',
+      'ferreccio-scoping-sdd',
+      'plugin.json'
+    );
+    const installedScopeSkill = join(
+      tempDir,
+      '.gemini',
+      'config',
+      'plugins',
+      'ferreccio-scoping-sdd',
+      'skills',
+      'scope-architect',
+      'SKILL.md'
+    );
+
+    assert.ok(existsSync(installedPluginManifest), 'Bundled plugin.json should exist in global plugins directory');
+    assert.ok(existsSync(installedScopeSkill), 'Bundled scope-architect SKILL.md should exist inside plugin');
+  });
 });

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="feBg" x1="26" y1="26" x2="230" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="feBorder" x1="26" y1="26" x2="230" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="feAccent" x1="76" y1="68" x2="184" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+  </defs>
+  <!-- 10% empty outer margin (26px on 256x256 canvas) for crisp light & dark theme contrast -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#feBg)" stroke="url(#feBorder)" stroke-width="6" />
+  <!-- Architectural Hex/Prism Orbit -->
+  <path d="M128 56L186 89V167L128 200L70 167V89L128 56Z" stroke="#334155" stroke-width="4" stroke-linejoin="round" />
+  <!-- Monogram 'F' + Upward Engineering Vector -->
+  <path d="M92 92H164V108H110V122H152V138H110V172H92V92Z" fill="#F8FAFC" />
+  <path d="M144 172L168 148M168 148H148M168 148V168" stroke="url(#feAccent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="172" cy="98" r="7" fill="#34D399" />
+</svg>

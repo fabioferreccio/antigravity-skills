@@ -101,4 +101,41 @@ program
     await info(skillName);
   });
 
+// ─── Plugin Command (Native Antigravity Plugin Bundles) ──────────
+const pluginCmd = program
+  .command('plugin')
+  .alias('p')
+  .description('List, build, or install native Antigravity Plugin bundles (master or thematic suites)');
+
+pluginCmd
+  .command('list')
+  .alias('ls')
+  .description('List the master plugin and all thematic sub-plugin bundles')
+  .option('-j, --json', 'Output as JSON')
+  .action(async (options) => {
+    const { listPlugins } = await import('./commands/plugin.js');
+    await listPlugins(options);
+  });
+
+pluginCmd
+  .command('install [bundle-name]')
+  .alias('i')
+  .description('Install master plugin (ferreccio-engineering-suite), a thematic suite, or "all-suites"')
+  .option('-w, --workspace', 'Install into current workspace (.agents/plugins/) instead of global')
+  .option('-f, --force', 'Overwrite existing installed plugin bundle')
+  .action(async (bundleName, options) => {
+    const { installPlugin } = await import('./commands/plugin.js');
+    await installPlugin(bundleName, options);
+  });
+
+pluginCmd
+  .command('build')
+  .description('Generate standalone Antigravity plugin bundle folders into ./dist/plugins')
+  .option('-o, --out <dir>', 'Custom output directory')
+  .option('-b, --bundle <bundle-name>', 'Build only a single named bundle')
+  .action(async (options) => {
+    const { buildPlugins } = await import('./commands/plugin.js');
+    await buildPlugins(options);
+  });
+
 program.parse();

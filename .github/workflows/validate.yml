@@ -3,12 +3,16 @@ name: 🔍 Validate Skills
 on:
   pull_request:
     paths:
-      - '.agents/skills/**'
+      - 'skills/**'
+      - '.antigravity-plugin/**'
+      - 'config/**'
       - 'scripts/**'
   push:
     branches: [main]
     paths:
-      - '.agents/skills/**'
+      - 'skills/**'
+      - '.antigravity-plugin/**'
+      - 'config/**'
 
 permissions:
   contents: read
@@ -40,6 +44,9 @@ jobs:
       - name: Validate catalog consistency
         run: npm run validate:catalog
 
+      - name: Validate Antigravity plugin & sub-bundles
+        run: npm run validate:plugin
+
   detect-changes:
     name: Detect Changed Skills
     runs-on: ubuntu-latest
@@ -59,7 +66,7 @@ jobs:
           else
             BASE_REF="${{ github.event.before || 'HEAD~1' }}"
           fi
-          CHANGED=$(git diff --name-only "$BASE_REF" HEAD -- '.agents/skills/' | cut -d'/' -f3 | sort -u | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          CHANGED=$(git diff -M --name-only "$BASE_REF" HEAD -- 'skills/' | cut -d'/' -f2 | sort -u | jq -R -s -c 'split("\n") | map(select(length > 0))')
           echo "skills=$CHANGED" >> $GITHUB_OUTPUT
           echo "Changed skills: $CHANGED"
 
