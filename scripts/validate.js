@@ -37,6 +37,7 @@ const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, 'skills');
 const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents', 'catalog.json');
 const README_PATH = process.env.ANTIGRAVITY_README_PATH || join(ROOT, 'README.md');
 const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
+const CLAUDE_PLUGIN_MANIFEST_PATH = join(ROOT, '.claude-plugin', 'plugin.json');
 const WORKSPACE_SKILLS_JSON_PATH = join(ROOT, '.agents', 'skills.json');
 const BUNDLES_CONFIG_PATH = join(ROOT, 'config', 'plugin-bundles.json');
 const PKG_PATH = join(ROOT, 'package.json');
@@ -517,6 +518,24 @@ function validatePluginArchitecture(skills) {
     pass(`Master plugin defines ${masterManifest.suggestedPrompts.length} starter prompt(s)`);
   } else {
     fail('Master plugin suggestedPrompts must contain 1 to 3 starter prompts');
+  }
+
+  // 2B. Root .claude-plugin/plugin.json manifest (Dual-client Claude Code support)
+  if (!existsSync(CLAUDE_PLUGIN_MANIFEST_PATH)) {
+    fail('.claude-plugin/plugin.json is MISSING');
+  } else {
+    try {
+      const claudeManifest = JSON.parse(readFileSync(CLAUDE_PLUGIN_MANIFEST_PATH, 'utf8'));
+      if (claudeManifest.name !== masterManifest.name) {
+        fail(`.claude-plugin/plugin.json 'name' (${claudeManifest.name}) does NOT match master plugin name (${masterManifest.name})`);
+      } else if (claudeManifest.version !== masterManifest.version) {
+        fail(`.claude-plugin/plugin.json 'version' (${claudeManifest.version}) does NOT match master plugin version (${masterManifest.version})`);
+      } else {
+        pass(`Claude Code plugin manifest (.claude-plugin/plugin.json) matches "${claudeManifest.name}" v${claudeManifest.version}`);
+      }
+    } catch (err) {
+      fail(`.claude-plugin/plugin.json parse error: ${err.message}`);
+    }
   }
 
   // 3. Thematic Sub-Plugin Bundles (config/plugin-bundles.json)

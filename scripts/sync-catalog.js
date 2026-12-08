@@ -22,6 +22,7 @@ const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, 'skills');
 const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents', 'catalog.json');
 const PKG_PATH = join(ROOT, 'package.json');
 const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
+const CLAUDE_PLUGIN_MANIFEST_PATH = join(ROOT, '.claude-plugin', 'plugin.json');
 
 /**
  * Parse YAML frontmatter from SKILL.md content.
@@ -159,17 +160,23 @@ if (existsSync(PKG_PATH)) {
   packageVersion = pkg.version;
 }
 
-// Sync root Antigravity plugin.json version when running on main repository
-if (!process.env.ANTIGRAVITY_SKILLS_ROOT && existsSync(PLUGIN_MANIFEST_PATH)) {
-  try {
-    const pluginManifest = JSON.parse(readFileSync(PLUGIN_MANIFEST_PATH, 'utf8'));
-    if (pluginManifest.version !== packageVersion) {
-      pluginManifest.version = packageVersion;
-      writeFileSync(PLUGIN_MANIFEST_PATH, JSON.stringify(pluginManifest, null, 2) + '\n');
-      console.log(`  🧩 Synced .antigravity-plugin/plugin.json version to v${packageVersion}`);
+// Sync root Antigravity & Claude plugin.json versions when running on main repository
+if (!process.env.ANTIGRAVITY_SKILLS_ROOT) {
+  for (const [label, manifestPath] of [
+    ['.antigravity-plugin/plugin.json', PLUGIN_MANIFEST_PATH],
+    ['.claude-plugin/plugin.json', CLAUDE_PLUGIN_MANIFEST_PATH],
+  ]) {
+    if (!existsSync(manifestPath)) continue;
+    try {
+      const pluginManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+      if (pluginManifest.version !== packageVersion) {
+        pluginManifest.version = packageVersion;
+        writeFileSync(manifestPath, JSON.stringify(pluginManifest, null, 2) + '\n');
+        console.log(`  🧩 Synced ${label} version to v${packageVersion}`);
+      }
+    } catch {
+      // Ignore parse errors here; validate.js --plugin reports them
     }
-  } catch {
-    // Ignore parse errors here; validate.js --plugin reports them
   }
 }
 

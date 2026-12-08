@@ -1,13 +1,15 @@
 /**
  * Plugin Command
  *
- * Lists, builds, and installs native Antigravity Plugin bundles — either the
- * complete 31-skill master plugin (`ferreccio-engineering-suite`) or any of the
+ * Lists, builds, and installs native Plugin bundles for Antigravity and Claude Code —
+ * either the complete 31-skill master plugin (`ferreccio-engineering-suite`) or any of the
  * 6 thematic sub-plugin suites (`ferreccio-scoping-sdd`, `ferreccio-backend-data`, etc.).
  *
  * Target paths:
  *   Antigravity global plugin:     ~/.gemini/config/plugins/<bundle-name>/
  *   Antigravity workspace plugin:  ./.agents/plugins/<bundle-name>/
+ *   Claude Code global plugin:     ~/.claude/plugins/<bundle-name>/
+ *   Claude Code workspace plugin:  ./.claude/plugins/<bundle-name>/
  */
 
 import { existsSync } from 'fs';
@@ -20,8 +22,27 @@ import {
 } from '../../scripts/build-plugin-bundles.js';
 import { printBanner, printSuccess, printError, printWarning, printInfo } from '../utils/helpers.js';
 
+const PLUGIN_CLIENTS = {
+  antigravity: {
+    label: 'Antigravity',
+    globalBase: () => join(homedir(), '.gemini', 'config', 'plugins'),
+    workspaceBase: () => join(process.cwd(), '.agents', 'plugins'),
+  },
+  claude: {
+    label: 'Claude Code',
+    globalBase: () => join(homedir(), '.claude', 'plugins'),
+    workspaceBase: () => join(process.cwd(), '.claude', 'plugins'),
+  },
+};
+
+function resolvePluginClients(options = {}) {
+  if (options.allClients) return ['antigravity', 'claude'];
+  if (options.claude) return ['claude'];
+  return ['antigravity'];
+}
+
 /**
- * List available Antigravity plugin bundles (master + thematic sub-bundles).
+ * List available plugin bundles (master + thematic sub-bundles).
  */
 export async function listPlugins(options = {}) {
   const { masterManifest, bundles } = loadPluginRegistry();
@@ -46,7 +67,7 @@ export async function listPlugins(options = {}) {
   }
 
   printBanner();
-  console.log('\n  🧩 Available Antigravity Plugin Bundles\n');
+  console.log('\n  🧩 Available Plugin Bundles (Antigravity & Claude Code)\n');
 
   for (const b of bundles) {
     const tag = b.isMaster ? ' [MASTER ALL-IN-ONE]' : ' [THEMATIC SUITE]';
@@ -58,7 +79,7 @@ export async function listPlugins(options = {}) {
 }
 
 /**
- * Install one or more Antigravity plugin bundles globally or into the active workspace.
+ * Install one or more plugin bundles globally or into the active workspace.
  */
 export async function installPlugin(bundleName = 'ferreccio-engineering-suite', options = {}) {
   printBanner();
@@ -69,33 +90,41 @@ export async function installPlugin(bundleName = 'ferreccio-engineering-suite', 
       ? bundles.filter((b) => !b.isMaster).map((b) => b.name)
       : [bundleName || 'ferreccio-engineering-suite'];
 
-  const basePluginsDir = options.workspace
-    ? join(process.cwd(), '.agents', 'plugins')
-    : join(homedir(), '.gemini', 'config', 'plugins');
+  const clients = resolvePluginClients(options);
+  const clientLabels = clients.map((c) => PLUGIN_CLIENTS[c].label).join(' + ');
+  const scopeLabel = options.workspace ? 'workspace' : 'global';
 
-  const scopeLabel = options.workspace ? 'workspace (.agents/plugins/)' : 'global (~/.gemini/config/plugins/)';
-  console.log(`  Installing ${targets.length} Antigravity plugin bundle(s) to ${scopeLabel}...\n`);
+  console.log(`  Installing ${targets.length} plugin bundle(s) to ${scopeLabel} for ${clientLabels}...\n`);
 
   let hasError = false;
 
-  for (const name of targets) {
-    const targetDir = join(basePluginsDir, name);
+  for (const client of clients) {
+    const clientCfg = PLUGIN_CLIENTS[client];
+    const basePluginsDir = options.workspace ? clientCfg.workspaceBase() : clientCfg.globalBase();
 
-    if (existsSync(targetDir) && !options.force) {
-      printWarning(`Plugin "${name}" is already installed at:\n    ${targetDir}`);
-      console.log('    Pass --force to update/overwrite.\n');
-      continue;
-    }
+    for (const name of targets) {
+      const targetDir = join(basePluginsDir, name);
 
-    try {
-      const built = buildBundleToDirectory(name, targetDir, { clean: true });
-      printSuccess(`Antigravity Plugin "${built.name}" (v${built.version}) installed!`);
-      console.log(`    📍 Location:   ${built.path}`);
-      console.log(`    🧠 Components: ${built.skillCount} bundled skills`);
-      console.log(`    🔗 Manage UI:  customization://${built.name}\n`);
-    } catch (err) {
-      printError(`Failed to install plugin "${name}": ${err.message}`);
-      hasError = true;
+      if (existsSync(targetDir) && !options.force) {
+        printWarning(`Plugin "${name}" is already installed for ${clientCfg.label} at:\n    ${targetDir}`);
+        console.log('    Pass --force to update/overwrite in-place.\n');
+        continue;
+      }
+
+      try {
+        const built = buildBundleToDirectory(name, targetDir, { clean: true, client });
+        printSuccess(`${clientCfg.label} Plugin "${built.name}" (v${built.version}) installed!`);
+        console.log(`    📍 Location:   ${built.path}`);
+        console.log(`    🧠 Components: ${built.skillCount} bundled skills`);
+        if (client === 'antigravity') {
+          console.log(`    🔗 Manage UI:  customization://${built.name}\n`);
+        } else {
+          console.log(`    🚀 Load CLI:   claude --plugin-dir "${built.path}"\n`);
+        }
+      } catch (err) {
+        printError(`Failed to install plugin "${name}" for ${clientCfg.label}: ${err.message}`);
+        hasError = true;
+      }
     }
   }
 
