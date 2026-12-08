@@ -31,9 +31,9 @@ antigravity-skills/
 │   └── utils/
 │       └── helpers.js                # Shared utilities
 ├── scripts/                          # Automation scripts
-│   ├── validate.js                   # Full validation suite
-│   ├── sync-catalog.js               # Catalog regeneration
-│   ├── scaffold-skill.js             # New skill scaffolder
+│   ├── validate.js                   # Full validation suite (structure, frontmatter, README parity, SemVer bumps)
+│   ├── sync-catalog.js               # Idempotent catalog regeneration
+│   ├── ci-local.sh                   # Local CI runner
 │   └── generate-release-notes.js     # Release notes generator
 ├── tests/                            # Repository-level tests
 ├── docs/                             # Extended documentation

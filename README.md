@@ -233,25 +233,28 @@ npx github:fabioferreccio/antigravity-skills install local-ai-orchestrator apply
 
 ## 🛠️ Creating Skills
 
-### Option 1: Use the Scaffolder
+### Option 1: Let the `skill-creator` Meta-Skill Do It (Recommended)
+
+Within an Antigravity or Claude Code session, simply say:
+
+> *"/skill-creator create a new skill called `my-skill` that validates Docker configurations."*
+
+The `skill-creator` meta-skill guides you from interactive discovery and architecture selection through validation (`npm run validate`) and catalog synchronization (`npm run catalog:sync`).
+
+### Option 2: Copy from `.agents/templates/`
 
 ```bash
 # Clone this repository
 git clone https://github.com/fabioferreccio/antigravity-skills.git
 cd antigravity-skills
-npm install
+pnpm install
 
-# Scaffold a new skill
-node scripts/scaffold-skill.js --name my-skill --author "Your Name <email>"
+# Copy base templates and validate
+mkdir -p .agents/skills/my-skill/examples .agents/skills/my-skill/tests
+cp .agents/templates/SKILL.template.md .agents/skills/my-skill/SKILL.md
+cp .agents/templates/README.template.md .agents/skills/my-skill/README.md
+npm run catalog:sync && npm run validate
 ```
-
-### Option 2: Let the Agent Do It
-
-Within an Antigravity session, simply say:
-
-> *"Create a new skill called `my-skill` that validates Docker configurations."*
-
-The `skill-creator` meta-skill will guide you through the entire process.
 
 ### Skill Structure
 

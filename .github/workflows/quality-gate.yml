@@ -33,8 +33,11 @@ jobs:
       - name: Run full validation suite
         id: validate
         run: |
+          set -o pipefail
           npm run validate 2>&1 | tee validation-output.txt
-          echo "exit_code=${PIPESTATUS[0]}" >> $GITHUB_OUTPUT
+
+      - name: Run CLI and repository integration tests
+        run: npm test
 
       - name: Check CHANGELOG updated
         if: contains(github.event.pull_request.labels.*.name, 'new-skill') || contains(github.event.pull_request.labels.*.name, 'skill-update')
@@ -44,8 +47,7 @@ jobs:
             exit 1
           fi
 
-      - name: Check version bump
-        if: contains(github.event.pull_request.labels.*.name, 'new-skill') || contains(github.event.pull_request.labels.*.name, 'skill-update')
+      - name: Check version bump for changed skills
         run: |
           node scripts/validate.js --version-bump-required
 
