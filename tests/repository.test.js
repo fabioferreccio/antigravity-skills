@@ -113,6 +113,98 @@ describe('Validation & Catalog Scripts - Isolated Fixtures', () => {
       assert.ok(catalog.skills.find(s => s.name === 'valid-skill'));
       assert.ok(catalog.skills.find(s => s.name === 'missing-skill'));
     });
+
+    it('should be idempotent and preserve timestamp when metadata has not changed', async () => {
+      const catalogPath = join(tempRoot, '.agents', 'catalog.json');
+      const firstCatalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
+      await new Promise((r) => setTimeout(r, 25));
+      const secondOut = runScript('sync-catalog.js');
+      const secondCatalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
+      assert.match(secondOut, /already up to date/);
+      assert.strictEqual(secondCatalog.generated, firstCatalog.generated, 'Timestamp must be preserved when unchanged');
+    });
+  });
+
+  describe('README Parity & Version Bump Checks', () => {
+    it('should fail --readme-check when a skill is missing or version mismatches in README.md', () => {
+      const readmePath = join(tempRoot, 'README.md');
+      writeFileSync(
+        readmePath,
+        `# Test\n| Skill | Version | Description | Tags |\n|---|---|---|---|\n| \`valid-skill\` | 0.9.0 | Old version | test |\n`
+      );
+      const readmeEnv = { ...env, ANTIGRAVITY_README_PATH: readmePath };
+      try {
+        execSync(`node "scripts/validate.js" --readme-check`, { cwd: ROOT, encoding: 'utf8', env: readmeEnv, stdio: 'pipe' });
+        assert.fail('Should have failed --readme-check');
+      } catch (err) {
+        if (err.name === 'AssertionError') throw err;
+        const out = err.stdout + err.stderr;
+        assert.match(out, /valid-skill: README\.md version \(0\.9\.0\) does NOT match SKILL\.md version \(1\.0\.0\)/);
+        assert.match(out, /missing-skill is MISSING from the Available Skills table/);
+      }
+    });
+
+    it('should enforce semver bumps on modified skills in a git repo', () => {
+      const gitTemp = mkdtempSync(join(tmpdir(), 'git-ver-test-'));
+      try {
+        const gSkills = join(gitTemp, '.agents', 'skills');
+        const sDir = join(gSkills, 'alpha-skill');
+        mkdirSync(join(sDir, 'examples'), { recursive: true });
+        mkdirSync(join(sDir, 'tests'), { recursive: true });
+        writeFileSync(join(sDir, 'examples', 'ex.md'), 'ex');
+        writeFileSync(join(sDir, 'tests', 't.md'), 't');
+        writeFileSync(join(sDir, 'README.md'), '# Alpha');
+        writeFileSync(
+          join(sDir, 'SKILL.md'),
+          `---\nname: alpha-skill\ndescription: Alpha\nversion: 1.0.0\nauthor: Test\ntags:\n  - test\n---\nBody v1`
+        );
+
+        execSync('git init', { cwd: gitTemp, stdio: 'ignore' });
+        execSync('git config user.email "test@example.com"', { cwd: gitTemp, stdio: 'ignore' });
+        execSync('git config user.name "Test"', { cwd: gitTemp, stdio: 'ignore' });
+        execSync('git add . && git commit -m "chore: init"', { cwd: gitTemp, stdio: 'ignore' });
+
+        // Modify skill WITHOUT bumping version
+        writeFileSync(join(sDir, 'README.md'), '# Alpha Updated');
+        execSync('git add . && git commit -m "docs: update without bump"', { cwd: gitTemp, stdio: 'ignore' });
+
+        const gitEnv = {
+          ...process.env,
+          ANTIGRAVITY_SKILLS_ROOT: gSkills,
+          ANTIGRAVITY_GIT_CWD: gitTemp,
+          ANTIGRAVITY_BASE_REF: 'HEAD~1',
+        };
+
+        try {
+          execSync(`node "scripts/validate.js" --version-bump-required`, {
+            cwd: ROOT,
+            encoding: 'utf8',
+            env: gitEnv,
+            stdio: 'pipe',
+          });
+          assert.fail('Should have failed when version was not bumped');
+        } catch (err) {
+          if (err.name === 'AssertionError') throw err;
+          assert.match(err.stdout + err.stderr, /alpha-skill: .*was NOT bumped above 1\.0\.0/);
+        }
+
+        // Now bump version to 1.1.0 -> should pass!
+        writeFileSync(
+          join(sDir, 'SKILL.md'),
+          `---\nname: alpha-skill\ndescription: Alpha\nversion: 1.1.0\nauthor: Test\ntags:\n  - test\n---\nBody v2`
+        );
+        execSync('git add . && git commit -m "feat: bump to 1.1.0"', { cwd: gitTemp, stdio: 'ignore' });
+
+        const passOut = execSync(`node "scripts/validate.js" --version-bump-required`, {
+          cwd: ROOT,
+          encoding: 'utf8',
+          env: gitEnv,
+        });
+        assert.match(passOut, /alpha-skill: version bumped 1\.0\.0 → 1\.1\.0/);
+      } finally {
+        rmSync(gitTemp, { recursive: true, force: true });
+      }
+    });
   });
 
   describe('Empty State', () => {

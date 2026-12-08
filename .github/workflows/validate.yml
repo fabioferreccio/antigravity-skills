@@ -54,7 +54,12 @@ jobs:
       - name: Detect changed skill directories
         id: changes
         run: |
-          CHANGED=$(git diff --name-only ${{ github.event.before || 'HEAD~1' }} HEAD -- '.agents/skills/' | cut -d'/' -f3 | sort -u | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_REF="origin/${{ github.base_ref }}"
+          else
+            BASE_REF="${{ github.event.before || 'HEAD~1' }}"
+          fi
+          CHANGED=$(git diff --name-only "$BASE_REF" HEAD -- '.agents/skills/' | cut -d'/' -f3 | sort -u | jq -R -s -c 'split("\n") | map(select(length > 0))')
           echo "skills=$CHANGED" >> $GITHUB_OUTPUT
           echo "Changed skills: $CHANGED"
 

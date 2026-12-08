@@ -6,41 +6,50 @@
  * Validates the antigravity-skills repository against all quality rules:
  * - Directory structure compliance
  * - YAML frontmatter validity
- * - Semantic versioning correctness
- * - Documentation presence
+ * - Semantic versioning correctness & version bump enforcement
+ * - Root README.md Available Skills table registration & version parity
  * - Test and example presence
  * - Duplicate name detection
  * - Catalog consistency
  *
  * Usage:
- *   node scripts/validate.js              # Run all checks
- *   node scripts/validate.js --structure  # Structure only
- *   node scripts/validate.js --frontmatter # Frontmatter only
- *   node scripts/validate.js --catalog    # Catalog only
- *   node scripts/validate.js --duplicates # Duplicate names only
+ *   node scripts/validate.js                          # Run all standard checks
+ *   node scripts/validate.js --structure              # Structure only
+ *   node scripts/validate.js --frontmatter            # Frontmatter only
+ *   node scripts/validate.js --catalog                # Catalog only
+ *   node scripts/validate.js --duplicates             # Duplicate names only
+ *   node scripts/validate.js --readme-check           # Root README skills table parity
+ *   node scripts/validate.js --version-bump-required  # Verify changed skills bumped semver
+ *   node scripts/validate.js --versions --changed '["my-skill"]'
  */
 
+import { execSync } from 'child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'fs';
-import { join, resolve } from 'path';
+import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
 import { parse as parseYaml } from 'yaml';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = resolve(__dirname, '..');
+const IS_CUSTOM_SKILLS_ROOT = Boolean(process.env.ANTIGRAVITY_SKILLS_ROOT);
 const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, '.agents', 'skills');
 const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents', 'catalog.json');
+const README_PATH = process.env.ANTIGRAVITY_README_PATH || join(ROOT, 'README.md');
+const GIT_CWD = process.env.ANTIGRAVITY_GIT_CWD || ROOT;
 
 // ─── Parse CLI Flags ─────────────────────────────────────────────
 const args = process.argv.slice(2);
+const runDefaultSuite = args.includes('--all') || args.length === 0;
 const flags = {
-  structure: args.includes('--structure') || args.includes('--all') || args.length === 0,
-  frontmatter: args.includes('--frontmatter') || args.includes('--all') || args.length === 0,
-  catalog: args.includes('--catalog') || args.includes('--all') || args.length === 0,
-  duplicates: args.includes('--duplicates') || args.includes('--all') || args.length === 0,
+  structure: args.includes('--structure') || runDefaultSuite,
+  frontmatter: args.includes('--frontmatter') || runDefaultSuite,
+  catalog: args.includes('--catalog') || runDefaultSuite,
+  duplicates: args.includes('--duplicates') || runDefaultSuite,
+  readmeCheck:
+    args.includes('--readme-check') ||
+    (runDefaultSuite && (!IS_CUSTOM_SKILLS_ROOT || Boolean(process.env.ANTIGRAVITY_README_PATH))),
   versions: args.includes('--versions'),
-  readmeCheck: args.includes('--readme-check') || args.includes('--all') || args.length === 0,
   versionBumpRequired: args.includes('--version-bump-required'),
   changed: args.includes('--changed') ? JSON.parse(args[args.indexOf('--changed') + 1]) : null,
 };
@@ -63,6 +72,18 @@ function warn(msg) {
 function fail(msg) {
   console.log(`  🔴 FAIL: ${msg}`);
   errors++;
+}
+
+// ─── SemVer Comparison ──────────────────────────────────────────
+function compareSemver(vA, vB) {
+  const parseParts = (v) => String(v || '').trim().split('.').map((n) => Number.parseInt(n, 10));
+  const [majA, minA, patA] = parseParts(vA);
+  const [majB, minB, patB] = parseParts(vB);
+  if ([majA, minA, patA, majB, minB, patB].some((n) => Number.isNaN(n))) return 0;
+  if (majA !== majB) return majA > majB ? 1 : -1;
+  if (minA !== minB) return minA > minB ? 1 : -1;
+  if (patA !== patB) return patA > patB ? 1 : -1;
+  return 0;
 }
 
 // ─── Get All Skill Directories ──────────────────────────────────
@@ -233,6 +254,151 @@ function validateCatalog(skills) {
   }
 }
 
+// ─── Validate Root README Skills Table ──────────────────────────
+function validateReadmeTable(skills) {
+  if (!existsSync(README_PATH)) {
+    fail(`Root README.md not found at: ${README_PATH}`);
+    return;
+  }
+
+  const readmeContent = readFileSync(README_PATH, 'utf8');
+  const rowRegex = /^\|\s*`([a-z0-9-]+)`\s*\|\s*(\d+\.\d+\.\d+)\s*\|/gm;
+  const readmeSkills = new Map();
+
+  let match;
+  while ((match = rowRegex.exec(readmeContent)) !== null) {
+    readmeSkills.set(match[1], match[2]);
+  }
+
+  for (const skill of skills) {
+    const skillMd = join(SKILLS_DIR, skill, 'SKILL.md');
+    if (!existsSync(skillMd)) continue;
+    const fm = parseFrontmatter(readFileSync(skillMd, 'utf8'));
+    if (!fm) continue;
+
+    if (!readmeSkills.has(skill)) {
+      fail(`${skill} is MISSING from the Available Skills table in README.md`);
+    } else if (fm.version && readmeSkills.get(skill) !== String(fm.version)) {
+      fail(
+        `${skill}: README.md version (${readmeSkills.get(skill)}) does NOT match SKILL.md version (${fm.version})`
+      );
+    } else {
+      pass(`${skill} is documented in README.md at v${fm.version}`);
+    }
+  }
+}
+
+// ─── Resolve Git Base Reference for Version Diffs ───────────────
+function resolveBaseRef() {
+  const runGit = (cmd) =>
+    execSync(cmd, { cwd: GIT_CWD, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+
+  if (process.env.ANTIGRAVITY_BASE_REF) {
+    return process.env.ANTIGRAVITY_BASE_REF;
+  }
+
+  if (process.env.GITHUB_BASE_REF) {
+    try {
+      const candidate = `origin/${process.env.GITHUB_BASE_REF}`;
+      return runGit(`git merge-base HEAD ${candidate}`);
+    } catch {
+      // Fallback below
+    }
+  }
+
+  try {
+    const headSha = runGit('git rev-parse HEAD');
+    const originMainSha = runGit('git rev-parse origin/main');
+    if (headSha !== originMainSha) {
+      const mergeBase = runGit('git merge-base HEAD origin/main');
+      if (mergeBase && mergeBase !== headSha) {
+        return mergeBase;
+      }
+    }
+  } catch {
+    // Fallback to HEAD~1 when origin/main is unavailable
+  }
+
+  return 'HEAD~1';
+}
+
+// ─── Detect Changed Skills Against Base Ref ─────────────────────
+function detectChangedSkills(baseRef) {
+  try {
+    const diffOutput = execSync(`git diff --name-only ${baseRef} HEAD -- .agents/skills/`, {
+      cwd: GIT_CWD,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+
+    const changedSet = new Set();
+    for (const rawLine of diffOutput.split(/\r?\n/)) {
+      const normalized = rawLine.trim().replace(/\\/g, '/');
+      if (!normalized) continue;
+      const parts = normalized.split('/');
+      if (parts[0] === '.agents' && parts[1] === 'skills' && parts[2]) {
+        changedSet.add(parts[2]);
+      }
+    }
+    return Array.from(changedSet);
+  } catch (err) {
+    warn(`Could not compute git diff against ${baseRef}: ${err.message}`);
+    return [];
+  }
+}
+
+// ─── Validate Version Bumps on Changed Skills ───────────────────
+function validateVersionBumps() {
+  const baseRef = resolveBaseRef();
+  const targetSkills = Array.isArray(flags.changed) ? flags.changed : detectChangedSkills(baseRef);
+
+  if (targetSkills.length === 0) {
+    pass(`No modified skills detected relative to ${baseRef.slice(0, 12)}`);
+    return;
+  }
+
+  for (const skill of targetSkills) {
+    const skillMd = join(SKILLS_DIR, skill, 'SKILL.md');
+    if (!existsSync(skillMd)) {
+      pass(`${skill}: skill directory removed`);
+      continue;
+    }
+
+    const currentFm = parseFrontmatter(readFileSync(skillMd, 'utf8'));
+    if (!currentFm || !currentFm.version) {
+      fail(`${skill}: missing valid frontmatter version in current SKILL.md`);
+      continue;
+    }
+
+    let previousContent = null;
+    try {
+      previousContent = execSync(`git show ${baseRef}:.agents/skills/${skill}/SKILL.md`, {
+        cwd: GIT_CWD,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+    } catch {
+      // File did not exist in baseRef -> newly created skill
+      pass(`${skill}: new skill added at v${currentFm.version}`);
+      continue;
+    }
+
+    const previousFm = parseFrontmatter(previousContent);
+    if (!previousFm || !previousFm.version) {
+      pass(`${skill}: previous SKILL.md had no version; now at v${currentFm.version}`);
+      continue;
+    }
+
+    if (compareSemver(currentFm.version, previousFm.version) > 0) {
+      pass(`${skill}: version bumped ${previousFm.version} → ${currentFm.version}`);
+    } else {
+      fail(
+        `${skill}: skill files changed since ${baseRef.slice(0, 12)}, but version (${currentFm.version}) was NOT bumped above ${previousFm.version}`
+      );
+    }
+  }
+}
+
 // ─── Main ───────────────────────────────────────────────────────
 console.log('\n  ══════════════════════════════════════════════');
 console.log('  🔍 Antigravity Skills — Validation Suite');
@@ -270,6 +436,18 @@ if (skills.length === 0) {
   if (flags.catalog) {
     console.log('  ── Catalog Validation ────────────────────────\n');
     validateCatalog(skills);
+    console.log('');
+  }
+
+  if (flags.readmeCheck) {
+    console.log('  ── Root README Skills Table Validation ───────\n');
+    validateReadmeTable(skills);
+    console.log('');
+  }
+
+  if (flags.versions || flags.versionBumpRequired) {
+    console.log('  ── Semantic Version Bump Validation ──────────\n');
+    validateVersionBumps();
     console.log('');
   }
 }

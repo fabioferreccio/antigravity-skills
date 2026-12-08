@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dependencies**: Bumped `commander` to `15.1.0`, `yaml` to `2.9.1`, `@commitlint/cli` to `21.2.4`, and `@commitlint/config-conventional` to `21.2.4`.
 
 ### Fixed
+- **CI Quality Gate & Validation Hardening (`scripts/validate.js`, `scripts/sync-catalog.js`, `.github/workflows/`)**:
+  - Implemented real enforcement for `--readme-check` (verifying every skill is registered in the root `README.md` table with matching SemVer version) and `--versions` / `--version-bump-required` (verifying modified skills increment SemVer relative to base ref).
+  - Made `scripts/sync-catalog.js` idempotent (preserving `generated` timestamp when skill metadata is unchanged) to prevent redundant post-merge commits and stacked-PR merge conflicts.
+  - Added `npm test` execution and `set -o pipefail` to `.github/workflows/quality-gate.yml` and full PR branch diffing (`origin/<base_ref>`) to `.github/workflows/validate.yml`.
 - **CLI Global Antigravity Path**: Corrected machine-local installation and diagnostic paths in `cli/commands/install.js` and `cli/commands/doctor.js` to target `~/.gemini/config/skills/`, aligning with Antigravity's native customization discovery system.
 
 ## [1.2.0] - 2026-10-01

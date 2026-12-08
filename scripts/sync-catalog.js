@@ -158,14 +158,41 @@ if (existsSync(PKG_PATH)) {
   packageVersion = pkg.version;
 }
 
-const catalog = {
-  version: packageVersion,
-  generated: new Date().toISOString(),
-  total_skills: skills.length,
-  skills: skills.sort((a, b) => a.name.localeCompare(b.name)),
-};
+const sortedSkills = skills.sort((a, b) => a.name.localeCompare(b.name));
 
-writeFileSync(CATALOG_PATH, JSON.stringify(catalog, null, 2) + '\n');
+let generatedTimestamp = new Date().toISOString();
+let isUnchanged = false;
 
-console.log(`\n  📦 Catalog updated: ${skills.length} skills indexed`);
-console.log(`  📂 Written to: ${CATALOG_PATH}\n`);
+if (existsSync(CATALOG_PATH)) {
+  try {
+    const existing = JSON.parse(readFileSync(CATALOG_PATH, 'utf8'));
+    if (
+      existing &&
+      existing.version === packageVersion &&
+      existing.total_skills === sortedSkills.length &&
+      JSON.stringify(existing.skills) === JSON.stringify(sortedSkills)
+    ) {
+      generatedTimestamp = existing.generated || generatedTimestamp;
+      isUnchanged = true;
+    }
+  } catch {
+    // Regenerate cleanly if existing catalog.json was malformed
+  }
+}
+
+if (isUnchanged) {
+  console.log(`\n  ✨ Catalog already up to date (${sortedSkills.length} skills, zero metadata changes)`);
+  console.log(`  📂 Preserved: ${CATALOG_PATH}\n`);
+} else {
+  const catalog = {
+    version: packageVersion,
+    generated: generatedTimestamp,
+    total_skills: sortedSkills.length,
+    skills: sortedSkills,
+  };
+
+  writeFileSync(CATALOG_PATH, JSON.stringify(catalog, null, 2) + '\n');
+
+  console.log(`\n  📦 Catalog updated: ${sortedSkills.length} skills indexed`);
+  console.log(`  📂 Written to: ${CATALOG_PATH}\n`);
+}
