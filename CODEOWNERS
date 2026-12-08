@@ -4,8 +4,10 @@
 # Default owners for everything
 * @fabioferreccio
 
-# Skills directory — require review for all skill changes
-.agents/skills/ @fabioferreccio
+# Skills & Plugin manifests — require review for all skill/plugin changes
+skills/ @fabioferreccio
+.antigravity-plugin/ @fabioferreccio
+config/ @fabioferreccio
 
 # CI/CD and infrastructure
 .github/ @fabioferreccio

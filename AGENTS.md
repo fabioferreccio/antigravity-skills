@@ -8,7 +8,9 @@ Production-grade public registry of reusable Antigravity Skills — versioned, d
 - **Package Manager**: pnpm
 
 ## Architecture
-This is a monorepo-style skill registry. Skills are located in `.agents/skills/`.
+This is a monorepo-style skill registry and native Antigravity Plugin (`ferreccio-engineering-suite`).
+Skills are located at the repository root in `skills/` (mapped to workspace discovery via `.agents/skills.json`, and exposed to the Antigravity Plugin loader via `.antigravity-plugin/plugin.json`).
+Thematic sub-plugin bundles are defined in `config/plugin-bundles.json` and built via `npm run plugins:build`.
 The CLI tool is in `cli/`.
 
 ## Governance Rules

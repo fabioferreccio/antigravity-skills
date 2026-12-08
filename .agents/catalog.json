@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "generated": "2026-12-07T23:03:28.290Z",
+  "version": "1.3.0",
+  "generated": "2026-12-08T19:46:15.965Z",
   "total_skills": 31,
   "skills": [
     {
@@ -18,7 +18,7 @@
         "cross-platform"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/ai-onboarding",
+      "path": "skills/ai-onboarding",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -36,7 +36,7 @@
         "surgical-edit"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/apply-structural-patch",
+      "path": "skills/apply-structural-patch",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -69,7 +69,7 @@
         "supreme"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/backend-architect",
+      "path": "skills/backend-architect",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -90,7 +90,7 @@
         "cybersecurity"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/bug-hunter",
+      "path": "skills/bug-hunter",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -112,7 +112,7 @@
         "contracts"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/clean-architecture",
+      "path": "skills/clean-architecture",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -135,7 +135,7 @@
         "one-way-door"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/code-review",
+      "path": "skills/code-review",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -156,7 +156,7 @@
         "supreme"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/codebase-design",
+      "path": "skills/codebase-design",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -180,7 +180,7 @@
         "security"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/dba-agent",
+      "path": "skills/dba-agent",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -199,7 +199,7 @@
         "observability"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/devops-agent",
+      "path": "skills/devops-agent",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -220,7 +220,7 @@
         "domain-design"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/enterprise-architect",
+      "path": "skills/enterprise-architect",
       "security": {
         "network": false,
         "filesystem": "read"
@@ -239,7 +239,7 @@
         "docker"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/execute-in-sandbox",
+      "path": "skills/execute-in-sandbox",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -258,7 +258,7 @@
         "context-optimization"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/explore-codebase-ast",
+      "path": "skills/explore-codebase-ast",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -284,7 +284,7 @@
         "yuno-sdk"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/frontend-architect",
+      "path": "skills/frontend-architect",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -321,7 +321,7 @@
         "frontend-architect"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/image-media-engine",
+      "path": "skills/image-media-engine",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -340,7 +340,7 @@
         "local-ai"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/local-ai-orchestrator",
+      "path": "skills/local-ai-orchestrator",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -364,7 +364,7 @@
         "blast-radius"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/migration-reviewer",
+      "path": "skills/migration-reviewer",
       "security": {
         "network": false,
         "filesystem": "read-write",
@@ -385,7 +385,7 @@
         "supreme"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/pr-craftsman",
+      "path": "skills/pr-craftsman",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -406,7 +406,7 @@
         "multi-agent-handoff"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/product-manager",
+      "path": "skills/product-manager",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -425,7 +425,7 @@
         "llm"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/prompt-engineering",
+      "path": "skills/prompt-engineering",
       "security": {
         "network": false,
         "filesystem": "read-write",
@@ -449,7 +449,7 @@
         "anti-tautological"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/qa-engineer",
+      "path": "skills/qa-engineer",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -473,7 +473,7 @@
         "one-way-door"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/quality-gate",
+      "path": "skills/quality-gate",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -492,7 +492,7 @@
         "sre"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/query-homelab-state",
+      "path": "skills/query-homelab-state",
       "security": {
         "network": false,
         "filesystem": "read-only"
@@ -510,7 +510,7 @@
         "efficiency"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/read-file-chunked",
+      "path": "skills/read-file-chunked",
       "security": {
         "network": false,
         "filesystem": "read"
@@ -529,7 +529,7 @@
         "audit"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/repository-maintainer",
+      "path": "skills/repository-maintainer",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -547,7 +547,7 @@
         "prompt-engineering"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/retrospective-agent"
+      "path": "skills/retrospective-agent"
     },
     {
       "name": "scope-architect",
@@ -565,7 +565,7 @@
         "supreme"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/scope-architect",
+      "path": "skills/scope-architect",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -586,7 +586,7 @@
         "cve"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/security-engineer",
+      "path": "skills/security-engineer",
       "security": {
         "network": false,
         "filesystem": "read"
@@ -605,7 +605,7 @@
         "architecture"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/skill-creator",
+      "path": "skills/skill-creator",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -628,7 +628,7 @@
         "pull-request"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/spec-driven-development",
+      "path": "skills/spec-driven-development",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -649,7 +649,7 @@
         "shared-libraries"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/staff-engineer",
+      "path": "skills/staff-engineer",
       "security": {
         "network": false,
         "filesystem": "read-write"
@@ -673,7 +673,7 @@
         "supreme"
       ],
       "scope": "workspace",
-      "path": ".agents/skills/web-pentest-agent",
+      "path": "skills/web-pentest-agent",
       "security": {
         "network": true,
         "filesystem": "read-write",

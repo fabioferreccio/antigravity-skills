@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ferreccio-engineering-suite",
+  "displayName": "Ferreccio Engineering Suite",
+  "version": "1.3.0",
+  "description": "31 production-grade software engineering, autonomous client scoping, Clean Architecture, security pentesting, and QA quality-gate skills.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Fábio Ferreccio",
+    "url": "https://github.com/fabioferreccio"
+  },
+  "homepage": "https://github.com/fabioferreccio/antigravity-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabioferreccio/antigravity-skills.git"
+  },
+  "suggestedPrompts": [
+    "Use /scope-architect to interview me 1-by-1 and build a multi-agent execution plan",
+    "Run /quality-gate to audit this codebase for bugs, OWASP risks, and test gaps",
+    "Use /backend-architect to design a decoupled NestJS Clean Architecture module"
+  ]
+}

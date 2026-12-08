@@ -21,7 +21,7 @@ import { loadCatalog, formatSkillName, printBanner, printSuccess, printError, pr
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const REGISTRY_ROOT = resolve(__dirname, '..', '..', '.agents', 'skills');
+const REGISTRY_ROOT = resolve(__dirname, '..', '..', 'skills');
 
 /**
  * Supported client configurations.

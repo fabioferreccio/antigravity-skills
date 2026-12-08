@@ -36,7 +36,37 @@ Every skill in this registry is:
 
 ## ⚡ Quick Start
 
-### Install Skills
+### Option A: Install as a Native Antigravity Plugin (Recommended)
+
+This repository ships natively as the **`ferreccio-engineering-suite`** Antigravity Plugin (bundling all 31 skills with zero-cost progressive disclosure), plus **6 thematic sub-plugin suites** generated on demand:
+
+```bash
+# 1. Install the complete 31-skill Master Plugin directly via Antigravity CLI
+agy plugin install https://github.com/fabioferreccio/antigravity-skills
+
+# 2. Or install via npx (works even without `agy` in PATH — writes to ~/.gemini/config/plugins/)
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite
+
+# 3. Install ONLY a thematic sub-plugin suite (e.g., Scoping/SDD, Backend/Data, Quality/AppSec)
+npx github:fabioferreccio/antigravity-skills plugin list
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-scoping-sdd
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-backend-data
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-quality-security
+```
+
+| Antigravity Plugin Bundle | Type | Skills | Focus |
+|---|---|---|---|
+| **`ferreccio-engineering-suite`** | Master Plugin | **31** | Complete all-in-one engineering, scoping, architecture, QA & security suite |
+| **`ferreccio-scoping-sdd`** | Thematic Suite | **7** | `scope-architect`, `spec-driven-development`, `product-manager`, `prompt-engineering`, `pr-craftsman`, `retrospective-agent`, `ai-onboarding` |
+| **`ferreccio-backend-data`** | Thematic Suite | **7** | `backend-architect`, `clean-architecture`, `codebase-design`, `enterprise-architect`, `staff-engineer`, `dba-agent`, `migration-reviewer` |
+| **`ferreccio-quality-security`** | Thematic Suite | **6** | `quality-gate`, `code-review`, `bug-hunter`, `qa-engineer`, `security-engineer`, `web-pentest-agent` |
+| **`ferreccio-frontend-media`** | Thematic Suite | **2** | `frontend-architect`, `image-media-engine` |
+| **`ferreccio-devops-governance`** | Thematic Suite | **4** | `devops-agent`, `query-homelab-state`, `skill-creator`, `repository-maintainer` |
+| **`ferreccio-local-mcp`** | Thematic Suite | **5** | `local-ai-orchestrator`, `explore-codebase-ast`, `read-file-chunked`, `apply-structural-patch`, `execute-in-sandbox` |
+
+---
+
+### Option B: Install Individual Skills (Antigravity & Claude Code)
 
 ```bash
 # Install to your current project (workspace-scoped, Antigravity)
@@ -250,9 +280,9 @@ cd antigravity-skills
 pnpm install
 
 # Copy base templates and validate
-mkdir -p .agents/skills/my-skill/examples .agents/skills/my-skill/tests
-cp .agents/templates/SKILL.template.md .agents/skills/my-skill/SKILL.md
-cp .agents/templates/README.template.md .agents/skills/my-skill/README.md
+mkdir -p skills/my-skill/examples skills/my-skill/tests
+cp .agents/templates/SKILL.template.md skills/my-skill/SKILL.md
+cp .agents/templates/README.template.md skills/my-skill/README.md
 npm run catalog:sync && npm run validate
 ```
 
@@ -261,7 +291,7 @@ npm run catalog:sync && npm run validate
 Every skill follows this standard structure:
 
 ```
-.agents/skills/<skill-name>/
+skills/<skill-name>/
 ├── SKILL.md          # Core instructions + YAML frontmatter (REQUIRED)
 ├── README.md         # Human-readable documentation (REQUIRED)
 ├── examples/         # Usage examples (REQUIRED, ≥1 file)
@@ -328,10 +358,14 @@ git push origin main --tags
 
 ```
 antigravity-skills/
-├── .agents/              # Antigravity workspace
-│   ├── skills/           # Published skills registry
+├── .antigravity-plugin/  # Native Antigravity Plugin manifest (ferreccio-engineering-suite)
+├── assets/               # Square 1:1 plugin SVG logo
+├── skills/               # Canonical published skills registry (31 skills)
+├── config/               # Thematic sub-plugin suite definitions (plugin-bundles.json)
+├── .agents/              # Antigravity workspace orientation
+│   ├── skills.json       # Maps workspace discovery to ./skills (zero duplication)
 │   ├── templates/        # Skill templates
-│   ├── rules/            # Governance rules (always active)
+│   ├── rules/            # Governance rules (always active for repo contributors)
 │   ├── catalog.json      # Auto-generated index
 │   └── context.md        # Agent orientation
 ├── cli/                  # npx CLI tool

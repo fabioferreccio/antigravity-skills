@@ -33,9 +33,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const ROOT = resolve(__dirname, '..');
 const IS_CUSTOM_SKILLS_ROOT = Boolean(process.env.ANTIGRAVITY_SKILLS_ROOT);
-const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, '.agents', 'skills');
+const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, 'skills');
 const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents', 'catalog.json');
 const README_PATH = process.env.ANTIGRAVITY_README_PATH || join(ROOT, 'README.md');
+const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
+const WORKSPACE_SKILLS_JSON_PATH = join(ROOT, '.agents', 'skills.json');
+const BUNDLES_CONFIG_PATH = join(ROOT, 'config', 'plugin-bundles.json');
+const PKG_PATH = join(ROOT, 'package.json');
 const GIT_CWD = process.env.ANTIGRAVITY_GIT_CWD || ROOT;
 
 // ─── Parse CLI Flags ─────────────────────────────────────────────
@@ -49,6 +53,7 @@ const flags = {
   readmeCheck:
     args.includes('--readme-check') ||
     (runDefaultSuite && (!IS_CUSTOM_SKILLS_ROOT || Boolean(process.env.ANTIGRAVITY_README_PATH))),
+  plugin: args.includes('--plugin') || (runDefaultSuite && !IS_CUSTOM_SKILLS_ROOT),
   versions: args.includes('--versions'),
   versionBumpRequired: args.includes('--version-bump-required'),
   changed: args.includes('--changed') ? JSON.parse(args[args.indexOf('--changed') + 1]) : null,
@@ -325,7 +330,7 @@ function resolveBaseRef() {
 // ─── Detect Changed Skills Against Base Ref ─────────────────────
 function detectChangedSkills(baseRef) {
   try {
-    const diffOutput = execSync(`git diff --name-only ${baseRef} HEAD -- .agents/skills/`, {
+    const diffOutput = execSync(`git diff -M --name-only ${baseRef} HEAD -- skills/ .agents/skills/`, {
       cwd: GIT_CWD,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -336,7 +341,9 @@ function detectChangedSkills(baseRef) {
       const normalized = rawLine.trim().replace(/\\/g, '/');
       if (!normalized) continue;
       const parts = normalized.split('/');
-      if (parts[0] === '.agents' && parts[1] === 'skills' && parts[2]) {
+      if (parts[0] === 'skills' && parts[1]) {
+        changedSet.add(parts[1]);
+      } else if (parts[0] === '.agents' && parts[1] === 'skills' && parts[2]) {
         changedSet.add(parts[2]);
       }
     }
@@ -370,14 +377,35 @@ function validateVersionBumps() {
       continue;
     }
 
-    let previousContent = null;
+    // Check if git diff -M has actual content hunks (ignore pure 100% path relocations)
     try {
-      previousContent = execSync(`git show ${baseRef}:.agents/skills/${skill}/SKILL.md`, {
-        cwd: GIT_CWD,
-        encoding: 'utf8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-      });
+      const contentDiff = execSync(
+        `git diff -M ${baseRef} HEAD -- "skills/${skill}" ".agents/skills/${skill}"`,
+        { cwd: GIT_CWD, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+      );
+      if (contentDiff && !/^@@ /m.test(contentDiff)) {
+        pass(`${skill}: relocated cleanly with zero content changes (v${currentFm.version})`);
+        continue;
+      }
     } catch {
+      // Proceed to standard git show comparison
+    }
+
+    let previousContent = null;
+    for (const candidatePath of [`skills/${skill}/SKILL.md`, `.agents/skills/${skill}/SKILL.md`]) {
+      try {
+        previousContent = execSync(`git show ${baseRef}:${candidatePath}`, {
+          cwd: GIT_CWD,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        });
+        if (previousContent) break;
+      } catch {
+        // Try next candidate path
+      }
+    }
+
+    if (!previousContent) {
       // File did not exist in baseRef -> newly created skill
       pass(`${skill}: new skill added at v${currentFm.version}`);
       continue;
@@ -396,6 +424,138 @@ function validateVersionBumps() {
         `${skill}: skill files changed since ${baseRef.slice(0, 12)}, but version (${currentFm.version}) was NOT bumped above ${previousFm.version}`
       );
     }
+  }
+}
+
+// ─── Validate Native Antigravity Plugin & Thematic Bundles ──────
+function validatePluginArchitecture(skills) {
+  const forbiddenBrandPrefix = /^(antigravity|gemini|claude|cursor)\b/i;
+  const kebabRegex = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+  // 1. Workspace .agents/skills.json redirection
+  if (!existsSync(WORKSPACE_SKILLS_JSON_PATH)) {
+    fail('.agents/skills.json is MISSING (required to map workspace discovery to root ./skills)');
+  } else {
+    try {
+      const wsSkillsCfg = JSON.parse(readFileSync(WORKSPACE_SKILLS_JSON_PATH, 'utf8'));
+      const hasSkillsEntry =
+        Array.isArray(wsSkillsCfg.entries) && wsSkillsCfg.entries.some((e) => e.path === 'skills');
+      if (hasSkillsEntry) {
+        pass('.agents/skills.json maps workspace discovery to root "skills" directory');
+      } else {
+        fail('.agents/skills.json must contain an entry with { "path": "skills" }');
+      }
+    } catch (err) {
+      fail(`.agents/skills.json parse error: ${err.message}`);
+    }
+  }
+
+  // 2. Root .antigravity-plugin/plugin.json manifest
+  if (!existsSync(PLUGIN_MANIFEST_PATH)) {
+    fail('.antigravity-plugin/plugin.json is MISSING');
+    return;
+  }
+
+  let masterManifest;
+  try {
+    masterManifest = JSON.parse(readFileSync(PLUGIN_MANIFEST_PATH, 'utf8'));
+  } catch (err) {
+    fail(`.antigravity-plugin/plugin.json parse error: ${err.message}`);
+    return;
+  }
+
+  if (!masterManifest.name || !kebabRegex.test(masterManifest.name)) {
+    fail(`.antigravity-plugin/plugin.json 'name' ("${masterManifest.name}") must be valid kebab-case`);
+  } else if (forbiddenBrandPrefix.test(masterManifest.name)) {
+    fail(`.antigravity-plugin/plugin.json 'name' ("${masterManifest.name}") must NOT start with Antigravity/Gemini/Claude/Cursor`);
+  } else {
+    pass(`Master plugin name "${masterManifest.name}" is valid and Marketplace-compliant`);
+  }
+
+  if (!masterManifest.displayName || forbiddenBrandPrefix.test(masterManifest.displayName)) {
+    fail(`.antigravity-plugin/plugin.json 'displayName' must be present and must NOT start with Antigravity/Gemini/Claude/Cursor`);
+  } else {
+    pass(`Master plugin displayName "${masterManifest.displayName}" is Marketplace-compliant`);
+  }
+
+  if (existsSync(PKG_PATH)) {
+    const pkg = JSON.parse(readFileSync(PKG_PATH, 'utf8'));
+    if (masterManifest.version === pkg.version) {
+      pass(`Master plugin version (${masterManifest.version}) matches package.json`);
+    } else {
+      fail(`Master plugin version (${masterManifest.version}) does NOT match package.json (${pkg.version})`);
+    }
+  }
+
+  if (masterManifest.logo) {
+    const logoPath = join(ROOT, masterManifest.logo);
+    if (existsSync(logoPath)) {
+      pass(`Master plugin logo "${masterManifest.logo}" exists`);
+    } else {
+      fail(`Master plugin logo "${masterManifest.logo}" does NOT exist at ${logoPath}`);
+    }
+  } else {
+    warn('Master plugin has no bundled logo configured');
+  }
+
+  if (
+    Array.isArray(masterManifest.suggestedPrompts) &&
+    masterManifest.suggestedPrompts.length >= 1 &&
+    masterManifest.suggestedPrompts.length <= 3
+  ) {
+    pass(`Master plugin defines ${masterManifest.suggestedPrompts.length} starter prompt(s)`);
+  } else {
+    fail('Master plugin suggestedPrompts must contain 1 to 3 starter prompts');
+  }
+
+  // 3. Thematic Sub-Plugin Bundles (config/plugin-bundles.json)
+  if (!existsSync(BUNDLES_CONFIG_PATH)) {
+    fail('config/plugin-bundles.json is MISSING');
+    return;
+  }
+
+  try {
+    const bundlesCfg = JSON.parse(readFileSync(BUNDLES_CONFIG_PATH, 'utf8'));
+    if (!Array.isArray(bundlesCfg.bundles) || bundlesCfg.bundles.length === 0) {
+      fail('config/plugin-bundles.json must contain a non-empty "bundles" array');
+      return;
+    }
+
+    const seenBundleNames = new Set([masterManifest.name]);
+    const coveredSkills = new Set();
+
+    for (const bundle of bundlesCfg.bundles) {
+      if (!bundle.name || !kebabRegex.test(bundle.name) || forbiddenBrandPrefix.test(bundle.name)) {
+        fail(`Sub-bundle "${bundle.name}" must be kebab-case and must NOT lead with Antigravity/Gemini/Claude/Cursor`);
+      } else if (seenBundleNames.has(bundle.name)) {
+        fail(`Duplicate plugin bundle name "${bundle.name}"`);
+      } else {
+        seenBundleNames.add(bundle.name);
+        pass(`Thematic sub-bundle "${bundle.name}" manifest definition is valid`);
+      }
+
+      if (!Array.isArray(bundle.skills) || bundle.skills.length === 0) {
+        fail(`Sub-bundle "${bundle.name}" has no skills assigned`);
+        continue;
+      }
+
+      for (const sName of bundle.skills) {
+        if (!skills.includes(sName)) {
+          fail(`Sub-bundle "${bundle.name}" references unknown skill "${sName}"`);
+        } else {
+          coveredSkills.add(sName);
+        }
+      }
+    }
+
+    const uncovered = skills.filter((s) => !coveredSkills.has(s));
+    if (uncovered.length > 0) {
+      warn(`Skills not assigned to any thematic sub-bundle in config/plugin-bundles.json: ${uncovered.join(', ')}`);
+    } else {
+      pass(`All ${skills.length} registry skills are covered across ${bundlesCfg.bundles.length} thematic sub-bundles`);
+    }
+  } catch (err) {
+    fail(`config/plugin-bundles.json parse error: ${err.message}`);
   }
 }
 
@@ -442,6 +602,12 @@ if (skills.length === 0) {
   if (flags.readmeCheck) {
     console.log('  ── Root README Skills Table Validation ───────\n');
     validateReadmeTable(skills);
+    console.log('');
+  }
+
+  if (flags.plugin) {
+    console.log('  ── Antigravity Plugin & Bundles Validation ───\n');
+    validatePluginArchitecture(skills);
     console.log('');
   }
 

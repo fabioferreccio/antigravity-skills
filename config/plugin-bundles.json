@@ -1,0 +1,112 @@
+{
+  "master": {
+    "name": "ferreccio-engineering-suite",
+    "displayName": "Ferreccio Engineering Suite",
+    "description": "Complete 31-skill software engineering, autonomous client scoping, Clean Architecture, security pentesting, and QA quality-gate suite."
+  },
+  "bundles": [
+    {
+      "name": "ferreccio-scoping-sdd",
+      "displayName": "Ferreccio Scoping & Spec-Driven Delivery",
+      "description": "Autonomous 1-by-1 client scoping, Spec-Driven Development, product strategy, prompt packs, visual PR crafting, and retrospective memory.",
+      "skills": [
+        "ai-onboarding",
+        "pr-craftsman",
+        "product-manager",
+        "prompt-engineering",
+        "retrospective-agent",
+        "scope-architect",
+        "spec-driven-development"
+      ],
+      "suggestedPrompts": [
+        "Use /scope-architect to interview me 1-by-1 and build a multi-agent execution plan",
+        "Start /spec-driven-development to lock a specification and wave plan for a new feature",
+        "Use /pr-craftsman to generate a visual Mermaid PR summary with door classification"
+      ]
+    },
+    {
+      "name": "ferreccio-backend-data",
+      "displayName": "Ferreccio Backend, Clean Arch & Data Suite",
+      "description": "Enterprise NestJS Clean Architecture, DDD, deep module design, database performance tuning, and safe migration approvals.",
+      "skills": [
+        "backend-architect",
+        "clean-architecture",
+        "codebase-design",
+        "dba-agent",
+        "enterprise-architect",
+        "migration-reviewer",
+        "staff-engineer"
+      ],
+      "suggestedPrompts": [
+        "Use /backend-architect to design a decoupled NestJS Clean Architecture module",
+        "Audit our module boundaries for shallow pass-throughs with /codebase-design",
+        "Review this database migration for lock risks and rollback safety with /migration-reviewer"
+      ]
+    },
+    {
+      "name": "ferreccio-quality-security",
+      "displayName": "Ferreccio Quality Gate, Review & AppSec Suite",
+      "description": "Polyglot code review, ruthless release quality gating, adversarial bug hunting, destructive QA testing, and OWASP web pentesting.",
+      "skills": [
+        "bug-hunter",
+        "code-review",
+        "qa-engineer",
+        "quality-gate",
+        "security-engineer",
+        "web-pentest-agent"
+      ],
+      "suggestedPrompts": [
+        "Run /quality-gate to audit this codebase for bugs, OWASP risks, and test coverage gaps",
+        "Review my current branch changes with /code-review and classify One-Way Doors",
+        "Run an adversarial bug and test fragility sweep across the repository with /bug-hunter"
+      ]
+    },
+    {
+      "name": "ferreccio-frontend-media",
+      "displayName": "Ferreccio Frontend & Brand Media Suite",
+      "description": "Atomic/Compound/Headless component architecture, WCAG 2.2 accessibility, true SVG vectorization, and 300 DPI agency brandbooks.",
+      "skills": [
+        "frontend-architect",
+        "image-media-engine"
+      ],
+      "suggestedPrompts": [
+        "Design an accessible compound React component architecture with /frontend-architect",
+        "Vectorize our brand mark and generate a 300 DPI Brandbook with /image-media-engine",
+        "Audit our frontend state management and design tokens with /frontend-architect"
+      ]
+    },
+    {
+      "name": "ferreccio-devops-governance",
+      "displayName": "Ferreccio DevOps, SRE & Skill Governance Suite",
+      "description": "CI/CD platform engineering, Docker/Kubernetes homelab diagnostics, guided skill creation, and autonomous registry maintenance.",
+      "skills": [
+        "devops-agent",
+        "query-homelab-state",
+        "repository-maintainer",
+        "skill-creator"
+      ],
+      "suggestedPrompts": [
+        "Design a resilient CI/CD pipeline and observability baseline with /devops-agent",
+        "Check container health and resource bottlenecks with /query-homelab-state",
+        "Scaffold and validate a new modular agent skill with /skill-creator"
+      ]
+    },
+    {
+      "name": "ferreccio-local-mcp",
+      "displayName": "Ferreccio Local AI & Token Optimization Suite",
+      "description": "Token-saving AST codebase mapping, chunked file reading, unified Git patching, Docker sandbox execution, and local AI orchestration.",
+      "skills": [
+        "apply-structural-patch",
+        "execute-in-sandbox",
+        "explore-codebase-ast",
+        "local-ai-orchestrator",
+        "read-file-chunked"
+      ],
+      "suggestedPrompts": [
+        "Map the project class and interface hierarchy without bloating context via /explore-codebase-ast",
+        "Inspect specific line ranges of a large file safely using /read-file-chunked",
+        "Run generated tests inside an isolated container using /execute-in-sandbox"
+      ]
+    }
+  ]
+}

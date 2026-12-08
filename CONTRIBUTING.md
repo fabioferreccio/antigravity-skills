@@ -35,11 +35,11 @@ cd antigravity-skills
 # 2. Install dependencies
 npm install
 
-# 3. Create a new skill using the scaffolder
-node scripts/scaffold-skill.js --name my-skill
+# 3. Create a new skill using the /skill-creator meta-skill (or copy .agents/templates/)
+mkdir -p skills/my-skill/examples skills/my-skill/tests
 
 # 4. Develop your skill
-# Edit .agents/skills/my-skill/SKILL.md
+# Edit skills/my-skill/SKILL.md
 
 # 5. Validate before committing
 npm run validate
@@ -71,7 +71,7 @@ Every skill submitted to this registry **MUST**:
 Every skill must follow this exact directory structure:
 
 ```
-.agents/skills/<skill-name>/
+skills/<skill-name>/
 ├── SKILL.md          # REQUIRED — Core instructions and frontmatter
 ├── README.md         # REQUIRED — Human-readable documentation
 ├── examples/         # REQUIRED — At least one usage example
