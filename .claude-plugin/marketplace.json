@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ferreccio-engineering-suite",
+  "description": "31 production-grade software engineering, autonomous client scoping, Clean Architecture, security pentesting, and QA quality-gate skills.",
+  "owner": {
+    "name": "Fábio Ferreccio",
+    "url": "https://github.com/fabioferreccio"
+  },
+  "metadata": {
+    "version": "1.3.1",
+    "description": "Ferreccio Engineering Suite — dual Antigravity & Claude Code plugin bundling 31 production-grade skills."
+  },
+  "plugins": [
+    {
+      "name": "ferreccio-engineering-suite",
+      "description": "31 production-grade software engineering, autonomous client scoping, Clean Architecture, security pentesting, and QA quality-gate skills.",
+      "version": "1.3.1",
+      "author": {
+        "name": "Fábio Ferreccio"
+      },
+      "category": "development",
+      "source": "./",
+      "homepage": "https://github.com/fabioferreccio/antigravity-skills#readme"
+    }
+  ]
+}
