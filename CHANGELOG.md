@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-08
+
 ### Added
 - **Native Antigravity Plugin Architecture (`ferreccio-engineering-suite` v1.3.0 + Automated Thematic Sub-Bundles)**:
   - Packaged repository root as a native Antigravity Plugin (`.antigravity-plugin/plugin.json` + 1:1 vector `assets/logo.svg` + root `skills/` directory) installable directly via `agy plugin install https://github.com/fabioferreccio/antigravity-skills` and compliant with Antigravity Partner Marketplace validation rules.
