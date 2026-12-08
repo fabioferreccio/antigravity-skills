@@ -128,21 +128,41 @@ export function buildBundleToDirectory(bundleName, targetPluginDir, options = {}
   mkdirSync(join(targetPluginDir, 'assets'), { recursive: true });
   mkdirSync(join(targetPluginDir, 'skills'), { recursive: true });
 
-  // 1. Write standard root plugin.json
-  const manifest = {
-    $schema: 'https://antigravity.google/schemas/v1/plugin.json',
-    name: spec.name,
-    displayName: spec.displayName,
-    version: masterManifest.version,
-    description: spec.description,
-    logo: 'assets/logo.svg',
-    author: masterManifest.author,
-    homepage: masterManifest.homepage,
-    repository: masterManifest.repository,
-    suggestedPrompts: (spec.suggestedPrompts || []).slice(0, 3),
-  };
+  // 1. Write standard root plugin.json (Antigravity) and/or .claude-plugin/plugin.json (Claude Code)
+  if (options.client === 'claude') {
+    mkdirSync(join(targetPluginDir, '.claude-plugin'), { recursive: true });
+    const claudeManifest = {
+      name: spec.name,
+      version: masterManifest.version,
+      description: spec.description,
+      author: masterManifest.author,
+      homepage: masterManifest.homepage,
+      repository:
+        typeof masterManifest.repository === 'string'
+          ? masterManifest.repository
+          : masterManifest.repository?.url,
+      license: 'MIT',
+    };
+    writeFileSync(
+      join(targetPluginDir, '.claude-plugin', 'plugin.json'),
+      JSON.stringify(claudeManifest, null, 2) + '\n'
+    );
+  } else {
+    const manifest = {
+      $schema: 'https://antigravity.google/schemas/v1/plugin.json',
+      name: spec.name,
+      displayName: spec.displayName,
+      version: masterManifest.version,
+      description: spec.description,
+      logo: 'assets/logo.svg',
+      author: masterManifest.author,
+      homepage: masterManifest.homepage,
+      repository: masterManifest.repository,
+      suggestedPrompts: (spec.suggestedPrompts || []).slice(0, 3),
+    };
 
-  writeFileSync(join(targetPluginDir, 'plugin.json'), JSON.stringify(manifest, null, 2) + '\n');
+    writeFileSync(join(targetPluginDir, 'plugin.json'), JSON.stringify(manifest, null, 2) + '\n');
+  }
 
   // 2. Copy bundled square SVG logo
   if (existsSync(LOGO_SOURCE_PATH)) {

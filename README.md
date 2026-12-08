@@ -36,22 +36,29 @@ Every skill in this registry is:
 
 ## ⚡ Quick Start
 
-### Option A: Install as a Native Antigravity Plugin (Recommended)
+### Option A: Install as a Native Plugin (Antigravity & Claude Code — Recommended)
 
-This repository ships natively as the **`ferreccio-engineering-suite`** Antigravity Plugin (bundling all 31 skills with zero-cost progressive disclosure), plus **6 thematic sub-plugin suites** generated on demand:
+This repository ships natively as the **`ferreccio-engineering-suite`** plugin (`.antigravity-plugin/plugin.json` + `.claude-plugin/plugin.json`, bundling all 31 skills with zero-cost progressive disclosure), plus **6 thematic sub-plugin suites** generated on demand:
 
 ```bash
 # 1. Install the complete 31-skill Master Plugin directly via Antigravity CLI
 agy plugin install https://github.com/fabioferreccio/antigravity-skills
 
-# 2. Or install via npx (works even without `agy` in PATH — writes to ~/.gemini/config/plugins/)
+# 2. Install or UPDATE in-place via npx (works without `agy` in PATH — safe on Windows while IDE is open!)
 npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite --force
 
-# 3. Install ONLY a thematic sub-plugin suite (e.g., Scoping/SDD, Backend/Data, Quality/AppSec)
+# 3. Install or UPDATE for Claude Code (~/.claude/plugins/) or BOTH clients at once
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite --claude --force
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite --all-clients --force
+
+#    Load directly in Claude Code CLI:
+claude --plugin-dir ~/.claude/plugins/ferreccio-engineering-suite
+
+# 4. Install ONLY a thematic sub-plugin suite (e.g., Scoping/SDD, Backend/Data, Quality/AppSec)
 npx github:fabioferreccio/antigravity-skills plugin list
-npx github:fabioferreccio/antigravity-skills plugin install ferreccio-scoping-sdd
-npx github:fabioferreccio/antigravity-skills plugin install ferreccio-backend-data
-npx github:fabioferreccio/antigravity-skills plugin install ferreccio-quality-security
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-scoping-sdd --force
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-backend-data --claude --force
 ```
 
 | Antigravity Plugin Bundle | Type | Skills | Focus |

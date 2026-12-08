@@ -121,8 +121,10 @@ pluginCmd
   .command('install [bundle-name]')
   .alias('i')
   .description('Install master plugin (ferreccio-engineering-suite), a thematic suite, or "all-suites"')
-  .option('-w, --workspace', 'Install into current workspace (.agents/plugins/) instead of global')
-  .option('-f, --force', 'Overwrite existing installed plugin bundle')
+  .option('-w, --workspace', 'Install into current workspace (.agents/plugins/ or .claude/plugins/) instead of global')
+  .option('-c, --claude', 'Install for Claude Code (~/.claude/plugins/)')
+  .option('-a, --all-clients', 'Install for both Antigravity and Claude Code')
+  .option('-f, --force', 'Update/overwrite existing installed plugin bundle in-place')
   .action(async (bundleName, options) => {
     const { installPlugin } = await import('./commands/plugin.js');
     await installPlugin(bundleName, options);
