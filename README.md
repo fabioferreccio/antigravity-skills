@@ -48,12 +48,13 @@ agy plugin install https://github.com/fabioferreccio/antigravity-skills
 npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite
 npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite --force
 
-# 3. Install natively in Claude Code via Marketplace (zero manual folder moves!)
-claude plugin marketplace add fabioferreccio/antigravity-skills
+# 3. Install natively in Claude Code via Local Marketplace (no Git auth required in Claude!)
+npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite --claude --force
+claude plugin marketplace add ~/.claude/plugins/marketplaces/ferreccio-engineering-suite
 claude plugin install ferreccio-engineering-suite@ferreccio-engineering-suite
 
-#    Or install/update via npx for Claude Code (~/.claude/plugins/) or BOTH clients at once
-npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite --claude --force
+#    (Or directly via GitHub if Git is configured in Claude Code, or install BOTH clients at once):
+#    claude plugin marketplace add fabioferreccio/antigravity-skills
 npx github:fabioferreccio/antigravity-skills plugin install ferreccio-engineering-suite --all-clients --force
 
 # 4. Install ONLY a thematic sub-plugin suite (e.g., Scoping/SDD, Backend/Data, Quality/AppSec)
