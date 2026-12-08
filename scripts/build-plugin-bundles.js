@@ -131,21 +131,48 @@ export function buildBundleToDirectory(bundleName, targetPluginDir, options = {}
   // 1. Write standard root plugin.json (Antigravity) and/or .claude-plugin/plugin.json (Claude Code)
   if (options.client === 'claude') {
     mkdirSync(join(targetPluginDir, '.claude-plugin'), { recursive: true });
+    const repoUrl =
+      typeof masterManifest.repository === 'string'
+        ? masterManifest.repository
+        : masterManifest.repository?.url;
     const claudeManifest = {
       name: spec.name,
       version: masterManifest.version,
       description: spec.description,
       author: masterManifest.author,
       homepage: masterManifest.homepage,
-      repository:
-        typeof masterManifest.repository === 'string'
-          ? masterManifest.repository
-          : masterManifest.repository?.url,
+      repository: repoUrl,
       license: 'MIT',
     };
     writeFileSync(
       join(targetPluginDir, '.claude-plugin', 'plugin.json'),
       JSON.stringify(claudeManifest, null, 2) + '\n'
+    );
+
+    const claudeMarketplace = {
+      $schema: 'https://anthropic.com/claude-code/marketplace.schema.json',
+      name: spec.name,
+      description: spec.description,
+      owner: masterManifest.author,
+      metadata: {
+        version: masterManifest.version,
+        description: `${spec.displayName} — Claude Code local marketplace bundle.`,
+      },
+      plugins: [
+        {
+          name: spec.name,
+          description: spec.description,
+          version: masterManifest.version,
+          author: { name: masterManifest.author?.name || 'Fábio Ferreccio' },
+          category: 'development',
+          source: './',
+          homepage: masterManifest.homepage,
+        },
+      ],
+    };
+    writeFileSync(
+      join(targetPluginDir, '.claude-plugin', 'marketplace.json'),
+      JSON.stringify(claudeMarketplace, null, 2) + '\n'
     );
   } else {
     const manifest = {

@@ -161,17 +161,28 @@ describe('CLI Commands', () => {
     assert.ok(existsSync(installedPluginManifest), 'Bundled plugin.json should exist in global plugins directory');
     assert.ok(existsSync(installedScopeSkill), 'Bundled scope-architect SKILL.md should exist inside plugin');
 
-    // Also verify --claude --force plugin install
+    // Also verify --claude --force plugin install into marketplaces/ with marketplace.json
     const claudeResult = runCLI('plugin install ferreccio-scoping-sdd --claude --force', { cwd: tempDir });
     assert.match(claudeResult, /Claude Code Plugin "ferreccio-scoping-sdd"/, 'Should install Claude Code plugin');
     const claudeManifest = join(
       tempDir,
       '.claude',
       'plugins',
+      'marketplaces',
       'ferreccio-scoping-sdd',
       '.claude-plugin',
       'plugin.json'
     );
-    assert.ok(existsSync(claudeManifest), 'Bundled .claude-plugin/plugin.json should exist in global Claude plugins directory');
+    const claudeMarketplace = join(
+      tempDir,
+      '.claude',
+      'plugins',
+      'marketplaces',
+      'ferreccio-scoping-sdd',
+      '.claude-plugin',
+      'marketplace.json'
+    );
+    assert.ok(existsSync(claudeManifest), 'Bundled .claude-plugin/plugin.json should exist in Claude marketplaces dir');
+    assert.ok(existsSync(claudeMarketplace), 'Bundled .claude-plugin/marketplace.json should exist in Claude marketplaces dir');
   });
 });

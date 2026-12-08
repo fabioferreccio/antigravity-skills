@@ -30,8 +30,8 @@ const PLUGIN_CLIENTS = {
   },
   claude: {
     label: 'Claude Code',
-    globalBase: () => join(homedir(), '.claude', 'plugins'),
-    workspaceBase: () => join(process.cwd(), '.claude', 'plugins'),
+    globalBase: () => join(homedir(), '.claude', 'plugins', 'marketplaces'),
+    workspaceBase: () => join(process.cwd(), '.claude', 'plugins', 'marketplaces'),
   },
 };
 
@@ -119,7 +119,8 @@ export async function installPlugin(bundleName = 'ferreccio-engineering-suite', 
         if (client === 'antigravity') {
           console.log(`    🔗 Manage UI:  customization://${built.name}\n`);
         } else {
-          console.log(`    🚀 Load CLI:   claude --plugin-dir "${built.path}"\n`);
+          console.log(`    🚀 Register:   claude plugin marketplace add "${built.path}"`);
+          console.log(`    📦 Install:    claude plugin install ${built.name}@${built.name}\n`);
         }
       } catch (err) {
         printError(`Failed to install plugin "${name}" for ${clientCfg.label}: ${err.message}`);
