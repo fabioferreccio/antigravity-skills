@@ -16,7 +16,7 @@
  *   node scripts/build-plugin-bundles.js --out /custom/dir
  */
 
-import { existsSync, mkdirSync, cpSync, rmSync, readFileSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, cpSync, rmSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { join, resolve, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -118,7 +118,11 @@ export function buildBundleToDirectory(bundleName, targetPluginDir, options = {}
     if (options.clean === false) {
       throw new Error(`Target directory already exists: ${targetPluginDir}`);
     }
-    rmSync(targetPluginDir, { recursive: true, force: true });
+    // Clean child entries in-place instead of deleting the root folder itself so Windows
+    // directory watcher handles held by a running Antigravity IDE never trigger EPERM / Access Denied.
+    for (const child of readdirSync(targetPluginDir)) {
+      rmSync(join(targetPluginDir, child), { recursive: true, force: true });
+    }
   }
 
   mkdirSync(join(targetPluginDir, 'assets'), { recursive: true });

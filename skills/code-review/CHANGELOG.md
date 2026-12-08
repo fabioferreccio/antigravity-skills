@@ -5,6 +5,11 @@ All notable changes to the `code-review` skill will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-08
+
+### Changed
+- **Antigravity Plugin 24KB Body Compliance (`SKILL.md` + `references/output-and-posting-templates.md`)**: Extracted verbatim Phase 6 Markdown report templates and Phase 7 anchor pre-validation details into `references/output-and-posting-templates.md`, reducing `SKILL.md` body size from 27,940 bytes to ~13,500 bytes so 100% of the kernel loads without truncation in the Antigravity Plugin runtime.
+
 ## [1.4.0] - 2026-10-06
 
 ### Added

@@ -196,6 +196,17 @@ function validateFrontmatter(skillName) {
       fail(`${skillName}: name "${fm.name}" is NOT valid kebab-case`);
     }
   }
+
+  // Body size must fit Antigravity Plugin Loader's 24,000-byte SKILL.md body cap
+  const bodyContent = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+  const bodyBytes = Buffer.byteLength(bodyContent, 'utf8');
+  if (bodyBytes <= 24000) {
+    pass(`${skillName}: SKILL.md body size (${bodyBytes} B) is within 24,000-byte plugin limit`);
+  } else {
+    fail(
+      `${skillName}: SKILL.md body size (${bodyBytes} B) exceeds Antigravity's 24,000-byte limit — extract sections to references/`
+    );
+  }
 }
 
 // ─── Check Duplicates ───────────────────────────────────────────

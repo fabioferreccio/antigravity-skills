@@ -1,6 +1,6 @@
 # code-review
 
-> **Version**: 1.4.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
+> **Version**: 1.4.1 · **Scope**: workspace · **Author**: Fábio Ferreccio
 
 ## Overview
 
