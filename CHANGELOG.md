@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **`skill-creator` (bumped to v3.0.0)**: Refactored for token efficiency, deterministic scaffolding, and adaptive discovery:
+  - Replaced the fixed 5-question discovery cap with an adaptive `/grill-me`-style 1-by-1 decision-tree interview (with `(Recommended)` options and silent codebase exploration).
+  - Consolidated 14 redundant files (`agents/`, `graph/`, and 4 old `references/`) into 2 lean on-demand references (`references/architecture-and-levels.md` and `references/conventions-and-safety.md`) and removed dead file `graph/ontology.yaml`.
+  - Added deterministic Node.js scaffolding script (`scripts/scaffold-skill.mjs`).
+  - Fixed registry path drift (`.agents/skills/` → `skills/`), added negative triggering boundaries (`< 200 chars` description), capped retry loops (`max 2`), added prompt-injection Trust Boundaries, and aligned Phase 6 with root `README.md` and Conventional Commit scope governance.
+
 ## [1.3.1] - 2026-12-08
 
 ### Added

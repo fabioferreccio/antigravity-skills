@@ -1,6 +1,6 @@
 {
   "version": "1.3.1",
-  "generated": "2026-12-08T20:35:48.251Z",
+  "generated": "2026-12-09T02:37:57.649Z",
   "total_skills": 31,
   "skills": [
     {
@@ -594,8 +594,8 @@
     },
     {
       "name": "skill-creator",
-      "version": "2.0.0",
-      "description": "Interactive meta-skill that designs, scaffolds, validates, and evolves Antigravity Skills using modular architecture, internal agentic reasoning, structured knowledge graphs, and production-grade outputs. Activates when the user wants to create, teach, or add a new skill to the registry.",
+      "version": "3.0.0",
+      "description": "Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code.",
       "author": "Fábio Ferreccio",
       "tags": [
         "scaffolding",

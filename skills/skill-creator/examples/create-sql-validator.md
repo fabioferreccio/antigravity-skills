@@ -1,4 +1,4 @@
-# Example: Creating a SQL Schema Validator Skill
+# Example: Creating a SQL Schema Validator Skill (v3.0.0)
 
 ## User Request
 
@@ -6,102 +6,91 @@
 
 ## Expected Agent Behavior
 
-### Phase 1: Discovery
+### Phase 1: Adaptive Discovery (1-by-1 Decision-Tree Interview)
 
-The agent asks in Portuguese:
+The agent explores the repo silently first, then asks one question at a time in Portuguese with a `(Recommended)` option until all design branches are resolved:
 
+```text
+Q1: Quais frameworks/ORMs essa skill deve cobrir?
+- (Recommended) Raw SQL + Prisma + Knex
+- Apenas Raw SQL
+- Apenas Prisma
 ```
-Vou te ajudar a criar essa skill. Algumas perguntas:
 
-1. Esse problema de validação de schemas SQL acontece com frequência no seu dia a dia?
-2. Quem vai usar? Só você ou o time inteiro?
-3. Quais frameworks/ORMs estão envolvidos? (Prisma, Knex, raw SQL?)
-4. O que seria uma falha inaceitável? (ex: deixar passar uma migration com lock)
-5. Quais frases deveriam ativar a skill?
-   → "validate SQL schema", "check database naming", "review migrations"
-```
+*(Continues 1-by-1 only for unresolved branches: unacceptable failures, scope, target triggers.)*
 
 ### Phase 2: Skill Fit Test
 
-```
+```text
 ✅ Skill Fit Test PASSED:
-  - Repeated workflow: Yes (every migration)
-  - Saves time: Yes (manual review takes 10+ min)
-  - Reduces errors: Yes (naming inconsistencies cause production bugs)
-  - Enforces standards: Yes (team naming conventions)
+  - Repeated workflow: Yes (> 3x/week on PRs)
+  - Saves time: Yes (> 5 min per migration review)
+  - Reduces errors: Yes (> 10% manual error rate on lock/naming checks)
 ```
 
-### Phase 3: Architecture Decision
+### Phase 3: Architecture & Deterministic Scaffolding
 
-```
-Architecture: Reviewer (audit and validate existing work)
-Complexity: Level 3 (instructions + examples + scripts)
+The Context Loading Graph matches `Level 3+` → loads `references/architecture-and-levels.md` and skims 1 peer Reviewer skill in `skills/`. Then runs:
 
-Justificativa: É uma skill de revisão que precisa de scripts
-auxiliares para parsing de SQL. Não precisa de estado dinâmico
-nem orquestração.
+```bash
+node skills/skill-creator/scripts/scaffold-skill.mjs --name sql-validator --level 3 --scope workspace
 ```
 
-### Phase 4: Output Construction
+Creates:
 
-The agent generates:
-
-```
-.agents/skills/sql-validator/
+```text
+skills/sql-validator/
 ├── SKILL.md
 ├── README.md
 ├── examples/
-│   └── example-01.md
+│   └── basic-usage.md
 ├── tests/
-│   └── test-01.md       # 10 prompts + 3 misuse + 3 edge cases
+│   └── eval-suite.md
 └── scripts/
-    └── validate-schema.py
 ```
 
-### Phase 5: Internal Quality Gate
+### Phase 4: Content Authoring & Quality Gate (max 2 revisions)
 
-```
-1. Better than public skills? ✅ — includes lock detection
-2. Token efficient? ✅ — decision tree, no prose
-3. Expert-grade? ✅ — covers indexes, rollback, naming
-4. Precise activation? ✅ — 5 triggers ranked
-5. Evolvable? ✅ — learns from team patterns
-```
+Populates lean `SKILL.md` (< 200 lines, `< 200 chars` description with `Do NOT use for...`), `README.md`, `examples/`, `tests/eval-suite.md` (Happy Path, Adversarial, False Positive), and `scripts/validate-schema.py`.
 
-### Phase 6: Validation
-
-```
-✅ Structure: Pass
-✅ Frontmatter: Pass
-✅ No duplicates: Pass
-✅ Catalog synced: Pass
+```text
+Quality Gate:
+  ✅ Precise triggering (positive + negative boundaries, < 200 chars)
+  ✅ Token-efficient (SKILL.md < 200 lines)
+  ✅ Deterministic work in scripts/
+  ✅ Trust boundaries & capped retry loops
+  ✅ Expert-grade utility on day 1
 ```
 
-### Phase 7: Finalization
+### Phase 5: Validation (max 2 retries)
 
-```markdown
-## ✅ Skill Created Successfully
+```bash
+npm run validate:structure
+npm run validate:frontmatter
+npm run validate -- --duplicates
+npm run catalog:sync
+```
 
-**Name**: `sql-validator`
-**Version**: 1.0.0
-**Architecture**: Reviewer
-**Scope**: workspace
-**Path**: `.agents/skills/sql-validator/`
+### Phase 6: Finalization
 
-### Trigger Alternatives (ranked)
-1. "Validate SQL schema files against naming conventions and index best practices"
-2. "Review database migration for naming, locks, and rollback safety"
-3. "Check SQL schema compliance"
-4. "Validate database naming"
-5. "Review SQL"
+Updates `CHANGELOG.md` and root `README.md` ("Available Skills" table), then presents the summary in Portuguese:
 
-### Evolution Plan
-- **After 10 uses**: Learn team-specific naming patterns
-- **After 100 uses**: Auto-detect ORM and adapt rules
-- **After 1000 uses**: Predict migration risks from schema history
+```text
+## ✅ Skill Created
 
-### Next Steps
-1. Review generated files
-2. Run `npm run validate`
-3. Commit: `git commit -m "feat(skills): add sql-validator v1.0.0"`
+Name:         sql-validator
+Version:      1.0.0
+Architecture: Reviewer / Auditor (Level 3)
+Scope:        workspace
+Path:         skills/sql-validator/
+
+Files:   ✅ SKILL.md  ✅ README.md  ✅ examples/  ✅ tests/  ✅ scripts/
+Checks:  ✅ validate:structure  ✅ validate:frontmatter  ✅ duplicates  ✅ catalog:sync
+
+Triggers (ranked):
+  1. "Validate SQL schema files against naming conventions and lock safety"
+  2. "Review database migration for naming and index best practices"
+  3. "Check SQL schema compliance"
+
+Next: review diff → git commit -m "feat(sql-validator): add sql-validator v1.0.0"
 ```
