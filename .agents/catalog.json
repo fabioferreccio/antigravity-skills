@@ -1,7 +1,7 @@
 {
   "version": "1.3.1",
-  "generated": "2026-12-09T02:37:57.649Z",
-  "total_skills": 31,
+  "generated": "2026-12-09T02:57:44.377Z",
+  "total_skills": 32,
   "skills": [
     {
       "name": "ai-onboarding",
@@ -587,6 +587,25 @@
       ],
       "scope": "workspace",
       "path": "skills/security-engineer",
+      "security": {
+        "network": false,
+        "filesystem": "read"
+      }
+    },
+    {
+      "name": "skill-auditor",
+      "version": "1.0.0",
+      "description": "Audits Agent Skills (SKILL.md and auxiliary files) for triggering, token efficiency, architecture, tooling, and security. Use to evaluate or benchmark existing skills. Do NOT use to create new skills or review app code.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "audit",
+        "quality",
+        "token-efficiency",
+        "security",
+        "governance"
+      ],
+      "scope": "workspace",
+      "path": "skills/skill-auditor",
       "security": {
         "network": false,
         "filesystem": "read"

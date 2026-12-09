@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`skill-auditor` (v1.0.0)**: Evidence-based technical, architectural, security, and token-efficiency auditor for Agent Skills (`SKILL.md` and auxiliary files), featuring a 6-pillar weighted scorecard, P0–P2 quality gates, 4-layer token burn analysis, and 3 essential smoke tests.
+
 ### Changed
 - **`skill-creator` (bumped to v3.0.0)**: Refactored for token efficiency, deterministic scaffolding, and adaptive discovery:
   - Replaced the fixed 5-question discovery cap with an adaptive `/grill-me`-style 1-by-1 decision-tree interview (with `(Recommended)` options and silent codebase exploration).
