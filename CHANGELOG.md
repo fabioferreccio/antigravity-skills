@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **`skill-auditor` (v1.0.0)**: Evidence-based technical, architectural, security, and token-efficiency auditor for Agent Skills (`SKILL.md` and auxiliary files), featuring a 6-pillar weighted scorecard, P0–P2 quality gates, 4-layer token burn analysis, and 3 essential smoke tests.
+- **`skill-auditor` (v2.0.0)**: Dual-mode (FAST 7-section + on-demand DEEP Master Edition 13-section & 12-question framework) technical, architectural, security, and token-efficiency auditor for Agent Skills, featuring an inline Context Loading Graph, deterministic `scripts/inspect-skill.mjs` inventory inspector, and optional comparative market benchmarking.
 
 ### Changed
 - **`skill-creator` (bumped to v3.0.0)**: Refactored for token efficiency, deterministic scaffolding, and adaptive discovery:
