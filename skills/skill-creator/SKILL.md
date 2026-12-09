@@ -3,7 +3,7 @@ name: skill-creator
 description: >
   Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`.
   Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code.
-version: 3.0.0
+version: 3.1.0
 author: Fábio Ferreccio
 tags:
   - scaffolding
@@ -44,7 +44,7 @@ User Request
   ├─→ 2. SKILL FIT TEST ────── Pass → continue │ Fail → reject + suggest alternative
   ├─→ 3. SCAFFOLDING ───────── Classify level + run scripts/scaffold-skill.mjs
   ├─→ 4. AUTHOR & GATE ─────── Write lean SKILL.md + tests + examples (max 2 revisions)
-  ├─→ 5. VALIDATION ────────── npm run validate:* + catalog:sync (max 2 retries)
+  ├─→ 5. VALIDATION & AUDIT ── npm run validate:* + inspect-skill.mjs (+ isolated FAST audit if Level 3+)
   └─→ 6. FINALIZATION ──────── Update CHANGELOG.md + root README.md + commit suggestion
 ```
 
@@ -119,6 +119,19 @@ npm run catalog:sync
 
 If any command fails, fix the reported issue and re-run (up to **2 retries**). If validation still fails after 2 attempts, stop and report the exact errors to the user.
 
+### Pre-Delivery Audit Gate
+
+1. **Always (all levels, ~0 tokens of reasoning):** run the deterministic inspector and fix any failure (shares the 2-retry cap):
+
+```bash
+node skills/skill-auditor/scripts/inspect-skill.mjs --path skills/<skill-name>
+```
+
+   Required: `skillMd.within200LineGuideline`, `skillMd.within24KBPluginLimit`, `frontmatter.within200CharGuideline`, `frontmatter.hasNegativeBoundary` all `true`, and `unreferencedFiles` empty (justify any exception).
+2. **Level 3+ or when the user asks:** delegate a **FAST** audit using `skill-auditor` to an **isolated subagent with clean context** (avoids author bias; pass only the skill path). Fix every **P0/P1** finding (max 2 revisions), then re-run step 1. Present remaining P2 findings to the user instead of auto-fixing.
+3. **Level 1–2:** skip step 2 unless requested (token cost outweighs benefit).
+4. If `skills/skill-auditor/` is missing, report that the audit gate was skipped; never fabricate audit results.
+
 ## Phase 6: Finalization
 
 1. Update `CHANGELOG.md` with the new skill entry.
@@ -147,7 +160,8 @@ Scope:        <workspace|global>
 Path:         skills/<skill-name>/
 
 Files:   ✅ SKILL.md  ✅ README.md  ✅ examples/  ✅ tests/
-Checks:  ✅ validate:structure  ✅ validate:frontmatter  ✅ duplicates  ✅ catalog:sync
+Checks:  ✅ validate:structure  ✅ validate:frontmatter  ✅ duplicates  ✅ catalog:sync  ✅ inspect-skill
+Audit:   <score + P0/P1 status from isolated FAST audit | skipped (Level 1–2)>
 
 Triggers (ranked):
   1. <best>

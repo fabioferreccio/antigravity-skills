@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **`skill-creator` (bumped to v3.1.0)**: Added a Pre-Delivery Audit Gate to Phase 5 — always runs `skill-auditor`'s deterministic `inspect-skill.mjs` (line/byte limits, description length, negative boundary, unreferenced files) and, for Level 3+ skills, delegates a FAST `skill-auditor` audit to an isolated subagent (avoids author bias), fixing P0/P1 findings within the existing retry caps.
+
 ### Added
 - **`skill-auditor` (v2.0.0)**: Dual-mode (FAST 7-section + on-demand DEEP Master Edition 13-section & 12-question framework) technical, architectural, security, and token-efficiency auditor for Agent Skills, featuring an inline Context Loading Graph, deterministic `scripts/inspect-skill.mjs` inventory inspector, and optional comparative market benchmarking.
 

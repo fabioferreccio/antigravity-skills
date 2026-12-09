@@ -1,6 +1,6 @@
 # skill-creator
 
-> **Version**: 3.0.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
+> **Version**: 3.1.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
 
 ## Overview
 
@@ -60,6 +60,10 @@ Activate with phrases like:
 ```bash
 node skills/skill-creator/scripts/scaffold-skill.mjs --name my-skill --level 3 --scope workspace
 ```
+
+## Pre-Delivery Audit Gate
+
+Before delivery, the skill runs `skills/skill-auditor/scripts/inspect-skill.mjs` on every created skill (deterministic checks: line/byte limits, description length, negative boundary, unreferenced files). For Level 3+ skills it also delegates a FAST `skill-auditor` audit to an isolated subagent and fixes P0/P1 findings (max 2 revisions). Requires `skill-auditor` installed; otherwise the gate is reported as skipped.
 
 ## Limitations
 

@@ -1,7 +1,7 @@
 ---
 name: skill-auditor
 description: >
-  Audits Agent Skills (SKILL.md and auxiliary files) for triggering, token efficiency, architecture, tooling, and security.
+  Audits Agent Skills (SKILL.md and auxiliary files) for triggering, token efficiency, architecture, tooling, security.
   Use to evaluate existing skills. Do NOT use to create skills or review app code.
 version: 2.0.0
 author: Fábio Ferreccio
