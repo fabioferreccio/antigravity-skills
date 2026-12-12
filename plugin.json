@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ferreccio-engineering-suite",
+  "version": "1.3.1",
+  "description": "A collection of reusable software engineering, architecture, security, and quality workflows.",
+  "author": {
+    "name": "Fabio Ferreccio",
+    "url": "https://github.com/fabioferreccio"
+  },
+  "homepage": "https://github.com/fabioferreccio/antigravity-skills#readme",
+  "repository": "https://github.com/fabioferreccio/antigravity-skills",
+  "license": "MIT",
+  "keywords": [
+    "software-engineering",
+    "developer-tools",
+    "skills",
+    "clean-architecture",
+    "code-review",
+    "security",
+    "quality"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ferreccio Engineering Suite",
+        "shortDescription": "Software engineering workflows",
+        "longDescription": "Reusable workflows for software engineering, architecture, product discovery, security reviews, testing, and repository maintenance. Includes focused skills that ChatGPT and Codex can select when relevant. Skills provide instructions and supporting resources; they do not connect external services or execute automatically outside the host's supported capabilities.",
+        "developerName": "Fabio Ferreccio",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Software architecture",
+          "Code review",
+          "Security analysis",
+          "Quality assurance",
+          "Project discovery"
+        ],
+        "websiteURL": "https://github.com/fabioferreccio/antigravity-skills",
+        "defaultPrompt": [
+          "Review this change for correctness, security, and missing tests.",
+          "Help me design a maintainable architecture for this feature.",
+          "Interview me to clarify project scope and produce an implementation plan."
+        ],
+        "brandColor": "#2563EB"
+      }
+    }
+  }
+}

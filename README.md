@@ -73,9 +73,15 @@ npx github:fabioferreccio/antigravity-skills plugin install ferreccio-backend-da
 | **`ferreccio-devops-governance`** | Thematic Suite | **4** | `devops-agent`, `query-homelab-state`, `skill-creator`, `repository-maintainer` |
 | **`ferreccio-local-mcp`** | Thematic Suite | **5** | `local-ai-orchestrator`, `explore-codebase-ast`, `read-file-chunked`, `apply-structural-patch`, `execute-in-sandbox` |
 
+### Option B: Use the ChatGPT plugin
+
+The repository also provides a portable Agent Plugin manifest and a GitHub marketplace at `.agents/plugins/marketplace.json`. Workspace administrators can import the public repository from **Admin > Plugins > Add > Import marketplace**; leave Path empty to use the marketplace at the repository root. The marketplace exposes the root plugin and its `skills/` directory to ChatGPT and Codex.
+
+For a local ChatGPT Desktop marketplace, add this repository's `.agents/plugins/marketplace.json` to your local plugin sources. Availability depends on the ChatGPT plan and workspace settings. This skills-only plugin does not include an MCP app connection.
+
 ---
 
-### Option B: Install Individual Skills (Antigravity & Claude Code)
+### Option C: Install Individual Skills (Antigravity & Claude Code)
 
 ```bash
 # Install to your current project (workspace-scoped, Antigravity)

@@ -52,6 +52,8 @@
     "config/",
     "scripts/build-plugin-bundles.js",
     ".antigravity-plugin/",
+    ".agents/plugins/",
+    "plugin.json",
     ".claude-plugin/",
     "assets/",
     ".agents/catalog.json",

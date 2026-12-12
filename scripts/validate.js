@@ -38,6 +38,8 @@ const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents
 const README_PATH = process.env.ANTIGRAVITY_README_PATH || join(ROOT, 'README.md');
 const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
 const CLAUDE_PLUGIN_MANIFEST_PATH = join(ROOT, '.claude-plugin', 'plugin.json');
+const CHATGPT_PLUGIN_MANIFEST_PATH = join(ROOT, 'plugin.json');
+const CHATGPT_MARKETPLACE_PATH = join(ROOT, '.agents', 'plugins', 'marketplace.json');
 const WORKSPACE_SKILLS_JSON_PATH = join(ROOT, '.agents', 'skills.json');
 const BUNDLES_CONFIG_PATH = join(ROOT, 'config', 'plugin-bundles.json');
 const PKG_PATH = join(ROOT, 'package.json');
@@ -443,6 +445,41 @@ function validateVersionBumps() {
 function validatePluginArchitecture(skills) {
   const forbiddenBrandPrefix = /^(antigravity|gemini|claude|cursor)\b/i;
   const kebabRegex = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+  // 0. ChatGPT and Codex portable Agent Plugin + marketplace
+  try {
+    const chatgptManifest = JSON.parse(readFileSync(CHATGPT_PLUGIN_MANIFEST_PATH, 'utf8'));
+    const antigravityManifestForChatGPT = JSON.parse(readFileSync(PLUGIN_MANIFEST_PATH, 'utf8'));
+    const chatgptMarketplace = JSON.parse(readFileSync(CHATGPT_MARKETPLACE_PATH, 'utf8'));
+    const marketplacePlugin = chatgptMarketplace.plugins?.find((plugin) => plugin.name === chatgptManifest.name);
+    const isPortableManifest =
+      chatgptManifest.$schema === 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json' &&
+      chatgptManifest.name && chatgptManifest.version && chatgptManifest.description &&
+      chatgptManifest.extensions?.['com.openai']?.interface && existsSync(join(ROOT, 'skills'));
+
+    if (isPortableManifest) {
+      pass('ChatGPT portable Agent Plugin manifest is valid and declares the OpenAI listing');
+    } else {
+      fail('plugin.json must define a portable Agent Plugin with OpenAI listing metadata and root skills/');
+    }
+    if (chatgptManifest.name === antigravityManifestForChatGPT.name &&
+      chatgptManifest.version === antigravityManifestForChatGPT.version) {
+      pass(`ChatGPT plugin identity (${chatgptManifest.name} v${chatgptManifest.version}) matches the master plugin`);
+    } else {
+      fail('plugin.json name and version must match .antigravity-plugin/plugin.json');
+    }
+    if (
+      chatgptMarketplace.name && Array.isArray(chatgptMarketplace.plugins) && marketplacePlugin &&
+      marketplacePlugin.source?.source === 'local' && marketplacePlugin.source.path === './' &&
+      marketplacePlugin.category && marketplacePlugin.policy?.installation && marketplacePlugin.policy?.authentication
+    ) {
+      pass('ChatGPT marketplace points to the root plugin and defines category and install policies');
+    } else {
+      fail('.agents/plugins/marketplace.json must reference the root plugin with marketplace policy metadata');
+    }
+  } catch (err) {
+    fail(`ChatGPT plugin manifest or marketplace parse error: ${err.message}`);
+  }
 
   // 1. Workspace .agents/skills.json redirection
   if (!existsSync(WORKSPACE_SKILLS_JSON_PATH)) {
