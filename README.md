@@ -79,6 +79,8 @@ The repository also provides a portable Agent Plugin manifest and a GitHub marke
 
 For a local ChatGPT Desktop marketplace, add this repository's `.agents/plugins/marketplace.json` to your local plugin sources. Availability depends on the ChatGPT plan and workspace settings. This skills-only plugin does not include an MCP app connection.
 
+To create the upload ZIP after updating the plugin, run `npm run plugins:build:chatgpt`. The default output is `dist/ferreccio-engineering-suite-chatgpt.zip`; use `npm run plugins:build:chatgpt -- --out ./path/to/plugin.zip` to choose another location. The builder packages tracked and non-ignored files only, so local `node_modules` directories are excluded.
+
 ---
 
 ### Option C: Install Individual Skills (Antigravity & Claude Code)

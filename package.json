@@ -15,6 +15,7 @@
     "validate:plugin": "node scripts/validate.js --plugin",
     "catalog:sync": "node scripts/sync-catalog.js",
     "plugins:build": "node scripts/build-plugin-bundles.js",
+    "plugins:build:chatgpt": "node scripts/build-chatgpt-plugin.js",
     "test": "node --test tests/cli.test.js tests/repository.test.js",
     "lint": "node scripts/validate.js --all",
     "doctor": "node cli/commands/doctor.js",
