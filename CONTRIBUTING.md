@@ -240,8 +240,8 @@ Your PR will be automatically validated against:
 
 - **Issues**: [Open an issue](https://github.com/fabioferreccio/antigravity-skills/issues)
 - **Discussions**: Use GitHub Discussions for questions and ideas
-- **Antigravity Agent**: Use the `repository-maintainer` skill within Antigravity to get AI-powered help
+- **Antigravity Agent**: Use the `skill-registry-audit` skill within Antigravity to get AI-powered help
 
 ---
 
-> **Note**: This repository is designed to be maintained by both humans and AI agents. The `repository-maintainer` skill can automatically review contributions and suggest improvements.
+> **Note**: This repository is designed to be maintained by both humans and AI agents. The `skill-registry-audit` skill can automatically review contributions and suggest improvements.

@@ -15,8 +15,8 @@ antigravity-skills/
 ├── assets/                           # Square 1:1 plugin vector logo
 │   └── logo.svg
 ├── skills/                           # Canonical published skills registry (derived count in .agents/catalog.json)
-│   ├── repository-maintainer/        # Self-governance meta-skill
-│   ├── scope-architect/              # Autonomous scoping & multi-agent planner
+│   ├── skill-registry-audit/         # Skill audit & repository governance meta-skill
+│   ├── feature-specification/        # Scoping, specification & multi-agent planner
 │   └── skill-creator/                # Skill scaffolding meta-skill
 ├── config/                           # Declarative thematic sub-plugin suites
 │   └── plugin-bundles.json

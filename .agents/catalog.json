@@ -1,7 +1,7 @@
 {
   "version": "1.3.1",
-  "generated": "2026-12-14T17:15:19.509Z",
-  "total_skills": 34,
+  "generated": "2026-12-14T17:19:25.648Z",
+  "total_skills": 24,
   "skills": [
     {
       "name": "ai-onboarding",
@@ -99,118 +99,23 @@
       }
     },
     {
-      "name": "bug-hunter",
-      "version": "1.2.1",
-      "description": "Supreme autonomous skill that performs a comprehensive, multi-agent codebase sweep to identify concrete bugs AND structurally audit existing tests. It uses  an adversarial verification process to refute false positives for bugs, and  evaluates test effectiveness, fragility, and coverage gaps, generating a highly  detailed, dual-dashboard markdown report.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "auditing",
-        "bug-hunting",
-        "test-quality",
-        "multi-agent",
-        "adversarial-review",
-        "quality-assurance",
-        "cybersecurity"
-      ],
-      "scope": "workspace",
-      "path": "skills/bug-hunter",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "clean-architecture",
-      "version": "1.2.1",
-      "description": "Expert cognitive system for designing and refactoring systems using  Clean Architecture. Enforces strict dependency rules and modularity  through a reference-based knowledge system.",
-      "author": "Fábio Ferreccio <fabio@example.com>",
-      "tags": [
-        "architecture",
-        "clean-code",
-        "domain-driven-design",
-        "modularity",
-        "deep-modules",
-        "cqrs",
-        "error-handling",
-        "contracts"
-      ],
-      "scope": "workspace",
-      "path": "skills/clean-architecture",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "code-review",
-      "version": "1.4.2",
-      "description": "Elite polyglot code review system that analyzes MRs/PRs, branches, or individual files across any language and framework, producing severity-classified findings with file:line anchors and posting inline comments on GitHub, GitLab, or Bitbucket via MCP, CLI, or generated scripts. Use this skill whenever the user asks for any kind of code review, in any language or phrasing — \"review my code\", \"revisa meu código\", \"revisa o MR/PR\", \"review this PR\", \"pode revisar\", \"review before merge\", \"revisa meu branch\" — or pastes a GitHub/GitLab/Bitbucket MR/PR URL, or names a branch or file with review intent, even without the word \"review\". Uses project indexing for context persistence and delegates to complementary skills when detected.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "code-review",
-        "pull-request",
-        "merge-request",
-        "architecture",
-        "security",
-        "testing",
-        "polyglot",
-        "blast-radius",
-        "one-way-door"
-      ],
-      "scope": "workspace",
-      "path": "skills/code-review",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "codebase-design",
-      "version": "1.0.1",
-      "description": "Supreme software design and architecture skill based on John Ousterhout's Philosophy of Software Design. Identifies shallow modules, anemic pass-throughs, and information leakage across codebases, providing structured recipes to consolidate code into high-leverage deep modules with narrow interfaces and rich encapsulated complexity.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "architecture",
-        "deep-modules",
-        "design",
-        "ousterhout",
-        "refactoring",
-        "code-quality",
-        "supreme"
-      ],
-      "scope": "workspace",
-      "path": "skills/codebase-design",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "dba-agent",
-      "version": "1.0.1",
-      "description": "DBA Agent specialized in database performance, integrity, and security. Activates when analyzing slow queries, reviewing migrations, designing indexes, detecting N+1 patterns, auditing transactions, planning partitioning/sharding, or diagnosing any data-layer bottleneck.",
+      "name": "database-engineering",
+      "version": "1.0.0",
+      "description": "Analyzes SQL queries, schema integrity, and database migrations for safety, locks, and rollback. Do NOT use for application code review or backend service design.",
       "author": "Fábio Ferreccio",
       "tags": [
         "database",
-        "performance",
         "sql",
-        "indexing",
-        "query-optimization",
-        "transactions",
-        "sharding",
-        "partitioning",
         "migrations",
-        "security"
+        "performance",
+        "indexing",
+        "rollback"
       ],
       "scope": "workspace",
-      "path": "skills/dba-agent",
+      "path": "skills/database-engineering",
       "security": {
         "network": false,
-        "filesystem": "read-write",
+        "filesystem": "read",
         "terminal": "sandboxed"
       }
     },
@@ -235,21 +140,41 @@
       }
     },
     {
-      "name": "enterprise-architect",
-      "version": "1.0.1",
-      "description": "Enterprise Architect Agent responsible for preserving architectural integrity, scalability, and corporate governance. Activates when evaluating new solutions, reviewing ADRs, identifying anti-patterns, validating domain boundaries, or assessing systemic risks across distributed systems.",
+      "name": "engineering-review",
+      "version": "1.0.0",
+      "description": "Reviews PRs, hunts bugs, audits AppSec, designs QA strategies, and runs release gates. Do NOT use for active web pentesting or writing PR summaries alone.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "code-review",
+        "bug-hunting",
+        "security-audit",
+        "qa",
+        "quality-gate",
+        "adversarial-review"
+      ],
+      "scope": "workspace",
+      "path": "skills/engineering-review",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
+    {
+      "name": "engineering-systems-review",
+      "version": "1.0.0",
+      "description": "Evaluates system architecture, ADRs, cross-team patterns, and technical standards. Do NOT use for module refactoring, PR diffs, or database tuning.",
       "author": "Fábio Ferreccio",
       "tags": [
         "architecture",
-        "governance",
         "enterprise",
-        "systems-thinking",
+        "staff-engineer",
+        "governance",
         "adr",
-        "c4",
-        "domain-design"
+        "standards"
       ],
       "scope": "workspace",
-      "path": "skills/enterprise-architect",
+      "path": "skills/engineering-systems-review",
       "security": {
         "network": false,
         "filesystem": "read",
@@ -290,6 +215,27 @@
       ],
       "scope": "workspace",
       "path": "skills/explore-codebase-ast",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
+    {
+      "name": "feature-specification",
+      "version": "1.0.0",
+      "description": "Clarifies ambiguous scope, authors specs and multi-agent plans, and extracts retrospective learnings. Do NOT use for product prioritization or PR code reviews.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "scoping",
+        "specification",
+        "sdd",
+        "planning",
+        "multi-agent",
+        "retrospective"
+      ],
+      "scope": "workspace",
+      "path": "skills/feature-specification",
       "security": {
         "network": false,
         "filesystem": "read-write",
@@ -357,31 +303,6 @@
       ],
       "scope": "workspace",
       "path": "skills/local-ai-orchestrator",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "migration-reviewer",
-      "version": "1.1.1",
-      "description": "Migration Reviewer Agent that receives database migrations in any format (Knex, Prisma, Sequelize, TypeORM, raw SQL, etc.), performs DBA-grade analysis for safety, performance, and rollback viability, then generates a structured Slack-ready Markdown approval report for Stack Leaders and Holders. Use when reviewing, analyzing, or approving database migrations, or when generating DB change reports for stakeholders.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "migration",
-        "database",
-        "approval",
-        "slack",
-        "dba",
-        "review",
-        "knex",
-        "prisma",
-        "one-way-door",
-        "blast-radius"
-      ],
-      "scope": "workspace",
-      "path": "skills/migration-reviewer",
       "security": {
         "network": false,
         "filesystem": "read-write",
@@ -472,55 +393,6 @@
       }
     },
     {
-      "name": "qa-engineer",
-      "version": "1.1.1",
-      "description": "QA Engineer Agent specialized in defect prevention and destructive testing. Identifies missing edge cases, race conditions, flaky scenarios, and systemic failures. Generates test strategies, mocks, E2E suites, stress tests, and regression plans to ensure robustness, stability, and predictability.",
-      "author": "Antigravity Skill Creator",
-      "tags": [
-        "qa",
-        "testing",
-        "edge-cases",
-        "automation",
-        "regression",
-        "e2e",
-        "performance",
-        "tdd",
-        "anti-tautological"
-      ],
-      "scope": "workspace",
-      "path": "skills/qa-engineer",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "quality-gate",
-      "version": "1.2.1",
-      "description": "Supreme epic meta-skill that acts as an unforgiving, polyglot Quality Gate for production readiness. It builds a persistent project index, performs ruthless bug hunting and code review, runs a dedicated security audit (OWASP Top 10, secrets, injection sinks, authz), and enforces strict QA strategy (AAA/TDD). Every critical finding passes adversarial verification before being reported — no false-positive noise. It automatically sets up and executes integration test infrastructure (Docker/Testcontainers) if missing, enforcing >70% coverage with a target of 90%. It does not sugarcoat findings; it identifies bad logic, naive paths, security holes, and architectural flaws ruthlessly.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "quality-assurance",
-        "release-gate",
-        "bug-hunting",
-        "security-audit",
-        "test-automation",
-        "polyglot",
-        "supreme",
-        "infrastructure",
-        "mock-inflation",
-        "one-way-door"
-      ],
-      "scope": "workspace",
-      "path": "skills/quality-gate",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
       "name": "query-homelab-state",
       "version": "1.0.1",
       "description": "Query the health, available resources (CPU/RAM), and logs of specific containers running in a local cluster or Docker host. Acts as a DevOps SRE agent automatically detecting between Docker and Kubernetes (kubectl).",
@@ -560,108 +432,8 @@
       }
     },
     {
-      "name": "repository-maintainer",
-      "version": "1.0.1",
-      "description": "Monitors and maintains the antigravity-skills repository by validating skill structures, detecting rule violations, reviewing documentation quality, proposing version bumps, and suggesting releases. Activates when the user asks to review, audit, fix, or improve the skills registry or any individual skill within it.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "governance",
-        "maintenance",
-        "validation",
-        "self-management",
-        "audit"
-      ],
-      "scope": "workspace",
-      "path": "skills/repository-maintainer",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "retrospective-agent",
-      "version": "1.0.1",
-      "description": "Analyzes session transcripts, commits, and PR review outcomes to extract institutional learnings, update coding-standards.md and AGENTS.md, and prune obsolete rules.",
-      "author": "Fabio Ferreccio <fabioferreccio@gmail.com>",
-      "tags": [
-        "retrospective",
-        "compound-learning",
-        "governance",
-        "prompt-engineering"
-      ],
-      "scope": "workspace",
-      "path": "skills/retrospective-agent"
-    },
-    {
-      "name": "scope-architect",
-      "version": "1.0.1",
-      "description": "Autonomous scoping, decision-tree client interviewer, and multi-agent execution planner that eliminates ambiguity through adaptive one-by-one questioning, locks crystal-clear requirements, compiles complete step-by-step plans with agent roles and dependency divisions, and orchestrates checkpointed delivery without relying on external slash commands or pre-configured skills.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "scoping",
-        "discovery-interview",
-        "planning",
-        "multi-agent",
-        "requirements-engineering",
-        "orchestration",
-        "decision-tree",
-        "supreme"
-      ],
-      "scope": "workspace",
-      "path": "skills/scope-architect",
-      "security": {
-        "network": false,
-        "filesystem": "read-write",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "security-engineer",
-      "version": "1.0.1",
-      "description": "Security Engineer Agent specialized in Security by Design and defense in depth. Identifies, prevents, and mitigates vulnerabilities across code, infrastructure, IAM, pipelines, secrets, and dependencies before they become incidents.",
-      "author": "Antigravity Skill Creator",
-      "tags": [
-        "security",
-        "appsec",
-        "threat-modeling",
-        "vulnerability",
-        "devsecops",
-        "owasp",
-        "cve"
-      ],
-      "scope": "workspace",
-      "path": "skills/security-engineer",
-      "security": {
-        "network": false,
-        "filesystem": "read",
-        "terminal": "sandboxed"
-      }
-    },
-    {
-      "name": "skill-auditor",
-      "version": "2.0.1",
-      "description": "Audits Agent Skills (SKILL.md and auxiliary files) for triggering, token efficiency, architecture, tooling, security. Use to evaluate existing skills. Do NOT use to create skills or review app code.",
-      "author": "Fábio Ferreccio",
-      "tags": [
-        "audit",
-        "quality",
-        "token-efficiency",
-        "security",
-        "governance",
-        "benchmark"
-      ],
-      "scope": "workspace",
-      "path": "skills/skill-auditor",
-      "security": {
-        "network": true,
-        "filesystem": "read",
-        "terminal": "sandboxed"
-      }
-    },
-    {
       "name": "skill-creator",
-      "version": "3.1.1",
+      "version": "3.1.2",
       "description": "Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -680,55 +452,50 @@
       }
     },
     {
-      "name": "spec-driven-development",
-      "version": "1.2.1",
-      "description": "Guides engineering teams and end-clients through the rigorous Spec-Driven Development (SDD) workflow — featuring silent repo reconnaissance, 1-by-1 decision-tree requirement interviews, immutable specifications, conflict-free multi-agent wave plans, atomic tasks, active review, visual PRs, and retrospective compound learning before and after code generation.",
+      "name": "skill-registry-audit",
+      "version": "1.0.0",
+      "description": "Audits Agent Skills and maintains the skills registry for quality, token efficiency, and governance. Do NOT use to create new skills or review app code.",
       "author": "Fábio Ferreccio",
       "tags": [
-        "sdd",
-        "specification",
-        "architecture",
-        "workflow",
-        "speckit",
-        "discovery-interview",
-        "multi-agent",
-        "retrospective",
-        "pull-request"
+        "audit",
+        "governance",
+        "quality",
+        "token-efficiency",
+        "maintenance"
       ],
       "scope": "workspace",
-      "path": "skills/spec-driven-development",
+      "path": "skills/skill-registry-audit",
       "security": {
-        "network": false,
-        "filesystem": "read-write",
+        "network": true,
+        "filesystem": "read",
         "terminal": "sandboxed"
       }
     },
     {
-      "name": "staff-engineer",
-      "version": "1.0.1",
-      "description": "Staff Engineer Agent specialized in cross-functional engineering, organizational scalability, and technical standardization. Multiplies impact across teams by detecting redundancy, creating reusable abstractions, enforcing architectural standards, and accelerating engineering velocity through systematic observation, reflection, and action cycles.",
+      "name": "software-design-review",
+      "version": "1.0.0",
+      "description": "Reviews and refactors software structure using Clean Architecture and Deep Modules principles. Do NOT use for PR bug sweeps, database tuning, or frontend styling.",
       "author": "Fábio Ferreccio",
       "tags": [
-        "staff-engineer",
-        "platform-engineering",
-        "technical-standards",
-        "refactoring",
-        "organizational-scalability",
-        "dora-metrics",
-        "shared-libraries"
+        "architecture",
+        "clean-architecture",
+        "deep-modules",
+        "ddd",
+        "modularity",
+        "refactoring"
       ],
       "scope": "workspace",
-      "path": "skills/staff-engineer",
+      "path": "skills/software-design-review",
       "security": {
         "network": false,
-        "filesystem": "read-write",
+        "filesystem": "read",
         "terminal": "sandboxed"
       }
     },
     {
       "name": "web-pentest-agent",
-      "version": "1.0.1",
-      "description": "Supreme autonomous web penetration testing skill that orchestrates a professional, multi-phase security assessment against websites and web services. Performs passive reconnaissance, attack surface mapping, OWASP Top 10 analysis, authentication testing, CVE identification, adversarial verification of findings, CVSS v3.1 scoring, and generates dual-format professional reports (Executive + Technical) in HTML and PDF. Integrates prompt-engineering, spec-driven-development, security-engineer, and quality-gate as internal sub-systems. Designed to be usable by non-technical users while delivering expert-grade output. Activates on pentest, security audit, or vulnerability assessment requests for web targets.",
+      "version": "1.0.2",
+      "description": "Orchestrates authorized web penetration testing, OWASP analysis, CVSS scoring, and HTML/PDF reporting. Do NOT use for static PR reviews without a web target.",
       "author": "Fábio Ferreccio",
       "tags": [
         "pentesting",

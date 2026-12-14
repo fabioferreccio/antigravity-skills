@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Consolidation — Wave 4B)
+- **Consolidated 16 Overlapping Skills into 6 Modular Suites (24 skills total)**:
+  - `skill-registry-audit` (v1.0.0) ← `skill-auditor` + `repository-maintainer` (includes `scripts/inspect-skill.mjs`, FAST/DEEP audit modes, and registry governance checklist).
+  - `database-engineering` (v1.0.0) ← `dba-agent` + `migration-reviewer` (query/schema performance + zero-downtime migration safety & rollback advisory).
+  - `software-design-review` (v1.0.0) ← `clean-architecture` + `codebase-design` (dependency direction + Deep Modules refactoring).
+  - `engineering-systems-review` (v1.0.0) ← `enterprise-architect` + `staff-engineer` (ADRs/systemic risks + cross-team standards, strictly forbidding fabricated DORA metrics).
+  - `feature-specification` (v1.0.0) ← `scope-architect` + `spec-driven-development` + `retrospective-agent` (silent recon, proportional discovery, `*.spec.md`/`*.plan.md`, opt-in retrospective).
+  - `engineering-review` (v1.0.0) ← `code-review` + `bug-hunter` + `qa-engineer` + `security-engineer` + `quality-gate` (proportional modes: `diff-review`, `bug-sweep`, `qa-strategy`, `security-audit`, opt-in `release-gate`).
+  - Updated `skill-creator` (v3.1.2) and `web-pentest-agent` (v1.0.2) to reference consolidated skills, updated `config/plugin-bundles.json`, `.antigravity-plugin/plugin.json`, `README.md`, and `tests/cli.test.js`.
+
 ### Added
 - **Codex CLI Support (`--codex`)**: Added `codex` client target to `cli/commands/install.js` (`.agents/skills/<name>` workspace and `~/.agents/skills/<name>` global), target-path deduplication across `--all-clients`, and expanded `cli/commands/doctor.js` diagnostics.
 - **Git-Tag Historical Version Resolution**: `antigravity install <skill>@<version>` now resolves and extracts historical skill snapshots from repository git tags (`resolveSkillFromGitTag`) instead of silently substituting the current version.

@@ -69,18 +69,18 @@ describe('CLI Commands', () => {
 
   it('list command should display skills', () => {
     const result = runCLI('list');
-    assert.match(result, /clean-architecture/, 'List should output clean-architecture');
-    assert.match(result, /repository-maintainer/, 'List should output repository-maintainer');
+    assert.match(result, /software-design-review/, 'List should output software-design-review');
+    assert.match(result, /skill-registry-audit/, 'List should output skill-registry-audit');
   });
 
   it('search command should find matching skills', () => {
-    const result = runCLI('search clean');
-    assert.match(result, /clean-architecture/, 'Search for "clean" should find clean-architecture');
+    const result = runCLI('search design');
+    assert.match(result, /software-design-review/, 'Search for "design" should find software-design-review');
   });
 
   it('info command should display skill details', () => {
-    const result = runCLI('info clean-architecture');
-    assert.match(result, /clean-architecture/, 'Info should display skill name');
+    const result = runCLI('info software-design-review');
+    assert.match(result, /software-design-review/, 'Info should display skill name');
     assert.match(result, /Security:/, 'Info should display security sections');
   });
 
@@ -104,9 +104,9 @@ describe('CLI Commands', () => {
     assert.match(result, /Codex/, 'Should mention Codex client');
 
     // Verify paths were created in the mocked homedir (tempDir)
-    const antigravityGlobalPath = join(tempDir, '.gemini', 'config', 'skills', 'clean-architecture', 'SKILL.md');
-    const claudeGlobalPath = join(tempDir, '.claude', 'skills', 'clean-architecture', 'SKILL.md');
-    const codexGlobalPath = join(tempDir, '.agents', 'skills', 'clean-architecture', 'SKILL.md');
+    const antigravityGlobalPath = join(tempDir, '.gemini', 'config', 'skills', 'software-design-review', 'SKILL.md');
+    const claudeGlobalPath = join(tempDir, '.claude', 'skills', 'software-design-review', 'SKILL.md');
+    const codexGlobalPath = join(tempDir, '.agents', 'skills', 'software-design-review', 'SKILL.md');
     
     assert.ok(existsSync(antigravityGlobalPath), 'Skill should be installed in global antigravity path');
     assert.ok(existsSync(claudeGlobalPath), 'Skill should be installed in global claude path');
@@ -114,7 +114,7 @@ describe('CLI Commands', () => {
   });
 
   it('update command should check, update cleanly, and remove stale files', () => {
-    const skillDir = join(tempDir, '.gemini', 'config', 'skills', 'clean-architecture');
+    const skillDir = join(tempDir, '.gemini', 'config', 'skills', 'software-design-review');
     const skillPath = join(skillDir, 'SKILL.md');
     const staleFile = join(skillDir, 'stale-removed-file.txt');
     const content = readFileSync(skillPath, 'utf8');
@@ -126,7 +126,7 @@ describe('CLI Commands', () => {
 
       // Run update with --all
       const result = runCLI('update --all', { cwd: tempDir });
-      assert.match(result, /Updated clean-architecture/, 'Should mention updating clean-architecture');
+      assert.match(result, /Updated software-design-review/, 'Should mention updating software-design-review');
       
       // Verify version is restored and stale file was removed
       const updatedContent = readFileSync(skillPath, 'utf8');
@@ -145,23 +145,23 @@ describe('CLI Commands', () => {
       writeFileSync(pkgPath, JSON.stringify({ name: 'ws-test', version: '1.0.0' }, null, 2));
 
       // Default install with --all-clients should not mutate package.json and should deduplicate ./.agents/skills/
-      const defaultOut = runCLI('install clean-architecture --all-clients', { cwd: wsDir });
+      const defaultOut = runCLI('install software-design-review --all-clients', { cwd: wsDir });
       assert.doesNotMatch(defaultOut, /already installed/i, 'Antigravity + Codex shared workspace path should be deduplicated');
-      assert.ok(existsSync(join(wsDir, '.agents', 'skills', 'clean-architecture', 'SKILL.md')));
-      assert.ok(existsSync(join(wsDir, '.claude', 'skills', 'clean-architecture', 'SKILL.md')));
+      assert.ok(existsSync(join(wsDir, '.agents', 'skills', 'software-design-review', 'SKILL.md')));
+      assert.ok(existsSync(join(wsDir, '.claude', 'skills', 'software-design-review', 'SKILL.md')));
       let pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
       assert.strictEqual(pkg.antigravity, undefined, 'Default install must not mutate package.json');
       assert.strictEqual(pkg.scripts, undefined, 'Default install must not add postinstall script');
 
       // Opt-in --save saves exact version without postinstall
-      runCLI('install clean-architecture --codex --force --save', { cwd: wsDir });
+      runCLI('install software-design-review --codex --force --save', { cwd: wsDir });
       pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
-      assert.ok(pkg.antigravity?.skills?.['clean-architecture'], '--save should record skill version');
-      assert.ok(!String(pkg.antigravity.skills['clean-architecture']).startsWith('^'), '--save should store exact version');
+      assert.ok(pkg.antigravity?.skills?.['software-design-review'], '--save should record skill version');
+      assert.ok(!String(pkg.antigravity.skills['software-design-review']).startsWith('^'), '--save should store exact version');
       assert.strictEqual(pkg.scripts?.postinstall, undefined, '--save alone must not inject postinstall');
 
       // Opt-in --setup-postinstall adds postinstall hook
-      runCLI('install clean-architecture --codex --force --setup-postinstall', { cwd: wsDir });
+      runCLI('install software-design-review --codex --force --setup-postinstall', { cwd: wsDir });
       pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
       assert.match(pkg.scripts?.postinstall || '', /antigravity-skills install/, '--setup-postinstall should configure postinstall');
     } finally {
@@ -206,12 +206,12 @@ describe('CLI Commands', () => {
       'plugins',
       'ferreccio-scoping-sdd',
       'skills',
-      'scope-architect',
+      'feature-specification',
       'SKILL.md'
     );
 
     assert.ok(existsSync(installedPluginManifest), 'Bundled plugin.json should exist in global plugins directory');
-    assert.ok(existsSync(installedScopeSkill), 'Bundled scope-architect SKILL.md should exist inside plugin');
+    assert.ok(existsSync(installedScopeSkill), 'Bundled feature-specification SKILL.md should exist inside plugin');
 
     // Also verify --claude --force plugin install into marketplaces/ with marketplace.json
     const claudeResult = runCLI('plugin install ferreccio-scoping-sdd --claude --force', { cwd: tempDir });
