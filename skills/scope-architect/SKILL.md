@@ -1,44 +1,44 @@
 ---
 name: scope-architect
-description: >
-  Autonomous scoping, decision-tree client interviewer, and multi-agent execution
-  planner that eliminates ambiguity through adaptive one-by-one questioning, locks
-  crystal-clear requirements, compiles complete step-by-step plans with agent roles
-  and dependency divisions, and orchestrates checkpointed delivery without relying
-  on external slash commands or pre-configured skills.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - scoping
-  - discovery-interview
-  - planning
-  - multi-agent
-  - requirements-engineering
-  - orchestration
-  - decision-tree
-  - supreme
-triggers:
-  - "definir escopo"
-  - "me faça perguntas sobre a tarefa"
-  - "levantar requisitos e planejar"
-  - "entrevistar sobre o escopo"
-  - "fechar escopo e criar plano"
-  - "planejar tarefa com agentes"
-  - "scope architect"
-  - "scope-architect"
-  - "mapear escopo completo"
-  - "planejamento completo com steps e agentes"
-  - "alinhar escopo antes de codar"
-  - "grill and plan"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-  - subagents
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Autonomous scoping, decision-tree client interviewer, and multi-agent execution planner
+  that eliminates ambiguity through adaptive one-by-one questioning, locks crystal-clear
+  requirements, compiles complete step-by-step plans with agent roles and dependency divisions, and
+  orchestrates checkpointed delivery without relying on external slash commands or pre-configured
+  skills.
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - scoping
+    - discovery-interview
+    - planning
+    - multi-agent
+    - requirements-engineering
+    - orchestration
+    - decision-tree
+    - supreme
+  triggers:
+    - definir escopo
+    - me faça perguntas sobre a tarefa
+    - levantar requisitos e planejar
+    - entrevistar sobre o escopo
+    - fechar escopo e criar plano
+    - planejar tarefa com agentes
+    - scope architect
+    - scope-architect
+    - mapear escopo completo
+    - planejamento completo com steps e agentes
+    - alinhar escopo antes de codar
+    - grill and plan
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+    - subagents
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

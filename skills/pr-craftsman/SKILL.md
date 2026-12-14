@@ -1,36 +1,35 @@
 ---
 name: pr-craftsman
-description: >
-  Supreme Pull Request engineering skill that analyzes changesets to calculate
-  operational blast radius, classifies decision reversibility (One-Way vs.
-  Two-Way Doors), produces concise visual Mermaid architectural diagrams, and
-  composes high-signal, human-friendly PR descriptions that eliminate reviewer
-  fatigue.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - pull-request
-  - blast-radius
-  - one-way-door
-  - mermaid
-  - code-review
-  - supreme
-triggers:
-  - "craft pr"
-  - "gerar pull request"
-  - "criar descrição de pr"
-  - "generate pr description"
-  - "pr-craftsman"
-  - "preparar pr"
-  - "blast radius do pr"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Supreme Pull Request engineering skill that analyzes changesets to calculate
+  operational blast radius, classifies decision reversibility (One-Way vs. Two-Way Doors), produces
+  concise visual Mermaid architectural diagrams, and composes high-signal, human-friendly PR
+  descriptions that eliminate reviewer fatigue.
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - pull-request
+    - blast-radius
+    - one-way-door
+    - mermaid
+    - code-review
+    - supreme
+  triggers:
+    - craft pr
+    - gerar pull request
+    - criar descrição de pr
+    - generate pr description
+    - pr-craftsman
+    - preparar pr
+    - blast radius do pr
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

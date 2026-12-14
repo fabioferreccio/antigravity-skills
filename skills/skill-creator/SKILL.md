@@ -1,30 +1,30 @@
 ---
 name: skill-creator
-description: >
-  Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`.
-  Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code.
-version: 3.1.0
-author: Fábio Ferreccio
-tags:
-  - scaffolding
-  - creation
-  - automation
-  - meta-skill
-  - architecture
-triggers:
-  - "create a new skill"
-  - "scaffold a skill"
-  - "add a skill to the registry"
-  - "build a new capability"
-  - "create a skill for"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when
+  creating or adding a new skill. Do NOT use to audit existing skills or write app code.
+metadata:
+  version: 3.1.1
+  author: Fábio Ferreccio
+  tags:
+    - scaffolding
+    - creation
+    - automation
+    - meta-skill
+    - architecture
+  triggers:
+    - create a new skill
+    - scaffold a skill
+    - add a skill to the registry
+    - build a new capability
+    - create a skill for
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

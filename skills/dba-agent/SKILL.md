@@ -1,45 +1,44 @@
 ---
 name: dba-agent
-description: >
-  DBA Agent specialized in database performance, integrity, and security.
-  Activates when analyzing slow queries, reviewing migrations, designing
-  indexes, detecting N+1 patterns, auditing transactions, planning
-  partitioning/sharding, or diagnosing any data-layer bottleneck.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - database
-  - performance
-  - sql
-  - indexing
-  - query-optimization
-  - transactions
-  - sharding
-  - partitioning
-  - migrations
-  - security
-triggers:
-  - "otimizar query"
-  - "query lenta"
-  - "criar índice"
-  - "revisar migration"
-  - "problema de performance no banco"
-  - "diagnosticar banco de dados"
-  - "N+1 detection"
-  - "deadlock"
-  - "lock contention"
-  - "planejar sharding"
-  - "particionar tabela"
-  - "EXPLAIN ANALYZE"
-  - "dba agent"
-  - "tuning de banco"
-scope: workspace
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: DBA Agent specialized in database performance, integrity, and security. Activates when
+  analyzing slow queries, reviewing migrations, designing indexes, detecting N+1 patterns, auditing
+  transactions, planning partitioning/sharding, or diagnosing any data-layer bottleneck.
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - database
+    - performance
+    - sql
+    - indexing
+    - query-optimization
+    - transactions
+    - sharding
+    - partitioning
+    - migrations
+    - security
+  triggers:
+    - otimizar query
+    - query lenta
+    - criar índice
+    - revisar migration
+    - problema de performance no banco
+    - diagnosticar banco de dados
+    - N+1 detection
+    - deadlock
+    - lock contention
+    - planejar sharding
+    - particionar tabela
+    - EXPLAIN ANALYZE
+    - dba agent
+    - tuning de banco
+  scope: workspace
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

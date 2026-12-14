@@ -24,7 +24,7 @@ A luxury fashion magazine requires retouching a model studio shot (frequency sep
 Run the skill's preflight script to convert RGB to FOGRA39 CMYK and expand 3mm sangria/bleed:
 
 ```bash
-python .agents/skills/image-media-engine/scripts/print-preflight-convert.py \
+python scripts/print-preflight-convert.py \
   --input ./retouched_model_master.png \
   --output-dir ./press_ready \
   --target-ppi 300 \

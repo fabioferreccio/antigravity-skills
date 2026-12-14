@@ -1,29 +1,30 @@
 ---
 name: local-ai-orchestrator
-description: >
-  A unified TypeScript orchestrator that exposes 5 hyper-optimized local AI tools
-  (AST mapping, Chunked reading, Sandbox, Git Patch, Infra State) with strict JSON Schemas
-  and async execution wrappers compatible with Ollama, Claude, and Antigravity.
-version: 1.0.0
-author: AI Assistant
-tags:
-  - orchestrator
-  - typescript
-  - ollama
-  - mcp
-  - local-ai
-triggers:
-  - "load local tools"
-  - "init local orchestrator"
-  - "get schemas for ollama"
-scope: workspace
-tools:
-  - terminal
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: A unified TypeScript orchestrator that exposes 5 hyper-optimized local AI tools (AST
+  mapping, Chunked reading, Sandbox, Git Patch, Infra State) with strict JSON Schemas and async
+  execution wrappers compatible with Ollama, Claude, and Antigravity.
+compatibility: Requires Node.js >= 18 and pnpm/npm
+metadata:
+  version: 1.0.1
+  author: AI Assistant
+  tags:
+    - orchestrator
+    - typescript
+    - ollama
+    - mcp
+    - local-ai
+  triggers:
+    - load local tools
+    - init local orchestrator
+    - get schemas for ollama
+  scope: workspace
+  tools:
+    - terminal
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -40,11 +41,11 @@ This skill acts as a bridge: it exports standard JSON Schemas (tool definitions)
 
 # Usage
 
-1. **Install Dependencies**: `cd .agents/skills/local-ai-orchestrator && npm install`
-2. **Build**: `npm run build`
+1. **Install Dependencies**: `cd "<skill-dir>/local-ai-orchestrator" && pnpm install`
+2. **Build**: `pnpm run build`
 3. **Import in your AI loop**:
    ```typescript
-   import { getToolSchemas, executeTool } from './.agents/skills/local-ai-orchestrator/dist';
+   import { getToolSchemas, executeTool } from '<skill-dir>/local-ai-orchestrator/dist';
    
    const schemas = getToolSchemas();
    // Pass schemas to Ollama/Claude

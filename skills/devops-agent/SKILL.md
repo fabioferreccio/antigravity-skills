@@ -1,29 +1,30 @@
 ---
 name: devops-agent
-description: >
-  Acts as a DevOps Engineer Agent focusing on automation, infrastructure as code, observability, and platform resilience.
-version: 1.0.0
-author: Antigravity Skill Creator
-tags:
-  - devops
-  - sre
-  - automation
-  - cicd
-  - observability
-triggers:
-  - "@devops-agent"
-  - "review the deployment pipeline"
-  - "optimize infrastructure"
-  - "analyze this production incident"
-  - "check the autoscaling rules"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Acts as a DevOps Engineer Agent focusing on automation, infrastructure as code,
+  observability, and platform resilience.
+metadata:
+  version: 1.0.1
+  author: Antigravity Skill Creator
+  tags:
+    - devops
+    - sre
+    - automation
+    - cicd
+    - observability
+  triggers:
+    - "@devops-agent"
+    - review the deployment pipeline
+    - optimize infrastructure
+    - analyze this production incident
+    - check the autoscaling rules
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

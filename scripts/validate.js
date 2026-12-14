@@ -27,7 +27,7 @@ import { execSync } from 'child_process';
 import { readFileSync, existsSync, readdirSync, statSync } from 'fs';
 import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { parse as parseYaml } from 'yaml';
+import { parseFrontmatter, extractSkillMetadata, getSkillBody } from './lib/frontmatter.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -105,18 +105,6 @@ function getSkillDirs() {
     .map((d) => d.name);
 }
 
-// ─── Parse YAML Frontmatter ─────────────────────────────────────
-function parseFrontmatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-
-  try {
-    return parseYaml(match[1]);
-  } catch (e) {
-    return null;
-  }
-}
-
 // ─── Validate Structure ─────────────────────────────────────────
 function validateStructure(skillName) {
   const skillDir = join(SKILLS_DIR, skillName);
@@ -147,7 +135,7 @@ function validateStructure(skillName) {
   }
 }
 
-// ─── Validate Frontmatter ───────────────────────────────────────
+// ─── Validate Frontmatter & Portable Core ───────────────────────
 function validateFrontmatter(skillName) {
   const skillMd = join(SKILLS_DIR, skillName, 'SKILL.md');
   if (!existsSync(skillMd)) {
@@ -163,45 +151,44 @@ function validateFrontmatter(skillName) {
     return;
   }
 
-  // Required fields
-  const requiredFields = ['name', 'description', 'version', 'author', 'tags'];
-  for (const field of requiredFields) {
-    if (fm[field]) {
-      pass(`${skillName}: frontmatter field '${field}' present`);
+  const meta = extractSkillMetadata(fm);
+
+  // Layer 1: Portable Agent Skills Core
+  for (const field of ['name', 'description']) {
+    if (meta[field]) {
+      pass(`${skillName}: portable field '${field}' present`);
     } else {
       fail(`${skillName}: frontmatter field '${field}' is MISSING`);
     }
   }
 
-  // Name must match directory name
-  if (fm.name && fm.name !== skillName) {
-    fail(`${skillName}: frontmatter 'name' ("${fm.name}") does NOT match directory name`);
-  } else if (fm.name) {
-    pass(`${skillName}: frontmatter 'name' matches directory name`);
-  }
-
-  // Version must be valid semver
-  if (fm.version) {
-    const semverRegex = /^\d+\.\d+\.\d+$/;
-    if (semverRegex.test(fm.version)) {
-      pass(`${skillName}: version "${fm.version}" is valid semver`);
+  if (meta.description) {
+    if (meta.description.length <= 1024) {
+      pass(`${skillName}: description length (${meta.description.length} chars) is within 1,024-char portable limit`);
     } else {
-      fail(`${skillName}: version "${fm.version}" is NOT valid semver`);
+      fail(`${skillName}: description length (${meta.description.length} chars) exceeds 1,024-char Agent Skills limit`);
     }
   }
 
+  // Name must match directory name
+  if (meta.name && meta.name !== skillName) {
+    fail(`${skillName}: frontmatter 'name' ("${meta.name}") does NOT match directory name`);
+  } else if (meta.name) {
+    pass(`${skillName}: frontmatter 'name' matches directory name`);
+  }
+
   // Name must be kebab-case
-  if (fm.name) {
+  if (meta.name) {
     const kebabRegex = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-    if (kebabRegex.test(fm.name)) {
+    if (kebabRegex.test(meta.name)) {
       pass(`${skillName}: name is valid kebab-case`);
     } else {
-      fail(`${skillName}: name "${fm.name}" is NOT valid kebab-case`);
+      fail(`${skillName}: name "${meta.name}" is NOT valid kebab-case`);
     }
   }
 
   // Body size must fit Antigravity Plugin Loader's 24,000-byte SKILL.md body cap
-  const bodyContent = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+  const bodyContent = getSkillBody(content);
   const bodyBytes = Buffer.byteLength(bodyContent, 'utf8');
   if (bodyBytes <= 24000) {
     pass(`${skillName}: SKILL.md body size (${bodyBytes} B) is within 24,000-byte plugin limit`);
@@ -209,6 +196,38 @@ function validateFrontmatter(skillName) {
     fail(
       `${skillName}: SKILL.md body size (${bodyBytes} B) exceeds Antigravity's 24,000-byte limit — extract sections to references/`
     );
+  }
+
+  // Reject hardcoded .agents/skills/ paths inside SKILL.md body for cross-host portability
+  if (/\.agents\/skills\//i.test(bodyContent)) {
+    fail(`${skillName}: SKILL.md body contains hardcoded ".agents/skills/" path — use skill-relative paths`);
+  } else {
+    pass(`${skillName}: SKILL.md body has no hardcoded ".agents/skills/" paths`);
+  }
+
+  // Layer 2: Registry Policy metadata (supports metadata.* and legacy top-level)
+  if (meta.version) {
+    pass(`${skillName}: registry field 'version' present`);
+    const semverRegex = /^\d+\.\d+\.\d+$/;
+    if (semverRegex.test(meta.version)) {
+      pass(`${skillName}: version "${meta.version}" is valid semver`);
+    } else {
+      fail(`${skillName}: version "${meta.version}" is NOT valid semver`);
+    }
+  } else {
+    fail(`${skillName}: frontmatter field 'version' is MISSING`);
+  }
+
+  if (meta.author) {
+    pass(`${skillName}: registry field 'author' present`);
+  } else {
+    fail(`${skillName}: frontmatter field 'author' is MISSING`);
+  }
+
+  if (Array.isArray(meta.tags) && meta.tags.length > 0) {
+    pass(`${skillName}: registry field 'tags' present`);
+  } else {
+    fail(`${skillName}: frontmatter field 'tags' is MISSING`);
   }
 }
 
@@ -294,15 +313,16 @@ function validateReadmeTable(skills) {
     if (!existsSync(skillMd)) continue;
     const fm = parseFrontmatter(readFileSync(skillMd, 'utf8'));
     if (!fm) continue;
+    const meta = extractSkillMetadata(fm);
 
     if (!readmeSkills.has(skill)) {
       fail(`${skill} is MISSING from the Available Skills table in README.md`);
-    } else if (fm.version && readmeSkills.get(skill) !== String(fm.version)) {
+    } else if (meta.version && readmeSkills.get(skill) !== String(meta.version)) {
       fail(
-        `${skill}: README.md version (${readmeSkills.get(skill)}) does NOT match SKILL.md version (${fm.version})`
+        `${skill}: README.md version (${readmeSkills.get(skill)}) does NOT match SKILL.md version (${meta.version})`
       );
     } else {
-      pass(`${skill} is documented in README.md at v${fm.version}`);
+      pass(`${skill} is documented in README.md at v${meta.version}`);
     }
   }
 }
@@ -385,8 +405,8 @@ function validateVersionBumps() {
       continue;
     }
 
-    const currentFm = parseFrontmatter(readFileSync(skillMd, 'utf8'));
-    if (!currentFm || !currentFm.version) {
+    const currentMeta = extractSkillMetadata(parseFrontmatter(readFileSync(skillMd, 'utf8')));
+    if (!currentMeta.version) {
       fail(`${skill}: missing valid frontmatter version in current SKILL.md`);
       continue;
     }
@@ -398,7 +418,7 @@ function validateVersionBumps() {
         { cwd: GIT_CWD, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
       );
       if (contentDiff && !/^@@ /m.test(contentDiff)) {
-        pass(`${skill}: relocated cleanly with zero content changes (v${currentFm.version})`);
+        pass(`${skill}: relocated cleanly with zero content changes (v${currentMeta.version})`);
         continue;
       }
     } catch {
@@ -421,21 +441,21 @@ function validateVersionBumps() {
 
     if (!previousContent) {
       // File did not exist in baseRef -> newly created skill
-      pass(`${skill}: new skill added at v${currentFm.version}`);
+      pass(`${skill}: new skill added at v${currentMeta.version}`);
       continue;
     }
 
-    const previousFm = parseFrontmatter(previousContent);
-    if (!previousFm || !previousFm.version) {
-      pass(`${skill}: previous SKILL.md had no version; now at v${currentFm.version}`);
+    const previousMeta = extractSkillMetadata(parseFrontmatter(previousContent));
+    if (!previousMeta.version) {
+      pass(`${skill}: previous SKILL.md had no version; now at v${currentMeta.version}`);
       continue;
     }
 
-    if (compareSemver(currentFm.version, previousFm.version) > 0) {
-      pass(`${skill}: version bumped ${previousFm.version} → ${currentFm.version}`);
+    if (compareSemver(currentMeta.version, previousMeta.version) > 0) {
+      pass(`${skill}: version bumped ${previousMeta.version} → ${currentMeta.version}`);
     } else {
       fail(
-        `${skill}: skill files changed since ${baseRef.slice(0, 12)}, but version (${currentFm.version}) was NOT bumped above ${previousFm.version}`
+        `${skill}: skill files changed since ${baseRef.slice(0, 12)}, but version (${currentMeta.version}) was NOT bumped above ${previousMeta.version}`
       );
     }
   }
@@ -527,6 +547,13 @@ function validatePluginArchitecture(skills) {
     pass(`Master plugin displayName "${masterManifest.displayName}" is Marketplace-compliant`);
   }
 
+  const staleCountRegex = /\b31[\s-]skills?\b|\b31 production-grade/i;
+  if (staleCountRegex.test(masterManifest.description || '')) {
+    fail('.antigravity-plugin/plugin.json description contains hardcoded stale skill count ("31")');
+  } else {
+    pass('.antigravity-plugin/plugin.json description avoids hardcoded stale skill counts');
+  }
+
   if (existsSync(PKG_PATH)) {
     const pkg = JSON.parse(readFileSync(PKG_PATH, 'utf8'));
     if (masterManifest.version === pkg.version) {
@@ -583,6 +610,11 @@ function validatePluginArchitecture(skills) {
 
   try {
     const bundlesCfg = JSON.parse(readFileSync(BUNDLES_CONFIG_PATH, 'utf8'));
+    if (staleCountRegex.test(bundlesCfg.master?.description || '')) {
+      fail('config/plugin-bundles.json master.description contains hardcoded stale skill count ("31")');
+    } else {
+      pass('config/plugin-bundles.json master.description avoids hardcoded stale skill counts');
+    }
     if (!Array.isArray(bundlesCfg.bundles) || bundlesCfg.bundles.length === 0) {
       fail('config/plugin-bundles.json must contain a non-empty "bundles" array');
       return;

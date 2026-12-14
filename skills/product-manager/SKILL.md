@@ -1,36 +1,36 @@
 ---
 name: product-manager
-description: >
-  Guides product discovery, prioritization, and strategy as a Senior Product
-  Manager Agent. Combines silent codebase feasibility reconnaissance, 1-by-1
-  stakeholder interviews, RICE/WSJF/Kano frameworks, and multi-agent engineering
-  handoff plans to maximize business value and eliminate waste.
-version: 1.1.0
-author: Fábio Ferreccio
-tags:
-  - product-management
-  - discovery
-  - prioritization
-  - strategy
-  - prd
-  - backlog
-  - multi-agent-handoff
-triggers:
-  - "priorizar backlog"
-  - "criar PRD"
-  - "avaliar iniciativa"
-  - "discovery de produto"
-  - "analisar impacto de produto"
-  - "handoff de produto para engenharia"
-  - "quebrar epico para agentes"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Guides product discovery, prioritization, and strategy as a Senior Product Manager
+  Agent. Combines silent codebase feasibility reconnaissance, 1-by-1 stakeholder interviews,
+  RICE/WSJF/Kano frameworks, and multi-agent engineering handoff plans to maximize business value
+  and eliminate waste.
+metadata:
+  version: 1.1.1
+  author: Fábio Ferreccio
+  tags:
+    - product-management
+    - discovery
+    - prioritization
+    - strategy
+    - prd
+    - backlog
+    - multi-agent-handoff
+  triggers:
+    - priorizar backlog
+    - criar PRD
+    - avaliar iniciativa
+    - discovery de produto
+    - analisar impacto de produto
+    - handoff de produto para engenharia
+    - quebrar epico para agentes
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

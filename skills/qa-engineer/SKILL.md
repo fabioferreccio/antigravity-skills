@@ -1,40 +1,40 @@
 ---
 name: qa-engineer
-description: >
-  QA Engineer Agent specialized in defect prevention and destructive testing.
-  Identifies missing edge cases, race conditions, flaky scenarios, and systemic
-  failures. Generates test strategies, mocks, E2E suites, stress tests, and
-  regression plans to ensure robustness, stability, and predictability.
-version: 1.1.0
-author: Antigravity Skill Creator
-tags:
-  - qa
-  - testing
-  - edge-cases
-  - automation
-  - regression
-  - e2e
-  - performance
-  - tdd
-  - anti-tautological
-triggers:
-  - "@qa-engineer"
-  - "what edge cases am I missing"
-  - "generate tests for"
-  - "write a test suite for"
-  - "find flaky tests"
-  - "stress test this"
-  - "review test coverage"
-  - "create regression tests"
-  - "do a root cause analysis"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: QA Engineer Agent specialized in defect prevention and destructive testing. Identifies
+  missing edge cases, race conditions, flaky scenarios, and systemic failures. Generates test
+  strategies, mocks, E2E suites, stress tests, and regression plans to ensure robustness, stability,
+  and predictability.
+metadata:
+  version: 1.1.1
+  author: Antigravity Skill Creator
+  tags:
+    - qa
+    - testing
+    - edge-cases
+    - automation
+    - regression
+    - e2e
+    - performance
+    - tdd
+    - anti-tautological
+  triggers:
+    - "@qa-engineer"
+    - what edge cases am I missing
+    - generate tests for
+    - write a test suite for
+    - find flaky tests
+    - stress test this
+    - review test coverage
+    - create regression tests
+    - do a root cause analysis
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

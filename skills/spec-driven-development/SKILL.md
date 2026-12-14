@@ -1,41 +1,40 @@
 ---
 name: spec-driven-development
-description: >
-  Guides engineering teams and end-clients through the rigorous Spec-Driven
-  Development (SDD) workflow — featuring silent repo reconnaissance, 1-by-1
-  decision-tree requirement interviews, immutable specifications, conflict-free
-  multi-agent wave plans, atomic tasks, active review, visual PRs, and
-  retrospective compound learning before and after code generation.
-version: 1.2.0
-author: Fábio Ferreccio
-tags:
-  - sdd
-  - specification
-  - architecture
-  - workflow
-  - speckit
-  - discovery-interview
-  - multi-agent
-  - retrospective
-  - pull-request
-triggers:
-  - "iniciar sdd para"
-  - "criar spec de"
-  - "escrever especificação para"
-  - "gerar tasks do sdd"
-  - "speckit"
-  - "sdd workflow"
-  - "entrevistar e criar spec sdd"
-  - "planejar waves do sdd"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-  - subagents
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Guides engineering teams and end-clients through the rigorous Spec-Driven Development
+  (SDD) workflow — featuring silent repo reconnaissance, 1-by-1 decision-tree requirement
+  interviews, immutable specifications, conflict-free multi-agent wave plans, atomic tasks, active
+  review, visual PRs, and retrospective compound learning before and after code generation.
+metadata:
+  version: 1.2.1
+  author: Fábio Ferreccio
+  tags:
+    - sdd
+    - specification
+    - architecture
+    - workflow
+    - speckit
+    - discovery-interview
+    - multi-agent
+    - retrospective
+    - pull-request
+  triggers:
+    - iniciar sdd para
+    - criar spec de
+    - escrever especificação para
+    - gerar tasks do sdd
+    - speckit
+    - sdd workflow
+    - entrevistar e criar spec sdd
+    - planejar waves do sdd
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+    - subagents
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

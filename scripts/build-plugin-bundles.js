@@ -7,7 +7,7 @@
  * single canonical `skills/` directory without duplicating files in git.
  *
  * Builds:
- *   - Master bundle: `ferreccio-engineering-suite` (all 31 skills)
+ *   - Master bundle: `ferreccio-engineering-suite` (all catalog skills)
  *   - Thematic sub-bundles defined in `config/plugin-bundles.json`
  *
  * Usage:

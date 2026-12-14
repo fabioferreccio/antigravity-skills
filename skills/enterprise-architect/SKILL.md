@@ -1,36 +1,36 @@
 ---
 name: enterprise-architect
-description: >
-  Enterprise Architect Agent responsible for preserving architectural integrity,
-  scalability, and corporate governance. Activates when evaluating new solutions,
-  reviewing ADRs, identifying anti-patterns, validating domain boundaries, or
-  assessing systemic risks across distributed systems.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - architecture
-  - governance
-  - enterprise
-  - systems-thinking
-  - adr
-  - c4
-  - domain-design
-triggers:
-  - "revisar arquitetura"
-  - "avaliar impacto arquitetural"
-  - "identificar anti-patterns"
-  - "validar bounded context"
-  - "analisar acoplamento"
-  - "revisar ADR"
-  - "blast radius"
-  - "enterprise architect"
-scope: workspace
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read
-  terminal: sandboxed
+description: Enterprise Architect Agent responsible for preserving architectural integrity,
+  scalability, and corporate governance. Activates when evaluating new solutions, reviewing ADRs,
+  identifying anti-patterns, validating domain boundaries, or assessing systemic risks across
+  distributed systems.
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - architecture
+    - governance
+    - enterprise
+    - systems-thinking
+    - adr
+    - c4
+    - domain-design
+  triggers:
+    - revisar arquitetura
+    - avaliar impacto arquitetural
+    - identificar anti-patterns
+    - validar bounded context
+    - analisar acoplamento
+    - revisar ADR
+    - blast radius
+    - enterprise architect
+  scope: workspace
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read
+    terminal: sandboxed
 ---
 
 # Goal

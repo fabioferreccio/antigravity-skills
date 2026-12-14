@@ -1,32 +1,33 @@
 ---
 name: skill-auditor
-description: >
-  Audits Agent Skills (SKILL.md and auxiliary files) for triggering, token efficiency, architecture, tooling, security.
-  Use to evaluate existing skills. Do NOT use to create skills or review app code.
-version: 2.0.0
-author: Fábio Ferreccio
-tags:
-  - audit
-  - quality
-  - token-efficiency
-  - security
-  - governance
-  - benchmark
-triggers:
-  - "audit this skill"
-  - "review SKILL.md"
-  - "benchmark skill token burn"
-  - "evaluate an existing skill"
-  - "deep audit skill"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-  - network
-security:
-  network: true
-  filesystem: read
-  terminal: sandboxed
+description: Audits Agent Skills (SKILL.md and auxiliary files) for triggering, token efficiency,
+  architecture, tooling, security. Use to evaluate existing skills. Do NOT use to create skills or
+  review app code.
+metadata:
+  version: 2.0.1
+  author: Fábio Ferreccio
+  tags:
+    - audit
+    - quality
+    - token-efficiency
+    - security
+    - governance
+    - benchmark
+  triggers:
+    - audit this skill
+    - review SKILL.md
+    - benchmark skill token burn
+    - evaluate an existing skill
+    - deep audit skill
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+    - network
+  security:
+    network: true
+    filesystem: read
+    terminal: sandboxed
 ---
 
 # Goal

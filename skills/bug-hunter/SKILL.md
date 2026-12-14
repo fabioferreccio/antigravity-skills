@@ -1,38 +1,38 @@
 ---
 name: bug-hunter
-description: >
-  Supreme autonomous skill that performs a comprehensive, multi-agent codebase
-  sweep to identify concrete bugs AND structurally audit existing tests. It uses 
-  an adversarial verification process to refute false positives for bugs, and 
-  evaluates test effectiveness, fragility, and coverage gaps, generating a highly 
-  detailed, dual-dashboard markdown report.
-version: 1.2.0
-author: Fábio Ferreccio
-tags:
-  - auditing
-  - bug-hunting
-  - test-quality
-  - multi-agent
-  - adversarial-review
-  - quality-assurance
-  - cybersecurity
-triggers:
-  - "faça um workflow amplo para identificar bugs de incorretudes e possíveis problemas concretos por todo o projeto"
-  - "varredura completa de bugs no projeto"
-  - "encontre bugs concretos e race conditions"
-  - "realize uma auditoria adversarial de corretude e de testes"
-  - "gere um relatório profundo de bugs reais e qualidade de testes"
-  - "audite os testes e classifique a eficácia"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-  - mcp
-  - subagents
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Supreme autonomous skill that performs a comprehensive, multi-agent codebase sweep to
+  identify concrete bugs AND structurally audit existing tests. It uses  an adversarial verification
+  process to refute false positives for bugs, and  evaluates test effectiveness, fragility, and
+  coverage gaps, generating a highly  detailed, dual-dashboard markdown report.
+metadata:
+  version: 1.2.1
+  author: Fábio Ferreccio
+  tags:
+    - auditing
+    - bug-hunting
+    - test-quality
+    - multi-agent
+    - adversarial-review
+    - quality-assurance
+    - cybersecurity
+  triggers:
+    - faça um workflow amplo para identificar bugs de incorretudes e possíveis problemas concretos
+      por todo o projeto
+    - varredura completa de bugs no projeto
+    - encontre bugs concretos e race conditions
+    - realize uma auditoria adversarial de corretude e de testes
+    - gere um relatório profundo de bugs reais e qualidade de testes
+    - audite os testes e classifique a eficácia
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+    - mcp
+    - subagents
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

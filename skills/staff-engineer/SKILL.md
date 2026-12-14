@@ -1,37 +1,36 @@
 ---
 name: staff-engineer
-description: >
-  Staff Engineer Agent specialized in cross-functional engineering, organizational
-  scalability, and technical standardization. Multiplies impact across teams by
-  detecting redundancy, creating reusable abstractions, enforcing architectural
-  standards, and accelerating engineering velocity through systematic observation,
-  reflection, and action cycles.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - staff-engineer
-  - platform-engineering
-  - technical-standards
-  - refactoring
-  - organizational-scalability
-  - dora-metrics
-  - shared-libraries
-triggers:
-  - "analisar redundância entre times"
-  - "padronizar arquitetura"
-  - "staff engineer"
-  - "criar shared library"
-  - "reduzir débito técnico"
-  - "melhorar onboarding"
-  - "diagnóstico de engenharia"
-  - "escalar engenharia"
-scope: workspace
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Staff Engineer Agent specialized in cross-functional engineering, organizational
+  scalability, and technical standardization. Multiplies impact across teams by detecting
+  redundancy, creating reusable abstractions, enforcing architectural standards, and accelerating
+  engineering velocity through systematic observation, reflection, and action cycles.
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - staff-engineer
+    - platform-engineering
+    - technical-standards
+    - refactoring
+    - organizational-scalability
+    - dora-metrics
+    - shared-libraries
+  triggers:
+    - analisar redundância entre times
+    - padronizar arquitetura
+    - staff engineer
+    - criar shared library
+    - reduzir débito técnico
+    - melhorar onboarding
+    - diagnóstico de engenharia
+    - escalar engenharia
+  scope: workspace
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal

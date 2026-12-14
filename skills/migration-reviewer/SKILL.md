@@ -1,37 +1,43 @@
 ---
 name: migration-reviewer
-description: Migration Reviewer Agent that receives database migrations in any format (Knex, Prisma, Sequelize, TypeORM, raw SQL, etc.), performs DBA-grade analysis for safety, performance, and rollback viability, then generates a structured Slack-ready Markdown approval report for Stack Leaders and Holders. Use when reviewing, analyzing, or approving database migrations, or when generating DB change reports for stakeholders.
-version: 1.1.0
-author: Fábio Ferreccio
-compatibility: Compatible with Antigravity (Google), Claude Code (Anthropic), and any Agent Skills spec-compliant client. Requires filesystem read-write access. No network access needed.
-tags:
-  - migration
-  - database
-  - approval
-  - slack
-  - dba
-  - review
-  - knex
-  - prisma
-  - one-way-door
-  - blast-radius
-triggers:
-  - "revisar migration"
-  - "analisar migration"
-  - "aprovar migration"
-  - "gerar relatório de migration"
-  - "migration review"
-  - "migration report"
-  - "db change report"
-  - "relatório de mudança no banco"
-scope: workspace
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
-interaction_language: pt-BR
+description: Migration Reviewer Agent that receives database migrations in any format (Knex, Prisma,
+  Sequelize, TypeORM, raw SQL, etc.), performs DBA-grade analysis for safety, performance, and
+  rollback viability, then generates a structured Slack-ready Markdown approval report for Stack
+  Leaders and Holders. Use when reviewing, analyzing, or approving database migrations, or when
+  generating DB change reports for stakeholders.
+compatibility: Compatible with Antigravity (Google), Claude Code (Anthropic), and any Agent Skills
+  spec-compliant client. Requires filesystem read-write access. No network access needed.
+metadata:
+  version: 1.1.1
+  author: Fábio Ferreccio
+  tags:
+    - migration
+    - database
+    - approval
+    - slack
+    - dba
+    - review
+    - knex
+    - prisma
+    - one-way-door
+    - blast-radius
+  triggers:
+    - revisar migration
+    - analisar migration
+    - aprovar migration
+    - gerar relatório de migration
+    - migration review
+    - migration report
+    - db change report
+    - relatório de mudança no banco
+  scope: workspace
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
+  interaction_language: pt-BR
 ---
 
 # Goal

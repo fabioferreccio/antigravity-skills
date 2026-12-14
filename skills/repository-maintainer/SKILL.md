@@ -1,34 +1,33 @@
 ---
 name: repository-maintainer
-description: >
-  Monitors and maintains the antigravity-skills repository by validating
-  skill structures, detecting rule violations, reviewing documentation quality,
-  proposing version bumps, and suggesting releases. Activates when the user
-  asks to review, audit, fix, or improve the skills registry or any individual
-  skill within it.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - governance
-  - maintenance
-  - validation
-  - self-management
-  - audit
-triggers:
-  - "review the repository"
-  - "audit skills"
-  - "check for violations"
-  - "improve documentation"
-  - "propose a release"
-  - "fix skill issues"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Monitors and maintains the antigravity-skills repository by validating skill
+  structures, detecting rule violations, reviewing documentation quality, proposing version bumps,
+  and suggesting releases. Activates when the user asks to review, audit, fix, or improve the skills
+  registry or any individual skill within it.
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - governance
+    - maintenance
+    - validation
+    - self-management
+    - audit
+  triggers:
+    - review the repository
+    - audit skills
+    - check for violations
+    - improve documentation
+    - propose a release
+    - fix skill issues
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -46,8 +45,8 @@ Act as the autonomous maintainer of the `antigravity-skills` repository. Your pr
 
 When asked to review or audit the repository:
 
-1. **Run validation**: Execute `npm run validate` and analyze all output
-2. **Check each skill** in `.agents/skills/` for:
+1. **Run validation**: Execute `pnpm run validate` and analyze all output
+2. **Check each skill** in `skills/` for:
    - Valid directory structure (`SKILL.md`, `README.md`, `examples/`, `tests/`)
    - Valid YAML frontmatter with all required fields
    - Correct semantic version format
@@ -60,7 +59,7 @@ When asked to review or audit the repository:
 
 When asked to improve documentation:
 
-1. Read every `README.md` in `.agents/skills/*/`
+1. Read every `README.md` in `skills/*/`
 2. Check for completeness: purpose, usage, examples, limitations, security
 3. Check for clarity and correctness
 4. Suggest specific improvements with proposed text

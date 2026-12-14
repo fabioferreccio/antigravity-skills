@@ -1,50 +1,47 @@
 ---
 name: code-review
-description: >
-  Elite polyglot code review system that analyzes MRs/PRs, branches, or
-  individual files across any language and framework, producing
-  severity-classified findings with file:line anchors and posting inline
-  comments on GitHub, GitLab, or Bitbucket via MCP, CLI, or generated scripts.
-  Use this skill whenever the user asks for any kind of code review, in any
-  language or phrasing — "review my code", "revisa meu código", "revisa o
-  MR/PR", "review this PR", "pode revisar", "review before merge", "revisa meu
-  branch" — or pastes a GitHub/GitLab/Bitbucket MR/PR URL, or names a branch or
-  file with review intent, even without the word "review". Uses project
-  indexing for context persistence and delegates to complementary skills when
-  detected.
-version: 1.4.1
-author: Fábio Ferreccio
-tags:
-  - code-review
-  - pull-request
-  - merge-request
-  - architecture
-  - security
-  - testing
-  - polyglot
-  - blast-radius
-  - one-way-door
-triggers:
-  - "review my code"
-  - "code review"
-  - "revisa meu código"
-  - "revisa o MR"
-  - "revisa o PR"
-  - "review this PR"
-  - "review before merge"
-  - "pode revisar"
-  - "review my branch"
-  - "file review"
-  - "revisa meu branch"
-  - "review antes de mergear"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Elite polyglot code review system that analyzes MRs/PRs, branches, or individual files
+  across any language and framework, producing severity-classified findings with file:line anchors
+  and posting inline comments on GitHub, GitLab, or Bitbucket via MCP, CLI, or generated scripts.
+  Use this skill whenever the user asks for any kind of code review, in any language or phrasing —
+  "review my code", "revisa meu código", "revisa o MR/PR", "review this PR", "pode revisar", "review
+  before merge", "revisa meu branch" — or pastes a GitHub/GitLab/Bitbucket MR/PR URL, or names a
+  branch or file with review intent, even without the word "review". Uses project indexing for
+  context persistence and delegates to complementary skills when detected.
+metadata:
+  version: 1.4.2
+  author: Fábio Ferreccio
+  tags:
+    - code-review
+    - pull-request
+    - merge-request
+    - architecture
+    - security
+    - testing
+    - polyglot
+    - blast-radius
+    - one-way-door
+  triggers:
+    - review my code
+    - code review
+    - revisa meu código
+    - revisa o MR
+    - revisa o PR
+    - review this PR
+    - review before merge
+    - pode revisar
+    - review my branch
+    - file review
+    - revisa meu branch
+    - review antes de mergear
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -114,8 +111,8 @@ Inspect current branch via `git rev-parse --abbrev-ref HEAD` and diff `origin/{D
 
 → Read `references/indexing.md` for full schema and hashing commands.
 1. Check for `.code-review-index.json` in the project root.
-2. **Not Found**: Scan the repository and write `.code-review-index.json` capturing `project_hash`, `languages`, `frameworks`, `architecture_pattern`, `conventions`, `complementary_skills`, `platform`, and `structure`.
-3. **Found**: Compare stored `project_hash` against the hash of key config files (`package.json`, `tsconfig.json`, `go.mod`, `pyproject.toml`, `.editorconfig`, `AGENTS.md`, etc.). Load as-is if matching; re-index only affected sections if changed.
+2. **Not Found**: Build the project context in memory first (`project_hash`, `languages`, `frameworks`, `architecture_pattern`, `conventions`, `complementary_skills`, `platform`, `structure`). **Ask explicit user confirmation before writing `.code-review-index.json`** to the workspace.
+3. **Found**: Compare stored `project_hash` against the hash of key config files (`package.json`, `tsconfig.json`, `go.mod`, `pyproject.toml`, `.editorconfig`, `AGENTS.md`, etc.). Load as-is if matching; refresh only affected sections in memory (or update disk if the user confirms).
 
 # Phase 3: Context Enrichment
 
@@ -125,7 +122,7 @@ Inspect `coding-standards.md` / `standards.md`, `.agents/rules/coding-standards.
 - **If absent**: Maintain full review rigor via `references/lenses/*.md` and set `standards_file_missing = true` to offer scaffolding `coding-standards.md` in Phase 6.
 
 ## 3.2 — Detect & Delegate Complementary Skills
-Scan workspace/global skill directories (`.agents/skills/`, `~/.gemini/config/plugins/`, `~/.gemini/config/skills/`, `.claude/skills/`, `~/.claude/skills/`):
+Scan the active host's configured workspace/global skill directories (for example Antigravity, Claude Code, or Codex skill paths):
 
 | Condition | Skill | Subagent Enrichment |
 |---|---|---|

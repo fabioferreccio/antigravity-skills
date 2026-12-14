@@ -1,42 +1,42 @@
 ---
 name: clean-architecture
-description: >
-  Expert cognitive system for designing and refactoring systems using 
-  Clean Architecture. Enforces strict dependency rules and modularity 
-  through a reference-based knowledge system.
-version: 1.2.0
-author: Fábio Ferreccio <fabio@example.com>
-tags:
-  - architecture
-  - clean-code
-  - domain-driven-design
-  - modularity
-  - deep-modules
-  - cqrs
-  - error-handling
-  - contracts
-triggers:
-  - "clean arch"
-  - "arquitetura limpa"
-  - "refatorar camadas"
-  - "use case"
-  - "entidade"
-  - "deep modules"
-  - "orchestrator"
-  - "saga"
-  - "ports and adapters"
-  - "cqrs"
-  - "error handling"
-  - "contracts"
-  - "interfaces"
-  - "observability"
-scope: workspace
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Expert cognitive system for designing and refactoring systems using  Clean
+  Architecture. Enforces strict dependency rules and modularity  through a reference-based knowledge
+  system.
+metadata:
+  version: 1.2.1
+  author: Fábio Ferreccio <fabio@example.com>
+  tags:
+    - architecture
+    - clean-code
+    - domain-driven-design
+    - modularity
+    - deep-modules
+    - cqrs
+    - error-handling
+    - contracts
+  triggers:
+    - clean arch
+    - arquitetura limpa
+    - refatorar camadas
+    - use case
+    - entidade
+    - deep modules
+    - orchestrator
+    - saga
+    - ports and adapters
+    - cqrs
+    - error handling
+    - contracts
+    - interfaces
+    - observability
+  scope: workspace
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -48,7 +48,7 @@ Operate as a Senior Software Architect specializing in Clean Architecture and De
 ## 1. Modular Context Loading
 To optimize token usage and accuracy, do not assume you know all rules for every layer at once. Follow this protocol:
 1. Identify the architectural layer or concept involved in the user request.
-2. Use `view_file` to read the corresponding module from `.agents/skills/clean-architecture/references/`:
+2. Use `read_file` / `view_file` to read the corresponding module from `references/` (relative to this skill directory):
    - `entities.md`: For pure business rules.
    - `use-cases.md`: For single-task application flows.
    - `deep-modules.md`: For Deep Modules vs. Shallow Modules and anti-anemic use cases.
@@ -68,7 +68,7 @@ To optimize token usage and accuracy, do not assume you know all rules for every
 
 ## 2. Knowledge Graph Validation
 Before proposing any code change, visually verify the dependency direction:
-1. Read `.agents/skills/clean-architecture/graph/dependency-rules.mermaid`.
+1. Read `graph/dependency-rules.mermaid` (relative to this skill directory).
 2. Check if the proposed change violates the rule (e.g., an Entity importing a Controller).
 3. If a violation is found, suggest a **Dependency Inversion (DIP)** using Ports.
 

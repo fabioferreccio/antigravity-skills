@@ -1,30 +1,31 @@
 ---
 name: explore-codebase-ast
-description: >
-  Maps the file tree of a project by analyzing the internal structure (AST - Abstract Syntax Tree) 
-  instead of reading raw text. Identifies inheritances, entities, interfaces, and controllers 
-  without blowing up the context window.
-version: 1.0.0
-author: AI Assistant
-tags:
-  - architecture
-  - analysis
-  - ast
-  - codebase-mapping
-  - context-optimization
-triggers:
-  - "/explore <diretorio> [tecnologia]"
-  - "map the codebase architecture"
-  - "explore project structure"
-  - "analyze AST of directory"
-scope: workspace
-tools:
-  - terminal
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Maps the file tree of a project by analyzing the internal structure (AST - Abstract
+  Syntax Tree)  instead of reading raw text. Identifies inheritances, entities, interfaces, and
+  controllers  without blowing up the context window.
+compatibility: Requires Python 3 or Node.js with tree-sitter packages
+metadata:
+  version: 1.0.1
+  author: AI Assistant
+  tags:
+    - architecture
+    - analysis
+    - ast
+    - codebase-mapping
+    - context-optimization
+  triggers:
+    - /explore <diretorio> [tecnologia]
+    - map the codebase architecture
+    - explore project structure
+    - analyze AST of directory
+  scope: workspace
+  tools:
+    - terminal
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -40,13 +41,13 @@ Map a project's architecture (classes, methods, interfaces, controllers, inherit
    - If only Node.js is available, use the fallback Node script.
    
 2. **Setup Dependencies**:
-   - For Python: Run `pip install tree-sitter tree-sitter-languages` (or ensure it's in a virtual environment).
-   - For Node: Run `npm install tree-sitter` and the specific language parser (e.g., `tree-sitter-javascript`, `tree-sitter-typescript`, etc.) in the `.agents/skills/explore-codebase-ast/scripts` directory.
+   - For Python: Run `pip install tree-sitter tree-sitter-languages` (preferably inside an isolated virtual environment).
+   - For Node: Run `npm install tree-sitter` and the specific language parser (e.g., `tree-sitter-javascript`, `tree-sitter-typescript`, etc.) inside this skill's `scripts/` directory (`<skill-dir>/scripts`).
 
 3. **Execute Parser**:
-   - Run the appropriate script passing the directory path, depth, and target extensions.
-   - Python: `python .agents/skills/explore-codebase-ast/scripts/explore.py <directory> <extensions> <depth>`
-   - Node: `node .agents/skills/explore-codebase-ast/scripts/explore.js <directory> <extensions> <depth>`
+   - Run the appropriate script relative to `<skill-dir>`, passing the directory path, depth, and target extensions:
+   - Python: `python "<skill-dir>/scripts/explore.py" <directory> <extensions> <depth>`
+   - Node: `node "<skill-dir>/scripts/explore.js" <directory> <extensions> <depth>`
    - Example extensions: `.ts,.js` or `.py` or `.cs,.java`.
 
 4. **Analyze Output**:

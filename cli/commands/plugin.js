@@ -2,8 +2,8 @@
  * Plugin Command
  *
  * Lists, builds, and installs native Plugin bundles for Antigravity and Claude Code —
- * either the complete 31-skill master plugin (`ferreccio-engineering-suite`) or any of the
- * 6 thematic sub-plugin suites (`ferreccio-scoping-sdd`, `ferreccio-backend-data`, etc.).
+ * either the complete master plugin (`ferreccio-engineering-suite`) or any of the
+ * thematic sub-plugin suites (`ferreccio-scoping-sdd`, `ferreccio-backend-data`, etc.).
  *
  * Target paths:
  *   Antigravity global plugin:     ~/.gemini/config/plugins/<bundle-name>/

@@ -1,12 +1,12 @@
 {
   "version": "1.3.1",
-  "generated": "2026-12-09T10:18:18.423Z",
-  "total_skills": 32,
+  "generated": "2026-12-14T17:15:19.509Z",
+  "total_skills": 34,
   "skills": [
     {
       "name": "ai-onboarding",
-      "version": "1.0.0",
-      "description": "Supreme autonomous skill that performs deep repository analysis and generates all AI initialization files needed to onboard a legacy project into the AI coding universe. Produces cross-tool compatible configurations for Antigravity, Claude Code, Cursor, GitHub Copilot, Windsurf, Aider, and Gemini Code Assist from a single repo scan. Use when the user mentions \"onboard repo\", \"AI init\", or wants to make a repository AI-ready across multiple coding assistants.",
+      "version": "1.0.1",
+      "description": "Supreme autonomous skill that performs deep repository analysis and generates all AI initialization files needed to onboard a legacy project into the AI coding universe. Produces cross-tool compatible configurations for Antigravity, Claude Code, Cursor, GitHub Copilot, Windsurf, Aider, and Gemini Code Assist from a single repo scan. Use when the user mentions \"onboard repo\", \"AI init\", \"initialize AI\", \"configure AI tools\", \"generate AGENTS.md\", \"generate CLAUDE.md\", \"first session\", \"primeira sessão\", \"configurar IA\", \"AI bootstrap\", \"legacy to AI\", or wants to make a repository AI-ready across multiple coding assistants.",
       "author": "Fábio Ferreccio",
       "tags": [
         "onboarding",
@@ -21,12 +21,13 @@
       "path": "skills/ai-onboarding",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "apply-structural-patch",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Apply surgical code changes using unified Git patch format instead of rewriting the whole file in the chat. Drastically reduces output tokens and avoids syntax truncations.",
       "author": "AI Assistant",
       "tags": [
@@ -39,12 +40,13 @@
       "path": "skills/apply-structural-patch",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "backend-architect",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Supreme Backend Architecture & Engineering Skill. Expert cognitive system specializing in NestJS, Clean Architecture, Domain-Driven Design (DDD), pure unit testing (TDD/AAA), infrastructure integration tests (Testcontainers), distributed Redis caching, BullMQ messaging, OpenTelemetry/Pino observability, regulatory compliance (LGPD, GDPR, PCI DSS), Monorepos (Turborepo/Nx), dependency CVE security audits, step-by-step test verification, and resilient backend system design.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -72,13 +74,34 @@
       "path": "skills/backend-architect",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
+    {
+      "name": "brand-and-print-production",
+      "version": "1.0.0",
+      "description": "Designs brand identity systems, Pantone/CMYK specs, dielines, and print preflight. Do NOT use for SVG vectorization, web AVIF/WebP, or AI photo retouching.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "branding",
+        "brand-identity",
+        "print-preflight",
+        "cmyk",
+        "pantone"
+      ],
+      "scope": "workspace",
+      "path": "skills/brand-and-print-production",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "bug-hunter",
-      "version": "1.2.0",
-      "description": "Supreme autonomous skill that performs a comprehensive, multi-agent codebase sweep to identify concrete bugs AND structurally audit existing tests. It uses an adversarial verification process to refute false positives for bugs, and evaluates test effectiveness, fragility, and coverage gaps, generating a highly detailed, dual-dashboard markdown report.",
+      "version": "1.2.1",
+      "description": "Supreme autonomous skill that performs a comprehensive, multi-agent codebase sweep to identify concrete bugs AND structurally audit existing tests. It uses  an adversarial verification process to refute false positives for bugs, and  evaluates test effectiveness, fragility, and coverage gaps, generating a highly  detailed, dual-dashboard markdown report.",
       "author": "Fábio Ferreccio",
       "tags": [
         "auditing",
@@ -93,13 +116,14 @@
       "path": "skills/bug-hunter",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "clean-architecture",
-      "version": "1.2.0",
-      "description": "Expert cognitive system for designing and refactoring systems using Clean Architecture. Enforces strict dependency rules and modularity through a reference-based knowledge system.",
+      "version": "1.2.1",
+      "description": "Expert cognitive system for designing and refactoring systems using  Clean Architecture. Enforces strict dependency rules and modularity  through a reference-based knowledge system.",
       "author": "Fábio Ferreccio <fabio@example.com>",
       "tags": [
         "architecture",
@@ -115,12 +139,13 @@
       "path": "skills/clean-architecture",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "code-review",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "description": "Elite polyglot code review system that analyzes MRs/PRs, branches, or individual files across any language and framework, producing severity-classified findings with file:line anchors and posting inline comments on GitHub, GitLab, or Bitbucket via MCP, CLI, or generated scripts. Use this skill whenever the user asks for any kind of code review, in any language or phrasing — \"review my code\", \"revisa meu código\", \"revisa o MR/PR\", \"review this PR\", \"pode revisar\", \"review before merge\", \"revisa meu branch\" — or pastes a GitHub/GitLab/Bitbucket MR/PR URL, or names a branch or file with review intent, even without the word \"review\". Uses project indexing for context persistence and delegates to complementary skills when detected.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -138,12 +163,13 @@
       "path": "skills/code-review",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "codebase-design",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Supreme software design and architecture skill based on John Ousterhout's Philosophy of Software Design. Identifies shallow modules, anemic pass-throughs, and information leakage across codebases, providing structured recipes to consolidate code into high-leverage deep modules with narrow interfaces and rich encapsulated complexity.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -159,12 +185,13 @@
       "path": "skills/codebase-design",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "dba-agent",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "DBA Agent specialized in database performance, integrity, and security. Activates when analyzing slow queries, reviewing migrations, designing indexes, detecting N+1 patterns, auditing transactions, planning partitioning/sharding, or diagnosing any data-layer bottleneck.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -183,12 +210,13 @@
       "path": "skills/dba-agent",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "devops-agent",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Acts as a DevOps Engineer Agent focusing on automation, infrastructure as code, observability, and platform resilience.",
       "author": "Antigravity Skill Creator",
       "tags": [
@@ -202,12 +230,13 @@
       "path": "skills/devops-agent",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "enterprise-architect",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Enterprise Architect Agent responsible for preserving architectural integrity, scalability, and corporate governance. Activates when evaluating new solutions, reviewing ADRs, identifying anti-patterns, validating domain boundaries, or assessing systemic risks across distributed systems.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -223,12 +252,13 @@
       "path": "skills/enterprise-architect",
       "security": {
         "network": false,
-        "filesystem": "read"
+        "filesystem": "read",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "execute-in-sandbox",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Executes unit tests, build commands, or scripts generated by the AI inside a secure, isolated Docker sandbox. Captures exact stdout/stderr to safely evaluate generated code without harming the host system.",
       "author": "AI Assistant",
       "tags": [
@@ -242,13 +272,14 @@
       "path": "skills/execute-in-sandbox",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "explore-codebase-ast",
-      "version": "1.0.0",
-      "description": "Maps the file tree of a project by analyzing the internal structure (AST - Abstract Syntax Tree) instead of reading raw text. Identifies inheritances, entities, interfaces, and controllers without blowing up the context window.",
+      "version": "1.0.1",
+      "description": "Maps the file tree of a project by analyzing the internal structure (AST - Abstract Syntax Tree)  instead of reading raw text. Identifies inheritances, entities, interfaces, and controllers  without blowing up the context window.",
       "author": "AI Assistant",
       "tags": [
         "architecture",
@@ -261,12 +292,13 @@
       "path": "skills/explore-codebase-ast",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "frontend-architect",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Supreme Front-End Architecture & Component Engineering Skill. Expert cognitive system for component design (Atomic, Compound, Headless), state management, monorepos, performance optimization, tooling, testing (TDD/Triple AAA), and UX/Accessibility (WCAG 2.2).",
       "author": "Fábio Ferreccio <fabio@example.com>",
       "tags": [
@@ -287,50 +319,34 @@
       "path": "skills/frontend-architect",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
-      "name": "image-media-engine",
-      "version": "1.1.0",
-      "description": "Supreme Image Processing, Color Engineering, AI Generation, Retouching, Print Preflight, Branding Identity Systems, Corporate Merchandising, Slide Templates, Interactive Discovery, Product Strategy Vision, Master Quality Safeguards, Sub-Agent Orchestration, Persistent Project Memory, High-Precision Vectorization, Automated 300 DPI PDF Export, State Locking, True Vectoring, and Web Media Optimization System. Operates as an expert cognitive agent capable of processing images across all professional workflows, from interactive discovery interviews (bate-papo de alinhamento de produto e negócio), persistent client memory management (.media-engine/projects/<client_id>/), high-precision bitmap-to-SVG vectorization logos, Pantone/CMYK specs, stationery, apparel, tote bags, PowerPoint templates, die-lines), automated 10-page 300 DPI PDF Brandbook compilation (scripts/export-brandbook-pdf.py), and batch e-commerce packshots to high-fashion retouching, AI compositing, real estate media, CMYK print preparation, master quality safeguards, surgical state locking, and seamless UI/UX integration with frontend-architect.",
-      "author": "Fábio Ferreccio <fabio@example.com>",
+      "name": "image-processing-and-vectorization",
+      "version": "1.0.0",
+      "description": "Processes raster images, vectorizes logos to SVG, and optimizes web media (AVIF/WebP). Do NOT use for brand identity, print preflight, or PDF brandbooks.",
+      "author": "Fábio Ferreccio",
       "tags": [
         "image-processing",
-        "color-engineering",
-        "photo-retouching",
-        "ai-generation",
-        "web-optimization",
-        "print-preflight",
-        "branding-identity",
-        "brandbook",
-        "merchandise",
-        "presentation-templates",
-        "discovery-interview",
-        "product-strategy",
-        "master-quality",
-        "subagent-orchestration",
-        "persistent-memory",
         "vectorization",
-        "pdf-exporter",
-        "state-locking",
-        "true-vectoring",
-        "luxury-clean-design",
-        "sdd-workflow",
-        "prompt-engineering",
-        "frontend-architect"
+        "svg",
+        "color-engineering",
+        "web-optimization"
       ],
       "scope": "workspace",
-      "path": "skills/image-media-engine",
+      "path": "skills/image-processing-and-vectorization",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "local-ai-orchestrator",
-      "version": "1.0.0",
-      "description": "A unified TypeScript orchestrator that exposes 5 hyper-optimized local AI tools and async execution wrappers compatible with Ollama, Claude, and Antigravity.",
+      "version": "1.0.1",
+      "description": "A unified TypeScript orchestrator that exposes 5 hyper-optimized local AI tools (AST mapping, Chunked reading, Sandbox, Git Patch, Infra State) with strict JSON Schemas and async execution wrappers compatible with Ollama, Claude, and Antigravity.",
       "author": "AI Assistant",
       "tags": [
         "orchestrator",
@@ -343,12 +359,13 @@
       "path": "skills/local-ai-orchestrator",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "migration-reviewer",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Migration Reviewer Agent that receives database migrations in any format (Knex, Prisma, Sequelize, TypeORM, raw SQL, etc.), performs DBA-grade analysis for safety, performance, and rollback viability, then generates a structured Slack-ready Markdown approval report for Stack Leaders and Holders. Use when reviewing, analyzing, or approving database migrations, or when generating DB change reports for stakeholders.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -373,7 +390,7 @@
     },
     {
       "name": "pr-craftsman",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Supreme Pull Request engineering skill that analyzes changesets to calculate operational blast radius, classifies decision reversibility (One-Way vs. Two-Way Doors), produces concise visual Mermaid architectural diagrams, and composes high-signal, human-friendly PR descriptions that eliminate reviewer fatigue.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -388,12 +405,33 @@
       "path": "skills/pr-craftsman",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
+    {
+      "name": "presentation-and-media-production",
+      "version": "1.0.0",
+      "description": "Compiles 300 DPI PDF brandbooks, asset suites, slide templates, and AI photo retouching. Do NOT use for SVG vectorization, print preflight, or web AVIF/WebP.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "brandbook-pdf",
+        "presentations",
+        "retouching",
+        "ai-compositing",
+        "media-deliverables"
+      ],
+      "scope": "workspace",
+      "path": "skills/presentation-and-media-production",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "product-manager",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Guides product discovery, prioritization, and strategy as a Senior Product Manager Agent. Combines silent codebase feasibility reconnaissance, 1-by-1 stakeholder interviews, RICE/WSJF/Kano frameworks, and multi-agent engineering handoff plans to maximize business value and eliminate waste.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -409,12 +447,13 @@
       "path": "skills/product-manager",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "prompt-engineering",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Elite interactive prompt engineering skill for designing, auditing, optimizing, and evolving single-LLM and multi-agent orchestration prompt architectures via 1-by-1 decision-tree discovery, workspace reconnaissance, and deterministic I/O contracts.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -434,7 +473,7 @@
     },
     {
       "name": "qa-engineer",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "QA Engineer Agent specialized in defect prevention and destructive testing. Identifies missing edge cases, race conditions, flaky scenarios, and systemic failures. Generates test strategies, mocks, E2E suites, stress tests, and regression plans to ensure robustness, stability, and predictability.",
       "author": "Antigravity Skill Creator",
       "tags": [
@@ -452,12 +491,13 @@
       "path": "skills/qa-engineer",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "quality-gate",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Supreme epic meta-skill that acts as an unforgiving, polyglot Quality Gate for production readiness. It builds a persistent project index, performs ruthless bug hunting and code review, runs a dedicated security audit (OWASP Top 10, secrets, injection sinks, authz), and enforces strict QA strategy (AAA/TDD). Every critical finding passes adversarial verification before being reported — no false-positive noise. It automatically sets up and executes integration test infrastructure (Docker/Testcontainers) if missing, enforcing >70% coverage with a target of 90%. It does not sugarcoat findings; it identifies bad logic, naive paths, security holes, and architectural flaws ruthlessly.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -476,12 +516,13 @@
       "path": "skills/quality-gate",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "query-homelab-state",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Query the health, available resources (CPU/RAM), and logs of specific containers running in a local cluster or Docker host. Acts as a DevOps SRE agent automatically detecting between Docker and Kubernetes (kubectl).",
       "author": "AI Assistant",
       "tags": [
@@ -495,12 +536,13 @@
       "path": "skills/query-homelab-state",
       "security": {
         "network": false,
-        "filesystem": "read-only"
+        "filesystem": "read-only",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "read-file-chunked",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Reads large files in specific chunks with pagination, providing exact lines to the model. Prevents context window overflow and VRAM spikes by extracting only the requested subset of lines.",
       "author": "AI Assistant",
       "tags": [
@@ -513,12 +555,13 @@
       "path": "skills/read-file-chunked",
       "security": {
         "network": false,
-        "filesystem": "read"
+        "filesystem": "read",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "repository-maintainer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Monitors and maintains the antigravity-skills repository by validating skill structures, detecting rule violations, reviewing documentation quality, proposing version bumps, and suggesting releases. Activates when the user asks to review, audit, fix, or improve the skills registry or any individual skill within it.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -532,12 +575,13 @@
       "path": "skills/repository-maintainer",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "retrospective-agent",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Analyzes session transcripts, commits, and PR review outcomes to extract institutional learnings, update coding-standards.md and AGENTS.md, and prune obsolete rules.",
       "author": "Fabio Ferreccio <fabioferreccio@gmail.com>",
       "tags": [
@@ -551,7 +595,7 @@
     },
     {
       "name": "scope-architect",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Autonomous scoping, decision-tree client interviewer, and multi-agent execution planner that eliminates ambiguity through adaptive one-by-one questioning, locks crystal-clear requirements, compiles complete step-by-step plans with agent roles and dependency divisions, and orchestrates checkpointed delivery without relying on external slash commands or pre-configured skills.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -568,12 +612,13 @@
       "path": "skills/scope-architect",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "security-engineer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Security Engineer Agent specialized in Security by Design and defense in depth. Identifies, prevents, and mitigates vulnerabilities across code, infrastructure, IAM, pipelines, secrets, and dependencies before they become incidents.",
       "author": "Antigravity Skill Creator",
       "tags": [
@@ -589,12 +634,13 @@
       "path": "skills/security-engineer",
       "security": {
         "network": false,
-        "filesystem": "read"
+        "filesystem": "read",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "skill-auditor",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "description": "Audits Agent Skills (SKILL.md and auxiliary files) for triggering, token efficiency, architecture, tooling, security. Use to evaluate existing skills. Do NOT use to create skills or review app code.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -609,12 +655,13 @@
       "path": "skills/skill-auditor",
       "security": {
         "network": true,
-        "filesystem": "read"
+        "filesystem": "read",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "skill-creator",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "description": "Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -628,12 +675,13 @@
       "path": "skills/skill-creator",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "spec-driven-development",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Guides engineering teams and end-clients through the rigorous Spec-Driven Development (SDD) workflow — featuring silent repo reconnaissance, 1-by-1 decision-tree requirement interviews, immutable specifications, conflict-free multi-agent wave plans, atomic tasks, active review, visual PRs, and retrospective compound learning before and after code generation.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -651,12 +699,13 @@
       "path": "skills/spec-driven-development",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "staff-engineer",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Staff Engineer Agent specialized in cross-functional engineering, organizational scalability, and technical standardization. Multiplies impact across teams by detecting redundancy, creating reusable abstractions, enforcing architectural standards, and accelerating engineering velocity through systematic observation, reflection, and action cycles.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -672,12 +721,13 @@
       "path": "skills/staff-engineer",
       "security": {
         "network": false,
-        "filesystem": "read-write"
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
       }
     },
     {
       "name": "web-pentest-agent",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Supreme autonomous web penetration testing skill that orchestrates a professional, multi-phase security assessment against websites and web services. Performs passive reconnaissance, attack surface mapping, OWASP Top 10 analysis, authentication testing, CVE identification, adversarial verification of findings, CVSS v3.1 scoring, and generates dual-format professional reports (Executive + Technical) in HTML and PDF. Integrates prompt-engineering, spec-driven-development, security-engineer, and quality-gate as internal sub-systems. Designed to be usable by non-technical users while delivering expert-grade output. Activates on pentest, security audit, or vulnerability assessment requests for web targets.",
       "author": "Fábio Ferreccio",
       "tags": [

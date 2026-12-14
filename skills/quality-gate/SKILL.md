@@ -1,42 +1,43 @@
 ---
 name: quality-gate
-description: >
-  Supreme epic meta-skill that acts as an unforgiving, polyglot Quality Gate for production readiness.
-  It builds a persistent project index, performs ruthless bug hunting and code review, runs a dedicated
-  security audit (OWASP Top 10, secrets, injection sinks, authz), and enforces strict QA strategy (AAA/TDD).
-  Every critical finding passes adversarial verification before being reported — no false-positive noise.
-  It automatically sets up and executes integration test infrastructure (Docker/Testcontainers) if missing,
-  enforcing >70% coverage with a target of 90%. It does not sugarcoat findings; it identifies bad logic,
-  naive paths, security holes, and architectural flaws ruthlessly.
-version: 1.2.0
-author: Fábio Ferreccio
-tags:
-  - quality-assurance
-  - release-gate
-  - bug-hunting
-  - security-audit
-  - test-automation
-  - polyglot
-  - supreme
-  - infrastructure
-  - mock-inflation
-  - one-way-door
-triggers:
-  - "run quality gate"
-  - "verificar prontidão para produção"
-  - "is this ready for production?"
-  - "quality-gate"
-  - "force quality gate"
-  - "validate for release"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-  - subagents
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Supreme epic meta-skill that acts as an unforgiving, polyglot Quality Gate for
+  production readiness. It builds a persistent project index, performs ruthless bug hunting and code
+  review, runs a dedicated security audit (OWASP Top 10, secrets, injection sinks, authz), and
+  enforces strict QA strategy (AAA/TDD). Every critical finding passes adversarial verification
+  before being reported — no false-positive noise. It automatically sets up and executes integration
+  test infrastructure (Docker/Testcontainers) if missing, enforcing >70% coverage with a target of
+  90%. It does not sugarcoat findings; it identifies bad logic, naive paths, security holes, and
+  architectural flaws ruthlessly.
+metadata:
+  version: 1.2.1
+  author: Fábio Ferreccio
+  tags:
+    - quality-assurance
+    - release-gate
+    - bug-hunting
+    - security-audit
+    - test-automation
+    - polyglot
+    - supreme
+    - infrastructure
+    - mock-inflation
+    - one-way-door
+  triggers:
+    - run quality gate
+    - verificar prontidão para produção
+    - is this ready for production?
+    - quality-gate
+    - force quality gate
+    - validate for release
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+    - subagents
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -77,8 +78,8 @@ This skill executes a mandatory 7-phase workflow. Phases 2, 3, and 4 are indepen
 
 1. Check for `.quality-gate-index.json` in the project root. If absent, check for `.code-review-index.json` (produced by the `code-review` skill) and reuse its base facts (languages, frameworks, conventions, architecture pattern).
 2. **Index found** → validate staleness by hashing the key config files (`package.json`, lockfiles, `tsconfig.json`, `go.mod`, `pyproject.toml`, `pom.xml`, etc.). Hash matches → load as-is. Hash differs → refresh only affected sections.
-3. **No index** → build one: languages, frameworks, architecture pattern, entrypoints, business-logic hotspots, test locations, test infrastructure present, coverage baseline, security surface (auth code, input boundaries, secrets-adjacent config).
-4. Persist the enriched index to `.quality-gate-index.json` and ensure it is listed in `.gitignore` (add it if missing — the index is machine-local state, not source).
+3. **No index** → build one in memory: languages, frameworks, architecture pattern, entrypoints, business-logic hotspots, test locations, test infrastructure present, coverage baseline, security surface (auth code, input boundaries, secrets-adjacent config).
+4. **Opt-in persistence**: Ask explicit user confirmation before writing `.quality-gate-index.json` or adding it to `.gitignore`. Never mutate `.gitignore` or persist index files silently.
 5. Extract current coverage metrics if a coverage report exists; record the command that produces it.
 
 The index is what makes subsequent runs fast and subagent prompts precise: every subagent receives `{PROJECT_INDEX}` instead of re-scanning the tree.
@@ -115,7 +116,7 @@ The index is what makes subsequent runs fast and subagent prompts precise: every
 1. Load `references/polyglot-infra.md`.
 2. Check Docker availability first (`docker info`). If unavailable, skip container provisioning, run whatever test suites work without it, and mark the infra section of the report as **DEGRADED** — never fake an execution result.
 3. Invoke the **Infra Manager** subagent using `agents/infra-manager.md`.
-4. If integration infrastructure (e.g., docker-compose.test.yml) is missing, write the files from the subagent's `FILES_TO_CREATE` output.
+4. **Explicit confirmation gate**: If integration infrastructure (e.g., `docker-compose.test.yml`) is missing or needs to be started, present the proposed files and commands to the user and obtain explicit confirmation before writing files or running containers/migrations.
 5. Execute the `LIFECYCLE_COMMANDS` generated by the subagent using the `terminal` tool:
    - `docker compose -f docker-compose.test.yml up -d --wait`
    - Run migrations, then test commands (`npm run test:integration`, `pytest`, etc.)

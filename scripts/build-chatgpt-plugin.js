@@ -2,7 +2,7 @@
 
 /** Build a ChatGPT/Codex plugin ZIP from repository-tracked, non-ignored files. */
 import { execFileSync } from 'node:child_process';
-import { readFileSync, lstatSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, lstatSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
@@ -44,7 +44,7 @@ function collectFiles() {
       if (absolutePath !== ROOT && !absolutePath.startsWith(rootPrefix)) {
         throw new Error(`Refusing to package a path outside the repository: ${repoPath}`);
       }
-      if (!lstatSync(absolutePath).isFile()) return null;
+      if (!existsSync(absolutePath) || !lstatSync(absolutePath).isFile()) return null;
       return { name: repoPath.split(sep).join('/'), data: readFileSync(absolutePath) };
     })
     .filter(Boolean)

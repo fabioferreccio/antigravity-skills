@@ -1,40 +1,39 @@
 ---
 name: ai-onboarding
-description: >
-  Supreme autonomous skill that performs deep repository analysis and generates
-  all AI initialization files needed to onboard a legacy project into the AI
-  coding universe. Produces cross-tool compatible configurations for Antigravity,
-  Claude Code, Cursor, GitHub Copilot, Windsurf, Aider, and Gemini Code Assist
-  from a single repo scan. Use when the user mentions "onboard repo", "AI init",
-  "initialize AI", "configure AI tools", "generate AGENTS.md", "generate CLAUDE.md",
-  "first session", "primeira sessão", "configurar IA", "AI bootstrap", "legacy to AI",
+description: Supreme autonomous skill that performs deep repository analysis and generates all AI
+  initialization files needed to onboard a legacy project into the AI coding universe. Produces
+  cross-tool compatible configurations for Antigravity, Claude Code, Cursor, GitHub Copilot,
+  Windsurf, Aider, and Gemini Code Assist from a single repo scan. Use when the user mentions
+  "onboard repo", "AI init", "initialize AI", "configure AI tools", "generate AGENTS.md", "generate
+  CLAUDE.md", "first session", "primeira sessão", "configurar IA", "AI bootstrap", "legacy to AI",
   or wants to make a repository AI-ready across multiple coding assistants.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - onboarding
-  - initialization
-  - multi-tool
-  - ai-config
-  - legacy
-  - bootstrap
-  - cross-platform
-triggers:
-  - "onboard this repository for AI tools"
-  - "generate AI initialization files"
-  - "configure AI tools for this project"
-  - "make this repo AI-ready"
-  - "primeira sessão de IA"
-  - "AI bootstrap"
-  - "generate AGENTS.md and CLAUDE.md"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - onboarding
+    - initialization
+    - multi-tool
+    - ai-config
+    - legacy
+    - bootstrap
+    - cross-platform
+  triggers:
+    - onboard this repository for AI tools
+    - generate AI initialization files
+    - configure AI tools for this project
+    - make this repo AI-ready
+    - primeira sessão de IA
+    - AI bootstrap
+    - generate AGENTS.md and CLAUDE.md
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -125,7 +124,7 @@ Execute the full scan sequence. Before scanning, tell the user (pt-BR):
 "Analisando o repositório em profundidade..."
 
 **[LOCAL ORCHESTRATOR HANDSHAKE]**
-Check if `.agents/skills/local-ai-orchestrator` exists in the workspace.
+Check if the `local-ai-orchestrator` skill is installed in the host's active skill directory.
 If YES:
 - Inform the user: "Orquestrador local detectado. Utilizando AST e leitura otimizada."
 - Tell the Scanner to use `explore-codebase-ast` for semantic architecture mapping.

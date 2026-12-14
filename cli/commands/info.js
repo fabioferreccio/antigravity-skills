@@ -13,7 +13,7 @@ import { loadCatalog, printBanner, printError } from '../utils/helpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const REGISTRY_ROOT = resolve(__dirname, '..', '..', '.agents', 'skills');
+const REGISTRY_ROOT = resolve(__dirname, '..', '..', 'skills');
 
 /**
  * Show detailed info about a skill.

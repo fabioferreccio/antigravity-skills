@@ -1,28 +1,29 @@
 ---
 name: apply-structural-patch
-description: >
-  Apply surgical code changes using unified Git patch format instead of rewriting the whole file in the chat.
-  Drastically reduces output tokens and avoids syntax truncations.
-version: 1.0.0
-author: AI Assistant
-tags:
-  - patch
-  - git
-  - token-optimization
-  - surgical-edit
-triggers:
-  - "/apply_patch <file_path> <patch_content>"
-  - "apply git patch"
-  - "patch the file"
-  - "surgical edit"
-scope: workspace
-tools:
-  - terminal
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Apply surgical code changes using unified Git patch format instead of rewriting the
+  whole file in the chat. Drastically reduces output tokens and avoids syntax truncations.
+compatibility: Requires git or patch and Python 3 or Node.js
+metadata:
+  version: 1.0.1
+  author: AI Assistant
+  tags:
+    - patch
+    - git
+    - token-optimization
+    - surgical-edit
+  triggers:
+    - /apply_patch <file_path> <patch_content>
+    - apply git patch
+    - patch the file
+    - surgical edit
+  scope: workspace
+  tools:
+    - terminal
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -37,9 +38,9 @@ Apply surgical code edits via unified Git patches instead of generating the enti
 
 2. **Execute Wrapper**:
    - Determine whether Python (`python`) or Node.js (`node`) is available.
-   - Run the respective script, passing the `file_path` and the `patch_content`.
-   - Python: `python .agents/skills/apply-structural-patch/scripts/apply_patch.py "<file_path>" "<patch_content>"`
-   - Node: `node .agents/skills/apply-structural-patch/scripts/apply_patch.js "<file_path>" "<patch_content>"`
+   - Run the respective script relative to this skill's installed directory (`<skill-dir>`), passing `file_path` and `patch_content`:
+   - Python: `python "<skill-dir>/scripts/apply_patch.py" "<file_path>" "<patch_content>"`
+   - Node: `node "<skill-dir>/scripts/apply_patch.js" "<file_path>" "<patch_content>"`
 
 3. **Verify Application**:
    - The script attempts `git apply` first (which handles spacing gracefully) and falls back to `patch` if needed.

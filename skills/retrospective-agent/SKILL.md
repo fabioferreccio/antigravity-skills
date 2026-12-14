@@ -1,13 +1,15 @@
 ---
 name: retrospective-agent
-description: Analyzes session transcripts, commits, and PR review outcomes to extract institutional learnings, update coding-standards.md and AGENTS.md, and prune obsolete rules.
-version: 1.0.0
-author: Fabio Ferreccio <fabioferreccio@gmail.com>
-tags:
-  - retrospective
-  - compound-learning
-  - governance
-  - prompt-engineering
+description: Analyzes session transcripts, commits, and PR review outcomes to extract institutional
+  learnings, update coding-standards.md and AGENTS.md, and prune obsolete rules.
+metadata:
+  version: 1.0.1
+  author: Fabio Ferreccio <fabioferreccio@gmail.com>
+  tags:
+    - retrospective
+    - compound-learning
+    - governance
+    - prompt-engineering
 ---
 
 # Retrospective Agent

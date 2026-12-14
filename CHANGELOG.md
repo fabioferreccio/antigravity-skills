@@ -7,7 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Codex CLI Support (`--codex`)**: Added `codex` client target to `cli/commands/install.js` (`.agents/skills/<name>` workspace and `~/.agents/skills/<name>` global), target-path deduplication across `--all-clients`, and expanded `cli/commands/doctor.js` diagnostics.
+- **Git-Tag Historical Version Resolution**: `antigravity install <skill>@<version>` now resolves and extracts historical skill snapshots from repository git tags (`resolveSkillFromGitTag`) instead of silently substituting the current version.
+- **Shared Frontmatter Parser & Layered Validation**: Added `scripts/lib/frontmatter.js` (`parseFrontmatter`, `getSkillBody`, `extractSkillMetadata`) supporting portable `metadata:` frontmatter alongside legacy top-level keys, and updated `scripts/validate.js` to enforce portable Agent Skills checks (`<= 1024`-char descriptions, no hardcoded `.agents/skills/` paths in `SKILL.md` bodies) and stale count detection.
+- **Split `image-media-engine` into Three Cohesive Skills**:
+  - `image-processing-and-vectorization` (v1.0.0): raster processing, bitmap-to-SVG vectorization, color space math, and AVIF/WebP web optimization.
+  - `brand-and-print-production` (v1.0.0): brand identity systems, Pantone/CMYK/OKLCH specs, stationery/dielines, and CMYK print preflight.
+  - `presentation-and-media-production` (v1.0.0): 300 DPI PDF brandbook compilation, brand asset suite generation, slide templates, and AI retouching/compositing.
+  - Removed `skills/image-media-engine/` and updated `config/plugin-bundles.json` (`ferreccio-frontend-media`).
+
 ### Changed
+- **Package Manager & GitHub Releases Standardization**: Standardized on `pnpm` (`packageManager`, removed `package-lock.json`), aligned `.github/workflows/{validate,quality-gate,sync-catalog,release}.yml` to `pnpm`, removed commented npm-publish scaffolding in `release.yml`, included the ChatGPT/Codex ZIP in GitHub Releases, and enforced `CHANGELOG.md` updates whenever `skills/` changes (independent of PR labels).
+- **Predictable Opt-In CLI Behavior**: Made `package.json` updates (`--save`) and `postinstall` hook configuration (`--setup-postinstall`) strictly opt-in in `cli/commands/install.js`, filtered `node_modules`/`.git` during skill copies, and upgraded `cli/commands/update.js` with temp-staged validation, clean replacement (removing stale files), and backup rollback.
+- **Full Manifest Version Sync**: `scripts/sync-catalog.js` now uses the shared YAML parser and keeps root `plugin.json` synchronized alongside `.antigravity-plugin/plugin.json` and `.claude-plugin/plugin.json`.
+- **Portable Frontmatter, Path Cleanup & Side-Effect Guardrails**:
+  - Migrated all 31 retained `skills/*/SKILL.md` files to portable frontmatter (`name`, `description`, optional `compatibility`, and `metadata:`) with patch version bumps.
+  - Removed hardcoded `.agents/skills/` paths from all 11 retained path-affected `SKILL.md` files and strengthened explicit user-confirmation guardrails in `quality-gate`, `code-review`, `execute-in-sandbox`, and `web-pentest-agent`.
+  - Cleaned untracked build/dependency caches (`node_modules/`, `dist/`) from `skills/local-ai-orchestrator/` and added `skills/*/node_modules/` and `skills/*/dist/` to `.gitignore`.
+  - Removed stale hardcoded `"31"` skill counts across manifests, configs, `README.md`, and `docs/architecture.md`, and fixed stale paths in `docs/creating-skills.md` and `cli/commands/info.js`.
+
+### Changed (Previous)
 - **`skill-creator` (bumped to v3.1.0)**: Added a Pre-Delivery Audit Gate to Phase 5 — always runs `skill-auditor`'s deterministic `inspect-skill.mjs` (line/byte limits, description length, negative boundary, unreferenced files) and, for Level 3+ skills, delegates a FAST `skill-auditor` audit to an isolated subagent (avoids author bias), fixing P0/P1 findings within the existing retry caps.
 
 ### Added

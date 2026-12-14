@@ -2,7 +2,7 @@
   "master": {
     "name": "ferreccio-engineering-suite",
     "displayName": "Ferreccio Engineering Suite",
-    "description": "Complete 31-skill software engineering, autonomous client scoping, Clean Architecture, security pentesting, and QA quality-gate suite."
+    "description": "Complete software engineering, autonomous client scoping, Clean Architecture, security pentesting, and QA quality-gate suite."
   },
   "bundles": [
     {
@@ -66,13 +66,15 @@
       "displayName": "Ferreccio Frontend & Brand Media Suite",
       "description": "Atomic/Compound/Headless component architecture, WCAG 2.2 accessibility, true SVG vectorization, and 300 DPI agency brandbooks.",
       "skills": [
+        "brand-and-print-production",
         "frontend-architect",
-        "image-media-engine"
+        "image-processing-and-vectorization",
+        "presentation-and-media-production"
       ],
       "suggestedPrompts": [
         "Design an accessible compound React component architecture with /frontend-architect",
-        "Vectorize our brand mark and generate a 300 DPI Brandbook with /image-media-engine",
-        "Audit our frontend state management and design tokens with /frontend-architect"
+        "Vectorize our brand mark to SVG and optimize web assets with /image-processing-and-vectorization",
+        "Compile our 300 DPI Brandbook deliverables with /presentation-and-media-production"
       ]
     },
     {

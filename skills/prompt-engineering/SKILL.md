@@ -1,37 +1,36 @@
 ---
 name: prompt-engineering
-description: >
-  Elite interactive prompt engineering skill for designing, auditing,
-  optimizing, and evolving single-LLM and multi-agent orchestration prompt
-  architectures via 1-by-1 decision-tree discovery, workspace reconnaissance,
-  and deterministic I/O contracts.
-version: 1.1.0
-author: Fábio Ferreccio
-tags:
-  - prompt-engineering
-  - optimization
-  - multi-agent
-  - orchestration
-  - llm
-triggers:
-  - "criar prompt"
-  - "melhorar prompt"
-  - "revisar prompt"
-  - "otimizar prompt"
-  - "prompt para coding"
-  - "system prompt"
-  - "reduzir tokens"
-  - "prompt engineering"
-  - "prompts para multi-agentes"
-  - "arquitetura de prompts para subagentes"
-scope: workspace
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
-interaction_language: pt-BR
+description: Elite interactive prompt engineering skill for designing, auditing, optimizing, and
+  evolving single-LLM and multi-agent orchestration prompt architectures via 1-by-1 decision-tree
+  discovery, workspace reconnaissance, and deterministic I/O contracts.
+metadata:
+  version: 1.1.1
+  author: Fábio Ferreccio
+  tags:
+    - prompt-engineering
+    - optimization
+    - multi-agent
+    - orchestration
+    - llm
+  triggers:
+    - criar prompt
+    - melhorar prompt
+    - revisar prompt
+    - otimizar prompt
+    - prompt para coding
+    - system prompt
+    - reduzir tokens
+    - prompt engineering
+    - prompts para multi-agentes
+    - arquitetura de prompts para subagentes
+  scope: workspace
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
+  interaction_language: pt-BR
 ---
 
 # Goal

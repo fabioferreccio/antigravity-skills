@@ -28,7 +28,7 @@ A tech startup ("Nexura Systems") requires creating their complete visual brand 
 Run the skill's parametric brand generator script to export all master formats and build the HTML/PDF Brandbook manual:
 
 ```bash
-python .agents/skills/image-media-engine/scripts/generate-brandbook-assets.py \
+python scripts/generate-brandbook-assets.py \
   --input ./masters/nexura_logo_master.png \
   --brand-name "Nexura Systems" \
   --primary-color "#0A1931" \

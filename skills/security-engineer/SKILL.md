@@ -1,35 +1,35 @@
 ---
 name: security-engineer
-description: >
-  Security Engineer Agent specialized in Security by Design and defense in depth.
-  Identifies, prevents, and mitigates vulnerabilities across code, infrastructure,
-  IAM, pipelines, secrets, and dependencies before they become incidents.
-version: 1.0.0
-author: Antigravity Skill Creator
-tags:
-  - security
-  - appsec
-  - threat-modeling
-  - vulnerability
-  - devsecops
-  - owasp
-  - cve
-triggers:
-  - "@security-engineer"
-  - "audit this for security vulnerabilities"
-  - "do a threat model"
-  - "review the security of"
-  - "check for exposed secrets"
-  - "identify privilege escalation risks"
-  - "security review"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read
-  terminal: sandboxed
+description: Security Engineer Agent specialized in Security by Design and defense in depth.
+  Identifies, prevents, and mitigates vulnerabilities across code, infrastructure, IAM, pipelines,
+  secrets, and dependencies before they become incidents.
+metadata:
+  version: 1.0.1
+  author: Antigravity Skill Creator
+  tags:
+    - security
+    - appsec
+    - threat-modeling
+    - vulnerability
+    - devsecops
+    - owasp
+    - cve
+  triggers:
+    - "@security-engineer"
+    - audit this for security vulnerabilities
+    - do a threat model
+    - review the security of
+    - check for exposed secrets
+    - identify privilege escalation risks
+    - security review
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read
+    terminal: sandboxed
 ---
 
 # Goal

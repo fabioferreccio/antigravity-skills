@@ -1,0 +1,34 @@
+{
+  "skillName": "presentation-and-media-production",
+  "version": "1.0.0",
+  "testCases": [
+    {
+      "id": "pmp-01",
+      "type": "positive",
+      "prompt": "Exporte o Brandbook completo em PDF 300 DPI de 10 paginas via script.",
+      "expectedActivation": true,
+      "expectedFocus": ["export-brandbook-pdf.py", "brandbook-pdf-agency-template.md"]
+    },
+    {
+      "id": "pmp-02",
+      "type": "positive",
+      "prompt": "Gere o pacote de entregaveis da logo homologada (SVG, PNG @1x/@2x/@3x, WebP e TIFF) com paridade visual.",
+      "expectedActivation": true,
+      "expectedFocus": ["generate-brandbook-assets.py"]
+    },
+    {
+      "id": "pmp-03",
+      "type": "positive",
+      "prompt": "Faca recorte de cabelo complexo com alpha matting e ajuste de iluminacao para compor com fundo de IA.",
+      "expectedActivation": true,
+      "expectedFocus": ["retouching-composition-ai.md"]
+    },
+    {
+      "id": "pmp-04",
+      "type": "misuse",
+      "prompt": "Escreva uma consulta SQL para agrupar vendas mensais.",
+      "expectedActivation": false,
+      "reason": "Out of domain - database task belongs to dba-agent"
+    }
+  ]
+}

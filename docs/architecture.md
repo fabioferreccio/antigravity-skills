@@ -9,10 +9,12 @@ The Antigravity Skills Registry is designed as an **Antigravity-native workspace
 ```
 antigravity-skills/
 ├── .antigravity-plugin/              # Native Antigravity Plugin manifest
-│   └── plugin.json                   # ferreccio-engineering-suite (all 31 skills)
+│   └── plugin.json                   # ferreccio-engineering-suite (all catalog skills)
+├── .claude-plugin/                   # Native Claude Code Plugin manifest
+├── plugin.json                       # Portable ChatGPT/Codex Agent Plugin manifest
 ├── assets/                           # Square 1:1 plugin vector logo
 │   └── logo.svg
-├── skills/                           # Canonical published skills registry (31 skills)
+├── skills/                           # Canonical published skills registry (derived count in .agents/catalog.json)
 │   ├── repository-maintainer/        # Self-governance meta-skill
 │   ├── scope-architect/              # Autonomous scoping & multi-agent planner
 │   └── skill-creator/                # Skill scaffolding meta-skill
@@ -87,13 +89,14 @@ Output returned to user
 
 ## Security Model
 
-All skills declare their security requirements in SKILL.md frontmatter:
+All skills declare their security profile under `metadata.security` in `SKILL.md` frontmatter (with legacy top-level fallback supported by the parser):
 
 ```yaml
-security:
-  network: false          # Does NOT access the internet
-  filesystem: read        # Read-only filesystem access
-  terminal: sandboxed     # Terminal commands are sandboxed
+metadata:
+  security:
+    network: false          # Does NOT access the internet
+    filesystem: read        # Read-only filesystem access
+    terminal: sandboxed     # Terminal commands are sandboxed
 ```
 
 The governance rules in `.agents/rules/governance.md` enforce:

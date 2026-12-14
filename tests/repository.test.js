@@ -98,6 +98,55 @@ describe('Validation & Catalog Scripts - Isolated Fixtures', () => {
       assert.match(output, /valid-skill\/SKILL.md exists/);
       assert.match(output, /valid-skill\/examples\/ exists and is not empty/);
     });
+
+    it('should accept portable metadata frontmatter and reject hardcoded .agents/skills/ paths or >1024 char descriptions', () => {
+      const portRoot = mkdtempSync(join(tmpdir(), 'portable-test-'));
+      try {
+        const pSkills = join(portRoot, 'skills');
+        const okSkill = join(pSkills, 'portable-skill');
+        mkdirSync(join(okSkill, 'examples'), { recursive: true });
+        mkdirSync(join(okSkill, 'tests'), { recursive: true });
+        writeFileSync(join(okSkill, 'examples', 'ex.md'), 'ex');
+        writeFileSync(join(okSkill, 'tests', 't.md'), 't');
+        writeFileSync(join(okSkill, 'README.md'), '# Portable');
+        writeFileSync(
+          join(okSkill, 'SKILL.md'),
+          `---\nname: portable-skill\ndescription: Validates portable metadata.\nmetadata:\n  version: "1.0.0"\n  author: Test\n  tags:\n    - test\n---\nUse scripts/run.js relative to this skill.`
+        );
+
+        const okOut = execSync('node "scripts/validate.js" --frontmatter', {
+          cwd: ROOT,
+          encoding: 'utf8',
+          env: { ...process.env, ANTIGRAVITY_SKILLS_ROOT: pSkills },
+        });
+        assert.match(okOut, /portable-skill: version "1\.0\.0" is valid semver/);
+        assert.match(okOut, /portable-skill: SKILL\.md body has no hardcoded "\.agents\/skills\/" paths/);
+
+        // Now add hardcoded path and oversized description
+        const longDesc = 'x'.repeat(1030);
+        writeFileSync(
+          join(okSkill, 'SKILL.md'),
+          `---\nname: portable-skill\ndescription: ${longDesc}\nmetadata:\n  version: "1.0.0"\n  author: Test\n  tags:\n    - test\n---\nRun python .agents/skills/portable-skill/scripts/run.py`
+        );
+
+        try {
+          execSync('node "scripts/validate.js" --frontmatter', {
+            cwd: ROOT,
+            encoding: 'utf8',
+            env: { ...process.env, ANTIGRAVITY_SKILLS_ROOT: pSkills },
+            stdio: 'pipe',
+          });
+          assert.fail('Should fail for >1024 description and hardcoded path');
+        } catch (err) {
+          if (err.name === 'AssertionError') throw err;
+          const out = err.stdout + err.stderr;
+          assert.match(out, /exceeds 1,024-char Agent Skills limit/);
+          assert.match(out, /contains hardcoded "\.agents\/skills\/" path/);
+        }
+      } finally {
+        rmSync(portRoot, { recursive: true, force: true });
+      }
+    });
   });
 
   describe('Catalog Sync Script', () => {

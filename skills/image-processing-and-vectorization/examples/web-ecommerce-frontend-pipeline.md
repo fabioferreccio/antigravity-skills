@@ -9,7 +9,7 @@ Run the skill's built-in parametric script to normalize and export multi-format 
 
 ```bash
 # Step A: Batch normalize raw packshots to 1080x1080 1:1 canvas
-python .agents/skills/image-media-engine/scripts/batch-image-processor.py \
+python scripts/batch-image-processor.py \
   --input-dir ./raw_packshots \
   --output-dir ./public/assets/products \
   --target-size 1080x1080 \
@@ -17,7 +17,7 @@ python .agents/skills/image-media-engine/scripts/batch-image-processor.py \
   --bg-color "#FFFFFF"
 
 # Step B: Generate WebP and AVIF responsive breakpoints with DPR @1x, @2x
-node .agents/skills/image-media-engine/scripts/process-web-image.js \
+node scripts/process-web-image.js \
   --input ./public/assets/products/shirt_01.jpg \
   --output-dir ./public/assets/products/optimized \
   --widths 320,640,1024 \

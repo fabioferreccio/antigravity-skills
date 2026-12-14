@@ -3,17 +3,18 @@
 /**
  * Catalog Sync Script
  *
- * Scans all skill directories in .agents/skills/ and regenerates
- * .agents/catalog.json with current metadata from each SKILL.md.
+ * Scans all skill directories in `skills/` and regenerates
+ * `.agents/catalog.json` with current metadata from each `SKILL.md`.
+ * Also synchronizes root plugin manifest versions with `package.json`.
  *
  * Usage:
  *   node scripts/sync-catalog.js
  */
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'fs';
-import { join, resolve } from 'path';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
+import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+import { parseFrontmatter, extractSkillMetadata } from './lib/frontmatter.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -23,87 +24,7 @@ const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents
 const PKG_PATH = join(ROOT, 'package.json');
 const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
 const CLAUDE_PLUGIN_MANIFEST_PATH = join(ROOT, '.claude-plugin', 'plugin.json');
-
-/**
- * Parse YAML frontmatter from SKILL.md content.
- */
-function parseFrontmatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
-
-  const yaml = match[1].replace(/\r/g, '');
-  const result = {};
-  let currentKey = null;
-  let isMultilineString = false;
-
-  for (const line of yaml.split('\n')) {
-    const kvMatch = line.match(/^(\w[\w-]*):\s*(.*)$/);
-    if (kvMatch) {
-      currentKey = kvMatch[1];
-      const value = kvMatch[2].trim();
-      isMultilineString = value === '>' || value === '|';
-
-      if (isMultilineString) {
-        result[currentKey] = '';
-      } else if (value === 'true') {
-        result[currentKey] = true;
-      } else if (value === 'false') {
-        result[currentKey] = false;
-      } else if (value === '') {
-        result[currentKey] = '';
-      } else {
-        result[currentKey] = value;
-      }
-    } else if (line.match(/^\s+-\s+/) && currentKey) {
-      const item = line.replace(/^\s+-\s+/, '').replace(/^["']|["']$/g, '');
-      if (!Array.isArray(result[currentKey])) {
-        result[currentKey] = [];
-      }
-      result[currentKey].push(item);
-    } else if (line.match(/^\s+\w/) && currentKey && isMultilineString) {
-      result[currentKey] = (result[currentKey] + ' ' + line.trim()).trim();
-    } else if (line.match(/^\s+\w/) && currentKey && typeof result[currentKey] === 'object' && !Array.isArray(result[currentKey])) {
-      // Nested YAML object
-      const nestedMatch = line.match(/^\s+(\w[\w-]*):\s*(.*)$/);
-      if (nestedMatch) {
-        if (typeof result[currentKey] !== 'object' || Array.isArray(result[currentKey])) {
-          result[currentKey] = {};
-        }
-        let val = nestedMatch[2].trim();
-        if (val === 'true') val = true;
-        else if (val === 'false') val = false;
-        result[currentKey][nestedMatch[1]] = val;
-      }
-    }
-  }
-
-  return result;
-}
-
-/**
- * Parse security section from frontmatter.
- */
-function parseSecurity(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return {};
-
-  const yaml = match[1].replace(/\r/g, '');
-  const securityMatch = yaml.match(/security:\n((?:\s+\w.*\n)*)/);
-  if (!securityMatch) return {};
-
-  const security = {};
-  const lines = securityMatch[1].split('\n').filter(Boolean);
-  for (const line of lines) {
-    const kvMatch = line.match(/^\s+(\w+):\s*(.+)$/);
-    if (kvMatch) {
-      let val = kvMatch[2].trim();
-      if (val === 'true') val = true;
-      else if (val === 'false') val = false;
-      security[kvMatch[1]] = val;
-    }
-  }
-  return security;
-}
+const CHATGPT_PLUGIN_MANIFEST_PATH = join(ROOT, 'plugin.json');
 
 // ─── Main ───────────────────────────────────────────────────────
 console.log('\n  📦 Syncing catalog.json...\n');
@@ -137,20 +58,20 @@ for (const dir of skillDirs) {
     continue;
   }
 
-  const security = parseSecurity(content);
+  const meta = extractSkillMetadata(fm);
 
   skills.push({
-    name: fm.name || dir,
-    version: fm.version || '0.0.0',
-    description: (fm.description || '').trim(),
-    author: fm.author || 'Unknown',
-    tags: Array.isArray(fm.tags) ? fm.tags : [],
-    scope: fm.scope || 'workspace',
+    name: meta.name || dir,
+    version: meta.version || '0.0.0',
+    description: meta.description || '',
+    author: meta.author || 'Unknown',
+    tags: meta.tags,
+    scope: meta.scope || 'workspace',
     path: `skills/${dir}`,
-    security: Object.keys(security).length > 0 ? security : undefined,
+    security: meta.security,
   });
 
-  console.log(`  ✅ Indexed: ${fm.name || dir} v${fm.version || '?'}`);
+  console.log(`  ✅ Indexed: ${meta.name || dir} v${meta.version || '?'}`);
 }
 
 // Read package version
@@ -160,11 +81,12 @@ if (existsSync(PKG_PATH)) {
   packageVersion = pkg.version;
 }
 
-// Sync root Antigravity & Claude plugin.json versions when running on main repository
+// Sync root Antigravity, Claude & ChatGPT/Codex plugin.json versions when running on main repository
 if (!process.env.ANTIGRAVITY_SKILLS_ROOT) {
   for (const [label, manifestPath] of [
     ['.antigravity-plugin/plugin.json', PLUGIN_MANIFEST_PATH],
     ['.claude-plugin/plugin.json', CLAUDE_PLUGIN_MANIFEST_PATH],
+    ['plugin.json', CHATGPT_PLUGIN_MANIFEST_PATH],
   ]) {
     if (!existsSync(manifestPath)) continue;
     try {

@@ -1,36 +1,35 @@
 ---
 name: codebase-design
-description: >
-  Supreme software design and architecture skill based on John Ousterhout's
-  Philosophy of Software Design. Identifies shallow modules, anemic
-  pass-throughs, and information leakage across codebases, providing structured
-  recipes to consolidate code into high-leverage deep modules with narrow
-  interfaces and rich encapsulated complexity.
-version: 1.0.0
-author: Fábio Ferreccio
-tags:
-  - architecture
-  - deep-modules
-  - design
-  - ousterhout
-  - refactoring
-  - code-quality
-  - supreme
-triggers:
-  - "codebase design"
-  - "analisar design do código"
-  - "deep modules"
-  - "refatorar modulos rasos"
-  - "improve codebase architecture"
-  - "eliminar pass-throughs"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+description: Supreme software design and architecture skill based on John Ousterhout's Philosophy of
+  Software Design. Identifies shallow modules, anemic pass-throughs, and information leakage across
+  codebases, providing structured recipes to consolidate code into high-leverage deep modules with
+  narrow interfaces and rich encapsulated complexity.
+metadata:
+  version: 1.0.1
+  author: Fábio Ferreccio
+  tags:
+    - architecture
+    - deep-modules
+    - design
+    - ousterhout
+    - refactoring
+    - code-quality
+    - supreme
+  triggers:
+    - codebase design
+    - analisar design do código
+    - deep modules
+    - refatorar modulos rasos
+    - improve codebase architecture
+    - eliminar pass-throughs
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
