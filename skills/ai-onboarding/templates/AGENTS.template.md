@@ -1,82 +1,53 @@
 # {{PROJECT_NAME}}
 
-<!-- AGENTS.md — Cross-tool context file recognized by Antigravity, Cursor, Copilot, and others.
-     Fill every {{PLACEHOLDER}} with real data extracted from repo analysis.
-     Keep this file under ~150 lines so every tool can ingest it fully. -->
+<!-- AGENTS.md — Canonical cross-tool context & execution contract.
+     Keep under 150 lines so every AI assistant loads 100% of it reliably. -->
+
+## Mandatory Execution Contract (Read Before Any Edit)
+
+1. **Inspect before editing**: Read the matching **Golden-Path Reference** below and neighboring files before writing new code.
+2. **Respect Legacy Landmines**: Never edit generated files or violate listed **Sacred Invariants**.
+3. **Never invent**: Verify file paths, symbols, env vars, and script names on disk before referencing them.
+4. **Verify before finishing**: Run `{{CMD_LINT}}` and `{{CMD_TEST}}` (or `{{CMD_BUILD}}`) after changes and report observed results.
+5. **Ask on uncertainty**: Do not guess destructive actions, schema migrations, or undocumented business rules.
 
 ## Project Overview
 
 {{PROJECT_OVERVIEW}}
-<!-- 2-3 sentences: what the project does, who it serves, core value proposition. -->
 
-## Architecture
-
-<!-- List the key directories and their purpose. Only include directories that exist. -->
+## Architecture & Golden-Path References
 
 ```
 {{ARCHITECTURE_TREE}}
 ```
 
-| Directory | Purpose |
-|-----------|---------|
+| Layer / Concern | Directory | Golden-Path Anchor (`file:line`) |
+|---|---|---|
 {{ARCHITECTURE_TABLE}}
-<!-- e.g. | src/         | Application source code          | -->
-<!-- e.g. | tests/       | Unit and integration tests       | -->
-<!-- e.g. | docs/        | Project documentation            | -->
 
-## Tech Stack
+## Tech Stack & Verified Commands
 
-| Layer            | Technology       |
-|------------------|------------------|
-| Language         | {{LANGUAGE}}     |
-| Framework        | {{FRAMEWORK}}    |
-| Package Manager  | {{PACKAGE_MANAGER}} |
-| Runtime          | {{RUNTIME}}      |
-| Database         | {{DATABASE}}     |
-| Test Framework   | {{TEST_FRAMEWORK}} |
-| Linter           | {{LINTER}}       |
-| Formatter        | {{FORMATTER}}    |
+- **Stack**: {{LANGUAGE}} · {{FRAMEWORK}} · {{PACKAGE_MANAGER}} · {{DATABASE}} · {{TEST_FRAMEWORK}}
 
-## Commands
-
-<!-- IMPORTANT: Only include commands that were VERIFIED to work. Never guess. -->
-
-| Task    | Command              |
-|---------|----------------------|
-| Install | `{{CMD_INSTALL}}`    |
-| Dev     | `{{CMD_DEV}}`        |
-| Test    | `{{CMD_TEST}}`       |
-| Lint    | `{{CMD_LINT}}`       |
-| Build   | `{{CMD_BUILD}}`      |
+| Task | Verified Command | Source |
+|---|---|---|
+| Install | `{{CMD_INSTALL}}` | {{CMD_INSTALL_SRC}} |
+| Dev | `{{CMD_DEV}}` | {{CMD_DEV_SRC}} |
+| Lint / Typecheck | `{{CMD_LINT}}` | {{CMD_LINT_SRC}} |
+| Test | `{{CMD_TEST}}` | {{CMD_TEST_SRC}} |
+| Build | `{{CMD_BUILD}}` | {{CMD_BUILD_SRC}} |
 {{EXTRA_COMMANDS}}
-<!-- Add additional verified commands as needed -->
 
-## Conventions
-
-<!-- 5-10 bullets derived from linter configs, editorconfig, or team standards. -->
+## Actionable Conventions & Guardrails
 
 {{CONVENTIONS}}
-<!-- e.g. - Use single quotes for strings -->
-<!-- e.g. - Indent with 2 spaces -->
-<!-- e.g. - Trailing commas in multi-line structures -->
-<!-- e.g. - Prefer named exports over default exports -->
-<!-- e.g. - File names use kebab-case -->
+<!-- Format every item as: IF <condition/glob> -> MUST <pattern> | NEVER <anti-pattern> | VERIFY <cmd> -->
 
-## Boundaries
-
-<!-- Things the agent must NEVER do in this project. -->
+## Legacy Landmines & Sacred Invariants
 
 {{BOUNDARIES}}
-<!-- e.g. - Never commit .env files or secrets -->
-<!-- e.g. - Never modify generated files (*.gen.ts, *.generated.go) -->
-<!-- e.g. - Never squash or rewrite merged migrations -->
-<!-- e.g. - Never run destructive commands without explicit approval -->
+<!-- Include generated files, dual/deprecated patterns, migration rules, and high-blast-radius paths. -->
 
-## Pointers
-
-<!-- References to additional context files the agent should consult. -->
+## Pointers & Rule Packs
 
 {{POINTERS}}
-<!-- e.g. - Rules: .agents/rules/ -->
-<!-- e.g. - Skills: .agents/skills/ -->
-<!-- e.g. - ADRs: docs/adr/ -->

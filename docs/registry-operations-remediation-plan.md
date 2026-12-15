@@ -1,6 +1,6 @@
 ﻿# Registry Operations and Governance Remediation Plan
 
-**Status:** Proposed — no repository behavior has been changed by this document.  
+**Status:** Implemented in `v2.0.0` (branch `feat/registry-remediation-and-portability`, PR #57).  
 **Baseline date:** 2026-12-14  
 **Related plans:** [Skills Architecture Audit](skills-architecture-audit.md) and [Skills Consolidation and Cross-Platform Portability Plan](skills-consolidation-and-portability-plan.md).
 

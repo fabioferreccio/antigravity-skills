@@ -1,38 +1,28 @@
 # {{RULE_TOPIC}}
 
-<!-- Claude Code rule file — .claude/rules/*.md
-     No YAML frontmatter. One topic per file. Keep under 250 words.
-     Claude loads all files in .claude/rules/ automatically. -->
+<!-- Claude Code rule file — .claude/rules/*.md (No YAML frontmatter, <= 60 lines). -->
 
-## Context
+## Trigger
 
-{{RULE_CONTEXT}}
-<!-- When does this rule apply? e.g.:
-     - "When modifying files in src/api/"
-     - "When writing or reviewing tests"
-     - "When handling user authentication" -->
+- {{RULE_CONTEXT}}
 
-## Requirements
+## Mandatory Requirements
 
 {{RULE_REQUIREMENTS}}
-<!-- Actionable, bulleted requirements. e.g.:
-     - Always validate input parameters before processing
-     - Use the project's custom error classes, never throw raw Error
-     - Include JSDoc comments on all exported functions
-     - Prefer async/await over .then() chains -->
+<!-- Use conditional rules: IF <scope> -> MUST <pattern> / NEVER <anti-pattern> -->
 
-## Examples
-
-{{RULE_EXAMPLES}}
-<!-- Optional: show correct and incorrect patterns.
+## Examples (`{{GOLDEN_PATH_FILE}}`)
 
 ✅ Correct:
-```
-// example of correct usage
+```{{CODE_LANG}}
+{{RIGHT_SNIPPET}}
 ```
 
 ❌ Incorrect:
+```{{CODE_LANG}}
+{{WRONG_SNIPPET}}
 ```
-// example of what NOT to do
-```
--->
+
+## Verify Before Done
+
+- Run: `{{VERIFY_COMMAND}}`

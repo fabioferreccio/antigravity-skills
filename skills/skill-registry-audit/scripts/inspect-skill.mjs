@@ -66,7 +66,7 @@ const hasNegativeBoundary = /\b(do\s+not\s+use|not\s+use|não\s+use|avoid\s+usin
 
 // Detect potentially unreferenced auxiliary files (not mentioned in SKILL.md)
 const unreferencedFiles = files
-  .filter((f) => !['SKILL.md', 'README.md'].includes(f.file) && !f.file.startsWith('examples/') && !f.file.startsWith('tests/'))
+  .filter((f) => !['SKILL.md', 'README.md', 'CHANGELOG.md'].includes(f.file) && !f.file.startsWith('examples/') && !f.file.startsWith('tests/'))
   .filter((f) => !skillMdRaw.includes(f.file) && !skillMdRaw.includes(path.basename(f.file)))
   .map((f) => f.file);
 

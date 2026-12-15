@@ -278,6 +278,38 @@ Scan for ALL known AI tool configuration files:
 
 ---
 
+### Step 11: Vertical-Slice Forensic Sampling (Mandatory on Zero-AI Legacy Repos)
+
+Do NOT stop at directory names and `package.json` dependencies. Read real source code to extract how the codebase *actually* works:
+1. Read the primary application entrypoint(s) (`main.*`, `app.*`, `index.*`, `server.*`).
+2. Select 2–3 representative vertical slices (`route/handler -> service/domain -> repository/DB -> test`) and read them in full (or via `read-file-chunked` if > 500 lines).
+3. Record exact `file:line` **Golden-Path Anchors** for:
+   - Request validation & auth guard pattern
+   - Error handling & response envelope pattern
+   - Data-access / transaction / migration pattern
+   - Test structure (unit vs. integration, mocking boundaries)
+
+### Step 12: Git Archaeology & Hotspot Mapping
+
+If `.git/` is present:
+1. Run `git log -n 30 --oneline` to extract real commit style and recent refactors.
+2. Identify high-churn / fragile files (`git log -n 50 --name-only --pretty=format:`) and recent `fix:`/`revert:` hotspots.
+
+### Step 13: CI/CD & Live Command Verification
+
+Inspect `.github/workflows/*`, `Makefile`, `Dockerfile`, and `package.json` / `pyproject.toml` scripts:
+- Record exact `install`, `dev`, `lint`, `typecheck`, `test`, and `build` commands along with their source file.
+- Flag missing mechanical gates (e.g., no lint/test CI job, no pre-commit hook, disabled strict mode) so Phase 4–6 can recommend them.
+
+### Step 14: Legacy Landmines & Sacred Invariants
+
+Catalog non-obvious hazards that cause AI agents to break legacy repos:
+- Auto-generated paths that must never be hand-edited (`dist/`, `*.gen.*`, generated clients).
+- Half-migrated dual patterns (legacy pattern A vs. target pattern B for new code).
+- High-risk zones (migrations, auth/session, billing/money calculations, secrets).
+
+---
+
 ## Output Format
 
 The scanner produces a structured `RepoProfile` with the following shape:

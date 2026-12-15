@@ -9,7 +9,7 @@
 - **Nível de Risco (Blast Radius)**: Tier 1 (Crítico/Core) | Tier 2 (Feature Interna) | Tier 3 (Folha/Documentação)
 - **Justificativa de Risco**: <!-- 1-2 frases explicando a reversibilidade e impacto operacional -->
 - **Plano de Rollback**: <!-- Sim, git revert imediato | Requer script ou intervenção manual -->
-- **Domínios/Skills Afetados**: <!-- Ex: code-review, clean-architecture, CLI, etc. -->
+- **Domínios/Skills Afetados**: <!-- Ex: engineering-review, software-design-review, CLI, etc. -->
 
 ---
 
@@ -60,7 +60,7 @@ graph LR
 
 ## 🛡️ Checklist de Governança & Qualidade do Repositório
 
-- [ ] **Validação**: `npm run validate` executado e aprovado localmente (0 erros, 0 warnings).
+- [ ] **Validação**: `pnpm run validate` e `pnpm test` executados e aprovados localmente (0 erros, 0 warnings).
 - [ ] **SemVer**: Versão atualizada semanticamente no frontmatter do `SKILL.md`.
 - [ ] **Changelog**: `CHANGELOG.md` da skill atualizado seguindo o formato *Keep a Changelog*.
 - [ ] **Documentação**: `README.md` completo com propósito, uso, exemplos e limitações.

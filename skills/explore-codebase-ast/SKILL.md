@@ -1,8 +1,8 @@
 ---
 name: explore-codebase-ast
-description: Maps the file tree of a project by analyzing the internal structure (AST - Abstract
-  Syntax Tree)  instead of reading raw text. Identifies inheritances, entities, interfaces, and
-  controllers  without blowing up the context window.
+description: >
+  Maps project AST hierarchies (classes, interfaces, controllers) without loading full
+  files. Do NOT use when native workspace symbol/search tools suffice.
 compatibility: Requires Python 3 or Node.js with tree-sitter packages
 metadata:
   version: 1.0.1

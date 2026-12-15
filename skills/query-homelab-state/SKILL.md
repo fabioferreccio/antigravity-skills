@@ -1,8 +1,8 @@
 ---
 name: query-homelab-state
-description: Query the health, available resources (CPU/RAM), and logs of specific containers
-  running in a local cluster or Docker host. Acts as a DevOps SRE agent automatically detecting
-  between Docker and Kubernetes (kubectl).
+description: >
+  Queries read-only container health, CPU/RAM metrics, and truncated logs via Docker or
+  kubectl. Do NOT use for CI/CD pipeline design or mutating infrastructure.
 compatibility: Requires Docker or kubectl and Python 3 or Node.js
 metadata:
   version: 1.0.1

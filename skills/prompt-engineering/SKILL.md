@@ -1,8 +1,8 @@
 ---
 name: prompt-engineering
-description: Elite interactive prompt engineering skill for designing, auditing, optimizing, and
-  evolving single-LLM and multi-agent orchestration prompt architectures via 1-by-1 decision-tree
-  discovery, workspace reconnaissance, and deterministic I/O contracts.
+description: >
+  Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with
+  strict I/O contracts. Do NOT use for app code reviews or feature specs.
 metadata:
   version: 1.1.1
   author: Fábio Ferreccio

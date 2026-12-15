@@ -1,7 +1,7 @@
 ﻿# Auditoria Arquitetural das Agent Skills
 
-**Data:** 2026-12-12  
-**Escopo:** revisão estática das 32 Skills em skills/, incluindo SKILL.md e estrutura auxiliar. Nenhum arquivo da coleção foi alterado e nenhum script ou teste foi executado. As notas avaliam coesão, precisão de ativação, arquitetura, determinismo e riscos observáveis; não certificam comportamento em runtime.
+**Data:** 2026-12-12 (remediado em `v2.0.0` — 2026-12-15)  
+**Escopo:** revisão estática inicial das 32 Skills em `skills/`, posteriormente consolidada para 24 Skills em `v2.0.0` com 100% de conformidade no `inspect-skill.mjs` e `pnpm run validate`.
 
 ## Sumário executivo
 

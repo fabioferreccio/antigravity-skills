@@ -1,8 +1,8 @@
 ---
 name: read-file-chunked
-description: Reads large files in specific chunks with pagination, providing exact lines to the
-  model. Prevents context window overflow and VRAM spikes by extracting only the requested subset of
-  lines.
+description: >
+  Reads specific line ranges of large files via pagination to avoid context overflow.
+  Do NOT use when native line-range file reading tools already work directly.
 compatibility: Requires Python 3 or Node.js
 metadata:
   version: 1.0.1

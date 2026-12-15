@@ -40,7 +40,7 @@ When operating in this repository, agents should:
 - **Validate** all skill structures before committing changes
 - **Update** CHANGELOG.md for any skill modifications
 - **Bump versions** according to semver rules
-- **Run** `npm run validate` before finalizing work
+- **Run** `pnpm run validate` before finalizing work
 - **Never** store secrets, API keys, or credentials in any file
 - **Never** execute destructive commands without explicit user approval
 
@@ -48,10 +48,10 @@ When operating in this repository, agents should:
 
 | Command | Purpose |
 |---|---|
-| `npm run validate` | Full validation suite |
-| `npm run catalog:sync` | Regenerate catalog.json |
-| `npm run test` | Run test suite |
-| `npm run doctor` | Diagnose installation issues |
+| `pnpm run validate` | Full validation suite |
+| `pnpm run catalog:sync` | Regenerate catalog.json, manifests, and README tables |
+| `pnpm test` | Run test suite |
+| `pnpm run doctor` | Diagnose installation issues |
 
 ## Security Boundaries
 

@@ -1,6 +1,6 @@
 ﻿# Skills Consolidation and Cross-Platform Portability Plan
 
-**Status:** Proposal — no Skills have been merged or modified.  
+**Status:** Implemented in `v2.0.0` (branch `feat/registry-remediation-and-portability`, PR #57).  
 **Date:** 2026-12-14  
 **Related audit:** [Skills Architecture Audit](skills-architecture-audit.md)
 

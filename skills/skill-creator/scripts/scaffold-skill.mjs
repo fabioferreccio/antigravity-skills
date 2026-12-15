@@ -76,29 +76,34 @@ if (fs.existsSync(skillTemplatePath)) {
   skillContent = fs
     .readFileSync(skillTemplatePath, 'utf8')
     .replace(/^name:\s*.*$/m, `name: ${name}`)
-    .replace(/^author:\s*.*$/m, `author: ${args.author}`)
-    .replace(/^scope:\s*.*$/m, `scope: ${args.scope}`);
+    .replace(/^([ \t]*author:\s*).*$/m, `$1${args.author}`)
+    .replace(/^([ \t]*scope:\s*).*$/m, `$1${args.scope}`);
   if (args.description) {
-    skillContent = skillContent.replace(/^description:\s*.*$/m, `description: "${args.description}"`);
+    skillContent = skillContent.replace(
+      /^description:\s*(?:[>|][^\r\n]*\r?\n(?:[ \t]+[^\r\n]+\r?\n?)+|[^\r\n]+(?:\r?\n[ \t]+[^\r\n]+)*)/m,
+      `description: ${JSON.stringify(args.description)}`
+    );
   }
 } else {
   skillContent = `---
 name: ${name}
 description: >
   ${description}
-version: 1.0.0
-author: ${args.author}
-tags:
-  - ${name}
-triggers:
-  - "use ${name}"
-scope: ${args.scope}
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read
-  terminal: sandboxed
+compatibility: Requires workspace read access.
+metadata:
+  version: "1.0.0"
+  author: ${args.author}
+  tags:
+    - ${name}
+  triggers:
+    - "use ${name}"
+  scope: ${args.scope}
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read
+    terminal: sandboxed
 ---
 
 # Goal

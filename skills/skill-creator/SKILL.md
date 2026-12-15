@@ -3,7 +3,7 @@ name: skill-creator
 description: Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when
   creating or adding a new skill. Do NOT use to audit existing skills or write app code.
 metadata:
-  version: 3.1.2
+  version: 3.2.0
   author: Fábio Ferreccio
   tags:
     - scaffolding

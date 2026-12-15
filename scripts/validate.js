@@ -38,7 +38,9 @@ const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents
 const README_PATH = process.env.ANTIGRAVITY_README_PATH || join(ROOT, 'README.md');
 const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
 const CLAUDE_PLUGIN_MANIFEST_PATH = join(ROOT, '.claude-plugin', 'plugin.json');
+const CLAUDE_MARKETPLACE_PATH = join(ROOT, '.claude-plugin', 'marketplace.json');
 const CHATGPT_PLUGIN_MANIFEST_PATH = join(ROOT, 'plugin.json');
+const PORTABLE_TOP_KEYS = new Set(['name', 'description', 'license', 'compatibility', 'allowed-tools', 'metadata']);
 const CHATGPT_MARKETPLACE_PATH = join(ROOT, '.agents', 'plugins', 'marketplace.json');
 const WORKSPACE_SKILLS_JSON_PATH = join(ROOT, '.agents', 'skills.json');
 const BUNDLES_CONFIG_PATH = join(ROOT, 'config', 'plugin-bundles.json');
@@ -92,6 +94,31 @@ function compareSemver(vA, vB) {
   if (minA !== minB) return minA > minB ? 1 : -1;
   if (patA !== patB) return patA > patB ? 1 : -1;
   return 0;
+}
+
+function isValidSingleStepBump(prev, curr) {
+  const parseParts = (v) => String(v || '').trim().split('.').map((n) => Number.parseInt(n, 10));
+  const [majP, minP, patP] = parseParts(prev);
+  const [majC, minC, patC] = parseParts(curr);
+  if ([majP, minP, patP, majC, minC, patC].some((n) => Number.isNaN(n))) return false;
+  const isPatch = majC === majP && minC === minP && patC === patP + 1;
+  const isMinor = majC === majP && minC === minP + 1 && patC === 0;
+  const isMajor = majC === majP + 1 && minC === 0 && patC === 0;
+  return isPatch || isMinor || isMajor;
+}
+
+function walkSkillFiles(dir, base = dir) {
+  const results = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkSkillFiles(full, base));
+    } else {
+      const rel = full.slice(base.length + 1).replace(/\\/g, '/');
+      results.push(rel);
+    }
+  }
+  return results;
 }
 
 // ─── Get All Skill Directories ──────────────────────────────────
@@ -154,6 +181,16 @@ function validateFrontmatter(skillName) {
   const meta = extractSkillMetadata(fm);
 
   // Layer 1: Portable Agent Skills Core
+  const nonPortableKeys = Object.keys(fm).filter((k) => !PORTABLE_TOP_KEYS.has(k));
+  if (nonPortableKeys.length > 0 || !fm.metadata || typeof fm.metadata !== 'object' || Array.isArray(fm.metadata)) {
+    fail(
+      `${skillName}: frontmatter must use portable top-level keys only and place registry metadata under 'metadata:'` +
+        (nonPortableKeys.length > 0 ? ` (found: ${nonPortableKeys.join(', ')})` : '')
+    );
+  } else {
+    pass(`${skillName}: frontmatter uses portable top-level keys + metadata:`);
+  }
+
   for (const field of ['name', 'description']) {
     if (meta[field]) {
       pass(`${skillName}: portable field '${field}' present`);
@@ -163,10 +200,18 @@ function validateFrontmatter(skillName) {
   }
 
   if (meta.description) {
-    if (meta.description.length <= 1024) {
-      pass(`${skillName}: description length (${meta.description.length} chars) is within 1,024-char portable limit`);
+    if (meta.description.length <= 200) {
+      pass(`${skillName}: description length (${meta.description.length} chars) is within 200-char guideline`);
+    } else if (meta.description.length <= 1024) {
+      fail(`${skillName}: description length (${meta.description.length} chars) exceeds 200-char guideline`);
     } else {
       fail(`${skillName}: description length (${meta.description.length} chars) exceeds 1,024-char Agent Skills limit`);
+    }
+
+    if (/\b(do\s+not\s+use|not\s+use|não\s+use|avoid\s+using)\b/i.test(meta.description)) {
+      pass(`${skillName}: description includes explicit negative triggering boundary`);
+    } else {
+      fail(`${skillName}: description is missing explicit negative boundary (e.g. "Do NOT use for ...")`);
     }
   }
 
@@ -187,7 +232,14 @@ function validateFrontmatter(skillName) {
     }
   }
 
-  // Body size must fit Antigravity Plugin Loader's 24,000-byte SKILL.md body cap
+  // Line count & byte size caps
+  const lineCount = content.split(/\r?\n/).length;
+  if (lineCount <= 200) {
+    pass(`${skillName}: SKILL.md line count (${lineCount}) is within 200-line guideline`);
+  } else {
+    fail(`${skillName}: SKILL.md line count (${lineCount}) exceeds 200-line guideline — extract details to references/`);
+  }
+
   const bodyContent = getSkillBody(content);
   const bodyBytes = Buffer.byteLength(bodyContent, 'utf8');
   if (bodyBytes <= 24000) {
@@ -203,6 +255,24 @@ function validateFrontmatter(skillName) {
     fail(`${skillName}: SKILL.md body contains hardcoded ".agents/skills/" path — use skill-relative paths`);
   } else {
     pass(`${skillName}: SKILL.md body has no hardcoded ".agents/skills/" paths`);
+  }
+
+  // Reject unreferenced auxiliary files & stray package-lock.json inside skill dir
+  const skillDir = join(SKILLS_DIR, skillName);
+  const allSkillFiles = walkSkillFiles(skillDir);
+  if (allSkillFiles.some((f) => f.endsWith('package-lock.json'))) {
+    fail(`${skillName}: contains stray package-lock.json — repository standard is pnpm`);
+  } else {
+    pass(`${skillName}: no stray package-lock.json`);
+  }
+
+  const unreferencedFiles = allSkillFiles
+    .filter((f) => !['SKILL.md', 'README.md', 'CHANGELOG.md'].includes(f) && !f.startsWith('examples/') && !f.startsWith('tests/'))
+    .filter((f) => !content.includes(f) && !content.includes(f.split('/').pop()));
+  if (unreferencedFiles.length > 0) {
+    fail(`${skillName}: unreferenced auxiliary file(s) in SKILL.md: ${unreferencedFiles.join(', ')}`);
+  } else {
+    pass(`${skillName}: all auxiliary files referenced in SKILL.md`);
   }
 
   // Layer 2: Registry Policy metadata (supports metadata.* and legacy top-level)
@@ -269,20 +339,28 @@ function validateCatalog(skills) {
       return;
     }
 
-    // Check all skill dirs are in catalog
+    // Check all skill dirs are in catalog with matching version
     for (const skill of skills) {
-      const inCatalog = catalog.skills.some((s) => s.name === skill);
-      if (inCatalog) {
-        pass(`${skill} is listed in catalog.json`);
-      } else {
-        warn(`${skill} is NOT listed in catalog.json — run \`npm run catalog:sync\``);
+      const entry = catalog.skills.find((s) => s.name === skill);
+      if (!entry) {
+        fail(`${skill} is NOT listed in catalog.json — run \`pnpm run catalog:sync\``);
+        continue;
       }
+      const skillMd = join(SKILLS_DIR, skill, 'SKILL.md');
+      if (existsSync(skillMd)) {
+        const meta = extractSkillMetadata(parseFrontmatter(readFileSync(skillMd, 'utf8')));
+        if (meta.version && entry.version !== meta.version) {
+          fail(`${skill}: catalog.json version (${entry.version}) does NOT match SKILL.md (${meta.version}) — run \`pnpm run catalog:sync\``);
+          continue;
+        }
+      }
+      pass(`${skill} is listed in catalog.json at v${entry.version}`);
     }
 
     // Check catalog doesn't have orphan entries
     for (const entry of catalog.skills) {
       if (!skills.includes(entry.name)) {
-        warn(`catalog.json contains orphan entry: "${entry.name}"`);
+        fail(`catalog.json contains orphan entry: "${entry.name}" — run \`pnpm run catalog:sync\``);
       }
     }
 
@@ -440,8 +518,12 @@ function validateVersionBumps() {
     }
 
     if (!previousContent) {
-      // File did not exist in baseRef -> newly created skill
-      pass(`${skill}: new skill added at v${currentMeta.version}`);
+      // File did not exist in baseRef -> newly created skill must start at 1.0.0
+      if (currentMeta.version === '1.0.0') {
+        pass(`${skill}: new skill added at v${currentMeta.version}`);
+      } else {
+        fail(`${skill}: newly added skill must start at v1.0.0 (found v${currentMeta.version})`);
+      }
       continue;
     }
 
@@ -452,7 +534,13 @@ function validateVersionBumps() {
     }
 
     if (compareSemver(currentMeta.version, previousMeta.version) > 0) {
-      pass(`${skill}: version bumped ${previousMeta.version} → ${currentMeta.version}`);
+      if (isValidSingleStepBump(previousMeta.version, currentMeta.version)) {
+        pass(`${skill}: version bumped ${previousMeta.version} → ${currentMeta.version}`);
+      } else {
+        fail(
+          `${skill}: anomalous multi-step version jump ${previousMeta.version} → ${currentMeta.version} (expected single +0.0.1, +0.1.0, or +1.0.0 step)`
+        );
+      }
     } else {
       fail(
         `${skill}: skill files changed since ${baseRef.slice(0, 12)}, but version (${currentMeta.version}) was NOT bumped above ${previousMeta.version}`
@@ -465,6 +553,13 @@ function validateVersionBumps() {
 function validatePluginArchitecture(skills) {
   const forbiddenBrandPrefix = /^(antigravity|gemini|claude|cursor)\b/i;
   const kebabRegex = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+  // 0A. Enforce pnpm-only lockfile hygiene
+  if (existsSync(join(ROOT, 'package-lock.json'))) {
+    fail('Root package-lock.json exists — repository standard is pnpm (pnpm-lock.yaml)');
+  } else {
+    pass('Repository enforces pnpm-only lockfile hygiene');
+  }
 
   // 0. ChatGPT and Codex portable Agent Plugin + marketplace
   try {
@@ -594,11 +689,39 @@ function validatePluginArchitecture(skills) {
         fail(`.claude-plugin/plugin.json 'name' (${claudeManifest.name}) does NOT match master plugin name (${masterManifest.name})`);
       } else if (claudeManifest.version !== masterManifest.version) {
         fail(`.claude-plugin/plugin.json 'version' (${claudeManifest.version}) does NOT match master plugin version (${masterManifest.version})`);
+      } else if (staleCountRegex.test(claudeManifest.description || '')) {
+        fail('.claude-plugin/plugin.json description contains hardcoded stale skill count ("31")');
       } else {
         pass(`Claude Code plugin manifest (.claude-plugin/plugin.json) matches "${claudeManifest.name}" v${claudeManifest.version}`);
       }
     } catch (err) {
       fail(`.claude-plugin/plugin.json parse error: ${err.message}`);
+    }
+  }
+
+  // 2C. Root .claude-plugin/marketplace.json manifest
+  if (!existsSync(CLAUDE_MARKETPLACE_PATH)) {
+    fail('.claude-plugin/marketplace.json is MISSING');
+  } else {
+    try {
+      const claudeMarket = JSON.parse(readFileSync(CLAUDE_MARKETPLACE_PATH, 'utf8'));
+      const marketPlugin = Array.isArray(claudeMarket.plugins) ? claudeMarket.plugins[0] : null;
+      const hasStaleMarketCount =
+        staleCountRegex.test(claudeMarket.description || '') ||
+        staleCountRegex.test(claudeMarket.metadata?.description || '') ||
+        staleCountRegex.test(marketPlugin?.description || '');
+      if (hasStaleMarketCount) {
+        fail('.claude-plugin/marketplace.json contains hardcoded stale skill count ("31")');
+      } else if (
+        claudeMarket.metadata?.version !== masterManifest.version ||
+        marketPlugin?.version !== masterManifest.version
+      ) {
+        fail(`.claude-plugin/marketplace.json versions must match master plugin v${masterManifest.version}`);
+      } else {
+        pass(`Claude Code marketplace (.claude-plugin/marketplace.json) matches v${masterManifest.version}`);
+      }
+    } catch (err) {
+      fail(`.claude-plugin/marketplace.json parse error: ${err.message}`);
     }
   }
 
@@ -649,7 +772,7 @@ function validatePluginArchitecture(skills) {
 
     const uncovered = skills.filter((s) => !coveredSkills.has(s));
     if (uncovered.length > 0) {
-      warn(`Skills not assigned to any thematic sub-bundle in config/plugin-bundles.json: ${uncovered.join(', ')}`);
+      fail(`Skills not assigned to any thematic sub-bundle in config/plugin-bundles.json: ${uncovered.join(', ')}`);
     } else {
       pass(`All ${skills.length} registry skills are covered across ${bundlesCfg.bundles.length} thematic sub-bundles`);
     }

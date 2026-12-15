@@ -1,7 +1,8 @@
 ---
 name: devops-agent
-description: Acts as a DevOps Engineer Agent focusing on automation, infrastructure as code,
-  observability, and platform resilience.
+description: >
+  Designs CI/CD pipelines, IaC, observability, and platform resilience workflows.
+  Do NOT use for read-only container status checks or Docker test sandboxes.
 metadata:
   version: 1.0.1
   author: Antigravity Skill Creator

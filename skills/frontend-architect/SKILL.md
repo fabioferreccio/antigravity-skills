@@ -1,8 +1,8 @@
 ---
 name: frontend-architect
-description: Supreme Front-End Architecture & Component Engineering Skill. Expert cognitive system
-  for component design (Atomic, Compound, Headless), state management, monorepos, performance
-  optimization, tooling, testing (TDD/Triple AAA), and UX/Accessibility (WCAG 2.2).
+description: >
+  Architects accessible frontend components, state management, monorepos, and TDD
+  suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.
 metadata:
   version: 1.1.1
   author: Fábio Ferreccio <fabio@example.com>

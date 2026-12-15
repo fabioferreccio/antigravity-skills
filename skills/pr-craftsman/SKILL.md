@@ -1,9 +1,8 @@
 ---
 name: pr-craftsman
-description: Supreme Pull Request engineering skill that analyzes changesets to calculate
-  operational blast radius, classifies decision reversibility (One-Way vs. Two-Way Doors), produces
-  concise visual Mermaid architectural diagrams, and composes high-signal, human-friendly PR
-  descriptions that eliminate reviewer fatigue.
+description: >
+  Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors,
+  and draft visual PR summaries. Do NOT use for full bug/security code reviews.
 metadata:
   version: 1.0.1
   author: Fábio Ferreccio

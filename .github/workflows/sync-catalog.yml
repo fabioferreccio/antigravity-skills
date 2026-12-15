@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'skills/**'
+      - 'config/**'
       - 'package.json'
   workflow_dispatch:
 
@@ -41,7 +42,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          if git diff --quiet .agents/catalog.json .antigravity-plugin/plugin.json .claude-plugin/plugin.json plugin.json; then
+          if git diff --quiet .agents/catalog.json .antigravity-plugin/plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json plugin.json README.md; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT
@@ -52,6 +53,6 @@ jobs:
         run: |
           git config user.name "Fábio Ferreccio"
           git config user.email "fabioferreccio@hotmail.com"
-          git add .agents/catalog.json .antigravity-plugin/plugin.json .claude-plugin/plugin.json plugin.json
-          git commit -m "chore(catalog): sync catalog.json [skip ci]"
+          git add .agents/catalog.json .antigravity-plugin/plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json plugin.json README.md
+          git commit -m "chore(catalog): sync catalog, manifests, and README [skip ci]"
           git push

@@ -1,7 +1,8 @@
 ---
 name: apply-structural-patch
-description: Apply surgical code changes using unified Git patch format instead of rewriting the
-  whole file in the chat. Drastically reduces output tokens and avoids syntax truncations.
+description: >
+  Applies surgical code edits via unified Git patches instead of full file rewrites.
+  Do NOT use when native file-edit tools already handle the change cleanly.
 compatibility: Requires git or patch and Python 3 or Node.js
 metadata:
   version: 1.0.1

@@ -13,8 +13,8 @@ These rules are **always active** and apply to every agent interaction within th
 
 ## Code Quality
 
-1. Every skill must pass `npm run validate` before being committed
-2. All SKILL.md files must contain valid YAML frontmatter
+1. Every skill must pass `pnpm run validate` before being committed
+2. All SKILL.md files must contain valid YAML frontmatter (portable top-level fields + `metadata:`)
 3. Semantic versioning is mandatory — no exceptions
 4. CHANGELOG.md must be updated for every skill change
 5. **The main README.md** must be updated to include the skill in the "Available Skills" table when created
@@ -24,7 +24,7 @@ These rules are **always active** and apply to every agent interaction within th
 1. **NEVER** store API keys, tokens, passwords, or secrets in any file
 2. **NEVER** execute `rm -rf`, `git push --force`, or destructive commands without explicit user approval
 3. **NEVER** access files outside the workspace directory
-4. **ALWAYS** declare security requirements in skill frontmatter
+4. **ALWAYS** declare security requirements under `metadata.security` in skill frontmatter
 5. **ALWAYS** respect .gitignore entries
 
 ## Documentation
