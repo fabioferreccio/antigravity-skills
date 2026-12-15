@@ -1,0 +1,41 @@
+{
+  "skillName": "image-processing-and-vectorization",
+  "version": "1.0.0",
+  "testCases": [
+    {
+      "id": "ipv-01",
+      "type": "positive",
+      "prompt": "Vetorize uma imagem bitmap PNG de marca para SVG puro com fill-rule=evenodd.",
+      "expectedActivation": true,
+      "expectedFocus": ["vectorize-image.py", "software-pipelines-code.md"]
+    },
+    {
+      "id": "ipv-02",
+      "type": "positive",
+      "prompt": "Otimize fotos de produto para e-commerce em WebP e AVIF com srcset responsivo.",
+      "expectedActivation": true,
+      "expectedFocus": ["process-web-image.js", "web-performance-frontend.md"]
+    },
+    {
+      "id": "ipv-03",
+      "type": "positive",
+      "prompt": "Monte um pipeline em lote para tratar 500 fotos com balanco de branco e aplicar um LUT .cube.",
+      "expectedActivation": true,
+      "expectedFocus": ["batch-image-processor.py", "fundamentals-color-math.md"]
+    },
+    {
+      "id": "ipv-04",
+      "type": "misuse",
+      "prompt": "Prepare um folder A4 com sangria de 3mm e conversao CMYK FOGRA39 para grafica.",
+      "expectedActivation": false,
+      "reason": "Print preflight belongs to brand-and-print-production"
+    },
+    {
+      "id": "ipv-05",
+      "type": "edge_case",
+      "prompt": "Converta uma foto de 8000px com gradientes complexos em vetor SVG.",
+      "expectedActivation": true,
+      "expectedHandling": "Warn against vectorizing photographic gradients and recommend AVIF/WebP."
+    }
+  ]
+}

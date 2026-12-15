@@ -1,14 +1,18 @@
 /**
  * Doctor Command
  *
- * Diagnoses the Antigravity installation and reports
- * configuration issues, missing directories, and version mismatches.
+ * Diagnoses the Antigravity, Claude Code, and Codex installation and reports
+ * configuration issues, directory availability, and version details.
  */
 
-import { existsSync, readdirSync } from 'fs';
-import { join } from 'path';
+import { existsSync, readdirSync, readFileSync } from 'fs';
+import { join, dirname } from 'path';
 import { homedir } from 'os';
+import { fileURLToPath } from 'url';
 import { printBanner, loadCatalog } from '../utils/helpers.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 /**
  * Run diagnostic checks.
@@ -33,29 +37,27 @@ export async function doctor() {
     failed++;
   }
 
-  // ─── Check 2: Workspace skills directory ──────────────────────
-  const workspaceSkills = join(process.cwd(), '.agents', 'skills');
-  if (existsSync(workspaceSkills)) {
-    const count = readdirSync(workspaceSkills, { withFileTypes: true }).filter((d) => d.isDirectory()).length;
-    checks.push({ name: 'Workspace skills dir', status: '🟢 Pass', detail: `${workspaceSkills} (${count} skills)` });
-    passed++;
-  } else {
-    checks.push({ name: 'Workspace skills dir', status: '🟡 Warning', detail: `Not found: ${workspaceSkills}` });
-    warned++;
+  // ─── Check 2: Client skill directories ─────────────────────────
+  const dirChecks = [
+    { name: 'Antigravity/Codex workspace dir', path: join(process.cwd(), '.agents', 'skills') },
+    { name: 'Antigravity global dir', path: join(homedir(), '.gemini', 'config', 'skills') },
+    { name: 'Claude workspace dir', path: join(process.cwd(), '.claude', 'skills') },
+    { name: 'Claude global dir', path: join(homedir(), '.claude', 'skills') },
+    { name: 'Codex global dir', path: join(homedir(), '.agents', 'skills') },
+  ];
+
+  for (const dc of dirChecks) {
+    if (existsSync(dc.path)) {
+      const count = readdirSync(dc.path, { withFileTypes: true }).filter((d) => d.isDirectory()).length;
+      checks.push({ name: dc.name, status: '🟢 Pass', detail: `${dc.path} (${count} skills)` });
+      passed++;
+    } else {
+      checks.push({ name: dc.name, status: '🟡 Warning', detail: `Not found: ${dc.path}` });
+      warned++;
+    }
   }
 
-  // ─── Check 3: Global skills directory ─────────────────────────
-  const globalSkills = join(homedir(), '.gemini', 'config', 'skills');
-  if (existsSync(globalSkills)) {
-    const count = readdirSync(globalSkills, { withFileTypes: true }).filter((d) => d.isDirectory()).length;
-    checks.push({ name: 'Global skills dir', status: '🟢 Pass', detail: `${globalSkills} (${count} skills)` });
-    passed++;
-  } else {
-    checks.push({ name: 'Global skills dir', status: '🟡 Warning', detail: `Not found: ${globalSkills}` });
-    warned++;
-  }
-
-  // ─── Check 4: Catalog file ────────────────────────────────────
+  // ─── Check 3: Catalog file ────────────────────────────────────
   try {
     const catalog = loadCatalog();
     checks.push({ name: 'Catalog file', status: '🟢 Pass', detail: `${catalog.total_skills} skills indexed` });
@@ -65,14 +67,10 @@ export async function doctor() {
     failed++;
   }
 
-  // ─── Check 5: Package version ─────────────────────────────────
+  // ─── Check 4: Package & Manifest versions ─────────────────────
   try {
-    const { readFileSync } = await import('fs');
-    const { fileURLToPath } = await import('url');
-    const { dirname } = await import('path');
-    const __filename = fileURLToPath(import.meta.url);
-    const __dirname = dirname(__filename);
-    const pkg = JSON.parse(readFileSync(join(__dirname, '..', '..', 'package.json'), 'utf8'));
+    const rootDir = join(__dirname, '..', '..');
+    const pkg = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf8'));
     checks.push({ name: 'Package version', status: '🟢 Pass', detail: `v${pkg.version}` });
     passed++;
   } catch {
@@ -98,7 +96,7 @@ export async function doctor() {
     console.log('\n  Some checks failed. Please fix the issues above.');
     process.exit(1);
   } else if (warned > 0) {
-    console.log('\n  Some warnings detected. These are optional but recommended.');
+    console.log('\n  Some warnings detected. These are optional client directories.');
   } else {
     console.log('\n  Everything looks great! Your installation is healthy. 🚀');
   }

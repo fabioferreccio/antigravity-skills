@@ -144,3 +144,5 @@ vite.config.ts.timestamp-*
 
 temp/
 .media-engine/
+skills/*/node_modules/
+skills/*/dist/

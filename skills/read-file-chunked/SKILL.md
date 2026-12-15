@@ -1,26 +1,28 @@
 ---
 name: read-file-chunked
 description: >
-  Reads large files in specific chunks with pagination, providing exact lines to the model.
-  Prevents context window overflow and VRAM spikes by extracting only the requested subset of lines.
-version: 1.0.0
-author: AI Assistant
-tags:
-  - context-optimization
-  - file-reading
-  - pagination
-  - efficiency
-triggers:
-  - "/read <arquivo> [linha_inicio] [linha_fim]"
-  - "read file chunk"
-  - "read lines from file"
-scope: workspace
-tools:
-  - terminal
-security:
-  network: false
-  filesystem: read
-  terminal: sandboxed
+  Reads specific line ranges of large files via pagination to avoid context overflow.
+  Do NOT use when native line-range file reading tools already work directly.
+compatibility: Requires Python 3 or Node.js
+metadata:
+  version: 1.0.1
+  author: AI Assistant
+  tags:
+    - context-optimization
+    - file-reading
+    - pagination
+    - efficiency
+  triggers:
+    - /read <arquivo> [linha_inicio] [linha_fim]
+    - read file chunk
+    - read lines from file
+  scope: workspace
+  tools:
+    - terminal
+  security:
+    network: false
+    filesystem: read
+    terminal: sandboxed
 ---
 
 # Goal
@@ -35,9 +37,9 @@ Allow the AI to read precise chunks of large files (e.g. from line 100 to 150) w
    - Use whichever runtime is available in the user's environment.
 
 2. **Execute Reader**:
-   - Ensure you pass the `file_path`, `start_line` (default: 1), and `end_line` (default: 100 if omitted).
-   - If Python: `python .agents/skills/read-file-chunked/scripts/read.py <file_path> <start_line> <end_line>`
-   - If Node.js: `node .agents/skills/read-file-chunked/scripts/read.js <file_path> <start_line> <end_line>`
+   - Ensure you pass `file_path`, `start_line` (default: 1), and `end_line` (default: 100 if omitted) relative to this skill's installed directory (`<skill-dir>`):
+   - If Python: `python "<skill-dir>/scripts/read.py" <file_path> <start_line> <end_line>`
+   - If Node.js: `node "<skill-dir>/scripts/read.js" <file_path> <start_line> <end_line>`
 
 3. **Present Output**:
    - The script will output the requested lines, prefixed with line numbers (e.g., ` 100 | function test() {`).

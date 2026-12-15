@@ -1,59 +1,56 @@
 ---
 name: backend-architect
 description: >
-  Supreme Backend Architecture & Engineering Skill. Expert cognitive system
-  specializing in NestJS, Clean Architecture, Domain-Driven Design (DDD),
-  pure unit testing (TDD/AAA), infrastructure integration tests (Testcontainers),
-  distributed Redis caching, BullMQ messaging, OpenTelemetry/Pino observability,
-  regulatory compliance (LGPD, GDPR, PCI DSS), Monorepos (Turborepo/Nx),
-  dependency CVE security audits, step-by-step test verification, and resilient backend system design.
-version: 1.1.0
-author: Fábio Ferreccio
-tags:
-  - backend
-  - nestjs
-  - clean-architecture
-  - domain-driven-design
-  - typescript
-  - tdd
-  - integration-tests
-  - testcontainers
-  - prisma
-  - typeorm
-  - redis
-  - bullmq
-  - opentelemetry
-  - pino
-  - monorepo
-  - compliance
-  - security
-  - cve-audit
-  - supreme
-triggers:
-  - "backend architect"
-  - "nestjs clean arch"
-  - "arquitetura backend"
-  - "desenvolver backend nest"
-  - "criar use case nest"
-  - "ddd no nestjs"
-  - "testes unitarios e integracao backend"
-  - "backend-architect"
-  - "estruturar modulo nest"
-  - "backend architecture"
-  - "observabilidade nestjs"
-  - "redis cache nestjs"
-  - "bullmq mensageria nest"
-  - "monorepo nestjs"
-  - "plano arquitetural backend"
-  - "cve seguranca backend"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+  Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ,
+  and observability. Do NOT use for standalone SQL tuning or frontend architecture.
+metadata:
+  version: 1.1.1
+  author: Fábio Ferreccio
+  tags:
+    - backend
+    - nestjs
+    - clean-architecture
+    - domain-driven-design
+    - typescript
+    - tdd
+    - integration-tests
+    - testcontainers
+    - prisma
+    - typeorm
+    - redis
+    - bullmq
+    - opentelemetry
+    - pino
+    - monorepo
+    - compliance
+    - security
+    - cve-audit
+    - supreme
+  triggers:
+    - backend architect
+    - nestjs clean arch
+    - arquitetura backend
+    - desenvolver backend nest
+    - criar use case nest
+    - ddd no nestjs
+    - testes unitarios e integracao backend
+    - backend-architect
+    - estruturar modulo nest
+    - backend architecture
+    - observabilidade nestjs
+    - redis cache nestjs
+    - bullmq mensageria nest
+    - monorepo nestjs
+    - plano arquitetural backend
+    - cve seguranca backend
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -87,6 +84,7 @@ To optimize token usage and accuracy, read reference files on-demand using `view
 | `references/adapters-and-infrastructure.md` | Prisma/TypeORM/Kysely Data Mappers, Controllers, Zod/Pipes, Exception Filters | Database persistence, HTTP endpoints, error handling, validation |
 | `references/redis-cache-and-messaging.md` | Redis caching, BullMQ queues/workers, Dead Letter Queues, Pub/Sub | Caching strategies, asynchronous processing, background tasks |
 | `references/resilience-and-availability.md` | Terminus probes, graceful shutdown, Throttler with Redis, memory limits | Health checks, connection pools, rate limiting, crash prevention |
+| `references/resilience-and-patterns.md` | Transactional Outbox, Result Pattern, Idempotency, Circuit Breakers | Distributed reliability and fault-tolerant workflows |
 | `references/security-and-observability.md` | Pino logging, OpenTelemetry, LGPD/GDPR/PCI DSS redaction, RBAC | Tracing, structured logs, data privacy, authentication/guards |
 | `references/monorepo-and-tooling.md` | Turborepo/Nx change-based deploy, dependency-cruiser, Biome/ESLint | Multi-package repositories, CI/CD change filtering, linting |
 

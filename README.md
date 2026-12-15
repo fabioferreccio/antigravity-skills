@@ -38,10 +38,10 @@ Every skill in this registry is:
 
 ### Option A: Install as a Native Plugin (Antigravity & Claude Code — Recommended)
 
-This repository ships natively as the **`ferreccio-engineering-suite`** plugin (`.antigravity-plugin/plugin.json` + `.claude-plugin/plugin.json`, bundling all 31 skills with zero-cost progressive disclosure), plus **6 thematic sub-plugin suites** generated on demand:
+This repository ships natively as the **`ferreccio-engineering-suite`** plugin (`.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, and portable root `plugin.json` bundling all catalog skills with zero-cost progressive disclosure), plus **6 thematic sub-plugin suites** generated on demand:
 
 ```bash
-# 1. Install the complete 31-skill Master Plugin directly via Antigravity CLI
+# 1. Install the complete Master Plugin directly via Antigravity CLI
 agy plugin install https://github.com/fabioferreccio/antigravity-skills
 
 # 2. Install or UPDATE in-place via npx (works without `agy` in PATH — safe on Windows while IDE is open!)
@@ -63,15 +63,17 @@ npx github:fabioferreccio/antigravity-skills plugin install ferreccio-scoping-sd
 npx github:fabioferreccio/antigravity-skills plugin install ferreccio-backend-data --claude --force
 ```
 
+<!-- AUTO-GENERATED:BUNDLES-TABLE:START -->
 | Antigravity Plugin Bundle | Type | Skills | Focus |
 |---|---|---|---|
-| **`ferreccio-engineering-suite`** | Master Plugin | **31** | Complete all-in-one engineering, scoping, architecture, QA & security suite |
-| **`ferreccio-scoping-sdd`** | Thematic Suite | **7** | `scope-architect`, `spec-driven-development`, `product-manager`, `prompt-engineering`, `pr-craftsman`, `retrospective-agent`, `ai-onboarding` |
-| **`ferreccio-backend-data`** | Thematic Suite | **7** | `backend-architect`, `clean-architecture`, `codebase-design`, `enterprise-architect`, `staff-engineer`, `dba-agent`, `migration-reviewer` |
-| **`ferreccio-quality-security`** | Thematic Suite | **6** | `quality-gate`, `code-review`, `bug-hunter`, `qa-engineer`, `security-engineer`, `web-pentest-agent` |
-| **`ferreccio-frontend-media`** | Thematic Suite | **2** | `frontend-architect`, `image-media-engine` |
-| **`ferreccio-devops-governance`** | Thematic Suite | **4** | `devops-agent`, `query-homelab-state`, `skill-creator`, `repository-maintainer` |
-| **`ferreccio-local-mcp`** | Thematic Suite | **5** | `local-ai-orchestrator`, `explore-codebase-ast`, `read-file-chunked`, `apply-structural-patch`, `execute-in-sandbox` |
+| **`ferreccio-engineering-suite`** | Master Plugin | **All 24 catalog skills** | Complete software engineering, autonomous scoping, modular design review, security, and QA suite. |
+| **`ferreccio-scoping-sdd`** | Thematic Suite | **5** | `ai-onboarding`, `feature-specification`, `pr-craftsman`, `product-manager`, `prompt-engineering` |
+| **`ferreccio-backend-data`** | Thematic Suite | **4** | `backend-architect`, `database-engineering`, `engineering-systems-review`, `software-design-review` |
+| **`ferreccio-quality-security`** | Thematic Suite | **2** | `engineering-review`, `web-pentest-agent` |
+| **`ferreccio-frontend-media`** | Thematic Suite | **4** | `brand-and-print-production`, `frontend-architect`, `image-processing-and-vectorization`, `presentation-and-media-production` |
+| **`ferreccio-devops-governance`** | Thematic Suite | **4** | `devops-agent`, `query-homelab-state`, `skill-creator`, `skill-registry-audit` |
+| **`ferreccio-local-mcp`** | Thematic Suite | **5** | `apply-structural-patch`, `execute-in-sandbox`, `explore-codebase-ast`, `local-ai-orchestrator`, `read-file-chunked` |
+<!-- AUTO-GENERATED:BUNDLES-TABLE:END -->
 
 ### Option B: Use the ChatGPT plugin
 
@@ -79,31 +81,40 @@ The repository also provides a portable Agent Plugin manifest and a GitHub marke
 
 For a local ChatGPT Desktop marketplace, add this repository's `.agents/plugins/marketplace.json` to your local plugin sources. Availability depends on the ChatGPT plan and workspace settings. This skills-only plugin does not include an MCP app connection.
 
+To create the upload ZIP after updating the plugin, run `pnpm run plugins:build:chatgpt`. The default output is `dist/ferreccio-engineering-suite-chatgpt.zip`; use `pnpm run plugins:build:chatgpt -- --out ./path/to/plugin.zip` to choose another location. The builder packages tracked and non-ignored files only, so local `node_modules` directories are excluded.
+
 ---
 
-### Option C: Install Individual Skills (Antigravity & Claude Code)
+### Option C: Install Individual Skills (Antigravity, Claude Code & Codex)
 
 ```bash
 # Install to your current project (workspace-scoped, Antigravity)
-npx github:fabioferreccio/antigravity-skills install clean-architecture
+npx github:fabioferreccio/antigravity-skills install software-design-review
+
+# Install a specific historical skill version resolved from registry git tags
+npx github:fabioferreccio/antigravity-skills install clean-architecture@1.2.0
 
 # Install multiple skills at once
-npx github:fabioferreccio/antigravity-skills install clean-architecture dba-agent
+npx github:fabioferreccio/antigravity-skills install software-design-review database-engineering
 
 # Install ALL skills from the registry
 npx github:fabioferreccio/antigravity-skills install all
 
 # Install globally (available in all projects)
-npx github:fabioferreccio/antigravity-skills install clean-architecture --global
+npx github:fabioferreccio/antigravity-skills install software-design-review --global
 
 # Install for Claude Code
-npx github:fabioferreccio/antigravity-skills install migration-reviewer --claude
+npx github:fabioferreccio/antigravity-skills install database-engineering --claude
 
 # Install for Claude Code globally
-npx github:fabioferreccio/antigravity-skills install migration-reviewer --claude --global
+npx github:fabioferreccio/antigravity-skills install database-engineering --claude --global
 
-# Install for ALL supported clients (Antigravity + Claude Code)
-npx github:fabioferreccio/antigravity-skills install migration-reviewer --all-clients
+# Install for Codex (workspace ./.agents/skills/ or global ~/.agents/skills/)
+npx github:fabioferreccio/antigravity-skills install database-engineering --codex
+npx github:fabioferreccio/antigravity-skills install database-engineering --codex --global
+
+# Install for ALL supported clients (Antigravity + Claude Code + Codex)
+npx github:fabioferreccio/antigravity-skills install database-engineering --all-clients
 ```
 
 ### Explore the Registry
@@ -123,14 +134,20 @@ npx github:fabioferreccio/antigravity-skills update
 npx github:fabioferreccio/antigravity-skills update --all
 
 # Update a specific skill by name
-npx github:fabioferreccio/antigravity-skills update --name clean-architecture
+npx github:fabioferreccio/antigravity-skills update --name software-design-review
 ```
 
-### Tracking in `package.json`
+### Tracking in `package.json` (Opt-In)
 
-By default, when installing skills locally in a workspace that contains a `package.json`, the CLI will track the installed skills in your project configuration under `"antigravity.skills"`.
+By default, `install` copies skills cleanly without mutating your project's `package.json`. Pass `--save` to record exact installed skill versions under `"antigravity.skills"`, or `--setup-postinstall` to also configure the team restoration hook:
 
-Additionally, the CLI automatically injects a `postinstall` script pointing to the remote git registry. This guarantees that running `pnpm install` or `npm install` will automatically restore and download all configured skills.
+```bash
+# Save exact installed skill version(s) to package.json (no postinstall mutation)
+npx github:fabioferreccio/antigravity-skills install software-design-review --save
+
+# Also configure the team postinstall sync hook (implies --save)
+npx github:fabioferreccio/antigravity-skills install software-design-review --setup-postinstall
+```
 
 **Example `package.json`:**
 ```json
@@ -138,7 +155,7 @@ Additionally, the CLI automatically injects a `postinstall` script pointing to t
   "name": "my-project",
   "antigravity": {
     "skills": {
-      "clean-architecture": "^1.1.0"
+      "software-design-review": "1.0.0"
     }
   },
   "scripts": {
@@ -147,11 +164,7 @@ Additionally, the CLI automatically injects a `postinstall` script pointing to t
 }
 ```
 
-* **Install configured skills:** Simply run `npx github:fabioferreccio/antigravity-skills install` with no arguments to install all skills declared in your `package.json`.
-* **Opt-out:** If you do not wish to save skills or configure `postinstall` scripts, pass the `--no-save` flag when installing:
-  ```bash
-  npx github:fabioferreccio/antigravity-skills install clean-architecture --no-save
-  ```
+* **Install configured skills:** Run `npx github:fabioferreccio/antigravity-skills install` with no arguments to install all skills declared in your `package.json` (each requested version is resolved from git tags when different from the current registry version).
 
 ### Installation Paths
 
@@ -161,45 +174,53 @@ Additionally, the CLI automatically injects a `postinstall` script pointing to t
 | **Antigravity** | Global | `~/.gemini/config/skills/<name>/` | Cross-project utilities |
 | **Claude Code** | Workspace | `./.claude/skills/<name>/` | Project-specific skills |
 | **Claude Code** | Global | `~/.claude/skills/<name>/` | Cross-project utilities |
+| **Codex** | Workspace | `./.agents/skills/<name>/` | Project-specific skills |
+| **Codex** | Global | `~/.agents/skills/<name>/` | Cross-project utilities |
 
 ---
 
 ## 📦 Available Skills
 
+<!-- AUTO-GENERATED:SKILLS-TABLE:START -->
 | Skill | Version | Description | Tags |
 |---|---|---|---|
-| `ai-onboarding` | 1.0.0 | Supreme autonomous skill that analyzes any repository and generates all AI initialization files for 7+ tools (Antigravity, Claude Code, Cursor, Copilot, Windsurf, Aider, Gemini) | onboarding, multi-tool, ai-config, bootstrap |
-| `apply-structural-patch` | 1.0.0 | Apply surgical code changes using unified Git patch format to drastically reduce output tokens and speed up file modifications | patch, git, token-optimization, surgical-edit |
-| `backend-architect` | 1.1.0 | Supreme Backend Architecture & Engineering Skill (NestJS, Clean Arch, DDD, 1-by-1 Adaptive Discovery, Conflict-Free Multi-Agent Layer Waves, Pure Unit & Testcontainers Integration Tests, Redis Cache/BullMQ, OTel/Pino Observability, LGPD/GDPR/PCI DSS, Monorepos, CVE Audits) | backend, nestjs, clean-architecture, ddd, redis, opentelemetry, security |
-| `bug-hunter` | 1.2.0 | Supreme autonomous skill that performs a comprehensive, multi-agent codebase sweep to identify concrete bugs with adversarial verification | auditing, bug-hunting, multi-agent, adversarial-review |
-| `clean-architecture` | 1.2.0 | Expert cognitive system for designing and refactoring systems using Clean Architecture, SOLID, DDD, CQRS, and comprehensive contracts catalog | architecture, clean-code, ddd, cqrs |
-| `codebase-design` | 1.0.0 | Supreme software design skill based on John Ousterhout's Philosophy of Software Design — identifies deep modules, collapses shallow abstractions, eliminates classitis, and finds high-leverage architectural seams | architecture, software-design, deep-modules, refactoring |
-| `code-review` | 1.4.1 | Polyglot code review skill that analyzes MRs/PRs or individual files across any language and framework, audits against overengineering and indirection, and generates anchored inline comments | code-review, pull-request, architecture, security |
-| `dba-agent` | 1.0.0 | DBA Agent specialized in database performance, integrity, and security | database, performance, sql |
-| `devops-agent` | 1.0.0 | Acts as a DevOps Engineer Agent focusing on automation, infrastructure as code, observability, and platform resilience | devops, sre, automation, cicd |
-| `enterprise-architect` | 1.0.0 | Enterprise Architect Agent responsible for preserving architectural integrity, scalability, and corporate governance | architecture, governance, adr, c4 |
-| `execute-in-sandbox` | 1.0.0 | Executes unit tests, build commands, or arbitrary scripts safely inside a Docker sandbox to self-correct code | testing, sandbox, security, docker |
-| `explore-codebase-ast` | 1.0.0 | Maps the file tree of a project analyzing the internal structure (AST) to identify inheritances, entities, interfaces, and controllers without blowing up the context window | architecture, analysis, ast, codebase-mapping |
-| `local-ai-orchestrator` | 1.0.0 | A unified TypeScript orchestrator that exposes hyper-optimized local AI tools with strict JSON Schemas and async execution wrappers compatible with Ollama, Claude, and Antigravity | orchestrator, typescript, ollama, mcp, local-ai |
-| `migration-reviewer` | 1.1.0 | Migration Reviewer Agent that analyzes migrations (Knex, Prisma, SQL, etc.), evaluates reversibility doors, and generates Slack-ready approval reports | migration, dba, approval, slack |
-| `pr-craftsman` | 1.0.0 | Supreme Pull Request engineering skill that analyzes changesets, calculates blast radius, classifies One-Way vs. Two-Way Doors, and renders Mermaid visual diagrams | pull-request, blast-radius, one-way-door, mermaid |
-| `product-manager` | 1.1.0 | Senior Product Manager Agent with silent codebase feasibility reconnaissance, 1-by-1 stakeholder interviews, RICE/WSJF/Kano prioritization, and conflict-free Multi-Agent Engineering Handoff Packs | product-management, strategy, prd, multi-agent-handoff |
-| `prompt-engineering` | 1.1.0 | Elite system for designing, auditing, and optimizing single-LLM and Multi-Agent Orchestration Prompt Packs via 1-by-1 decision-tree discovery and strict I/O contracts | prompts, optimization, multi-agent, llm |
-| `qa-engineer` | 1.1.0 | QA Engineer Agent specialized in defect prevention, anti-tautological test checks, and destructive testing | qa, testing, edge-cases, automation |
-| `quality-gate` | 1.2.0 | Unforgiving polyglot Quality Gate with project indexing, ruthless review, OWASP security audit, adversarial verification, and automated test infrastructure | quality-assurance, release-gate, security-audit, test-automation |
-| `query-homelab-state` | 1.0.0 | Query the health, CPU/RAM, and logs of containers in Docker or Kubernetes to debug infrastructure autonomously | devops, monitoring, docker, kubernetes, sre |
-| `read-file-chunked` | 1.0.0 | Reads large files in specific chunks with pagination, providing exact lines to prevent context window overflow | context-optimization, file-reading, pagination |
-| `repository-maintainer` | 1.0.0 | AI-powered repository governance, auditing, and quality enforcement | governance, validation |
-| `retrospective-agent` | 1.0.0 | Autonomous compound learning and institutional memory engine that audits AI coding sessions, PR review outcomes, and git history to update coding-standards.md and AGENTS.md while pruning obsolete rules | retrospective, compound-learning, governance, prompt-engineering |
-| `scope-architect` | 1.0.0 | Autonomous decision-tree client interviewer, zero-ambiguity scope locker, and multi-agent execution planner & orchestrator — interviews 1-by-1 with recommendations, compiles full step/agent/wave plans, and coordinates checkpointed delivery with zero external skill dependencies | scoping, discovery-interview, planning, multi-agent, requirements-engineering, orchestration |
-| `security-engineer` | 1.0.0 | Security Engineer Agent specialized in Security by Design and defense in depth | security, appsec, threat-modeling |
-| `skill-auditor` | 2.0.0 | Dual-mode (FAST + Master Edition) technical, security, and token-efficiency auditor for Agent Skills | audit, quality, security |
-| `skill-creator` | 3.1.0 | Guided skill scaffolding with adaptive discovery, deterministic scaffolder, validation, and pre-delivery audit gate | scaffolding, meta-skill |
-| `spec-driven-development` | 1.2.0 | Guides the team through an 8-stage SDD workflow with silent repo recon, 1-by-1 decision-tree discovery, Specs, Conflict-Free Multi-Agent Wave Plans, Tasks, Active Review, and retrospective loop | sdd, specification, discovery-interview, multi-agent, architecture |
-| `staff-engineer` | 1.0.0 | Staff Engineer Agent for cross-functional engineering diagnosis, redundancy elimination, and DORA analysis | staff-engineer, refactoring, dora |
-| `frontend-architect` | 1.1.0 | Supreme Front-End Architecture & Component Engineering Skill (Atomic, Compound, Headless, State, Monorepos, A11y/WCAG 2.2, TDD/Triple AAA, Mobile DS, Yuno SDK) | frontend, react, typescript, component-architecture, ux, accessibility, monorepo, performance, mobile-design-system, yuno-sdk |
-| `image-media-engine` | 1.1.0 | Supreme Image Processing, Color Engineering, AI Generation, Branding Identity Systems, Retouching, Print Preflight, Web Optimization, High-Precision Vectorization, Automated 300 DPI PDF Brandbook Export, Sub-Agent Orchestration, Persistent Project Memory, State Locking (`/frontend-architect` Synergy) | image-processing, color-engineering, branding-identity, brandbook, vectorization, pdf-exporter, state-locking, subagent-orchestration, persistent-memory |
-| `web-pentest-agent` | 1.0.0 | Autonomous web penetration testing skill — passive recon, OWASP Top 10, JWT/auth/API analysis, adversarial verification, CVSS v3.1 scoring, and professional HTML/PDF report generation. Guided onboarding for non-technical users. | pentesting, web-security, owasp, vulnerability-assessment, cvss, report-generation, security-audit |
+| `ai-onboarding` | 1.1.0 | Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design. | onboarding, initialization, multi-tool, ai-config, legacy, guardrails |
+| `apply-structural-patch` | 1.0.1 | Applies surgical code edits via unified Git patches instead of full file rewrites. Do NOT use when native file-edit tools already handle the change cleanly. | patch, git, token-optimization, surgical-edit |
+| `backend-architect` | 1.1.1 | Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ, and observability. Do NOT use for standalone SQL tuning or frontend architecture. | backend, nestjs, clean-architecture, domain-driven-design, typescript, tdd, integration-tests, testcontainers, prisma, typeorm, redis, bullmq, opentelemetry, pino, monorepo, compliance, security, cve-audit, supreme |
+| `brand-and-print-production` | 1.0.0 | Designs brand identity systems, Pantone/CMYK specs, dielines, and print preflight. Do NOT use for SVG vectorization, web AVIF/WebP, or AI photo retouching. | branding, brand-identity, print-preflight, cmyk, pantone |
+| `database-engineering` | 1.0.0 | Analyzes SQL queries, schema integrity, and database migrations for safety, locks, and rollback. Do NOT use for application code review or backend service design. | database, sql, migrations, performance, indexing, rollback |
+| `devops-agent` | 1.0.1 | Designs CI/CD pipelines, IaC, observability, and platform resilience workflows. Do NOT use for read-only container status checks or Docker test sandboxes. | devops, sre, automation, cicd, observability |
+| `engineering-review` | 1.0.0 | Reviews PRs, hunts bugs, audits AppSec, designs QA strategies, and runs release gates. Do NOT use for active web pentesting or writing PR summaries alone. | code-review, bug-hunting, security-audit, qa, quality-gate, adversarial-review |
+| `engineering-systems-review` | 1.0.0 | Evaluates system architecture, ADRs, cross-team patterns, and technical standards. Do NOT use for module refactoring, PR diffs, or database tuning. | architecture, enterprise, staff-engineer, governance, adr, standards |
+| `execute-in-sandbox` | 1.1.0 | Runs unit tests, builds, or scripts in an isolated read-only Docker sandbox with timeouts. Do NOT use for live container inspection or non-Docker hosts. | testing, sandbox, security, execution, docker |
+| `explore-codebase-ast` | 1.0.1 | Maps project AST hierarchies (classes, interfaces, controllers) without loading full files. Do NOT use when native workspace symbol/search tools suffice. | architecture, analysis, ast, codebase-mapping, context-optimization |
+| `feature-specification` | 1.0.0 | Clarifies ambiguous scope, authors specs and multi-agent plans, and extracts retrospective learnings. Do NOT use for product prioritization or PR code reviews. | scoping, specification, sdd, planning, multi-agent, retrospective |
+| `frontend-architect` | 1.1.1 | Architects accessible frontend components, state management, monorepos, and TDD suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design. | frontend, react, typescript, component-architecture, ux, accessibility, monorepo, performance, tailwindcss, tdd, mobile-design-system, yuno-sdk |
+| `image-processing-and-vectorization` | 1.0.0 | Processes raster images, vectorizes logos to SVG, and optimizes web media (AVIF/WebP). Do NOT use for brand identity, print preflight, or PDF brandbooks. | image-processing, vectorization, svg, color-engineering, web-optimization |
+| `local-ai-orchestrator` | 1.0.1 | Packages 5 local AI tools (AST, chunked read, Docker sandbox, patch, infra state) as TypeScript JSON Schemas. Do NOT use for general app architecture or cloud deploys. | orchestrator, typescript, ollama, mcp, local-ai |
+| `pr-craftsman` | 1.0.1 | Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors, and draft visual PR summaries. Do NOT use for full bug/security code reviews. | pull-request, blast-radius, one-way-door, mermaid, code-review, supreme |
+| `presentation-and-media-production` | 1.0.0 | Compiles 300 DPI PDF brandbooks, asset suites, slide templates, and AI photo retouching. Do NOT use for SVG vectorization, print preflight, or web AVIF/WebP. | brandbook-pdf, presentations, retouching, ai-compositing, media-deliverables |
+| `product-manager` | 1.1.1 | Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans. | product-management, discovery, prioritization, strategy, prd, backlog, multi-agent-handoff |
+| `prompt-engineering` | 1.1.1 | Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with strict I/O contracts. Do NOT use for app code reviews or feature specs. | prompt-engineering, optimization, multi-agent, orchestration, llm |
+| `query-homelab-state` | 1.0.1 | Queries read-only container health, CPU/RAM metrics, and truncated logs via Docker or kubectl. Do NOT use for CI/CD pipeline design or mutating infrastructure. | devops, monitoring, docker, kubernetes, sre |
+| `read-file-chunked` | 1.0.1 | Reads specific line ranges of large files via pagination to avoid context overflow. Do NOT use when native line-range file reading tools already work directly. | context-optimization, file-reading, pagination, efficiency |
+| `skill-creator` | 3.2.0 | Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code. | scaffolding, creation, automation, meta-skill, architecture |
+| `skill-registry-audit` | 1.0.0 | Audits Agent Skills and maintains the skills registry for quality, token efficiency, and governance. Do NOT use to create new skills or review app code. | audit, governance, quality, token-efficiency, maintenance |
+| `software-design-review` | 1.0.0 | Reviews and refactors software structure using Clean Architecture and Deep Modules principles. Do NOT use for PR bug sweeps, database tuning, or frontend styling. | architecture, clean-architecture, deep-modules, ddd, modularity, refactoring |
+| `web-pentest-agent` | 1.1.0 | Orchestrates authorized web penetration testing, OWASP analysis, CVSS scoring, and HTML/PDF reporting. Do NOT use for static PR reviews without a web target. | pentesting, web-security, owasp, vulnerability-assessment, reconnaissance, report-generation, cvss, security-audit |
+<!-- AUTO-GENERATED:SKILLS-TABLE:END -->
+
+### 🔄 Skill Consolidation & Split Migration Map
+
+| Previous Skill(s) | Replacement Skill |
+|---|---|
+| `skill-auditor`, `repository-maintainer` | `skill-registry-audit` |
+| `dba-agent`, `migration-reviewer` | `database-engineering` |
+| `clean-architecture`, `codebase-design` | `software-design-review` |
+| `enterprise-architect`, `staff-engineer` | `engineering-systems-review` |
+| `scope-architect`, `spec-driven-development`, `retrospective-agent` | `feature-specification` |
+| `code-review`, `bug-hunter`, `qa-engineer`, `security-engineer`, `quality-gate` | `engineering-review` |
+| `image-media-engine` | `image-processing-and-vectorization`, `brand-and-print-production`, `presentation-and-media-production` |
 
 > 💡 **This registry grows with contributions.** See [Creating Skills](#-creating-skills) to add yours.
 
@@ -215,14 +236,11 @@ However, high-order cognitive skills feature **dynamic delegation hooks**: when 
 
 | Core Skill | Role | Recommended Companion Skills | Status | What it Unlocks |
 |---|---|---|---|---|
-| **`backend-architect`** | Backend Engineering | `clean-architecture`<br>`codebase-design`<br>`dba-agent`<br>`migration-reviewer`<br>`qa-engineer`<br>`ai-onboarding`<br>`quality-gate` | **Optional** *(Highly Recommended)* | Clean Architecture layers, deep module leverage, database query tuning, migration lock safety, AI context bootstrapping, CVE auditing, and step-by-step test verification. |
-| **`code-review`** | Code Review & Audit | `codebase-design`<br>`clean-architecture`<br>`dba-agent`<br>`security-engineer`<br>`qa-engineer`<br>`pr-craftsman` | **Optional** *(Highly Recommended)* | Deep module analysis, anti-overengineering audit, SQL/migration checks, OWASP threat modeling, anti-tautological test checks, and visual Mermaid PR diagrams. |
-| **`quality-gate`** | Production Gatekeeper | `code-review`<br>`bug-hunter`<br>`security-engineer`<br>`qa-engineer`<br>`execute-in-sandbox` | **Optional** *(Highly Recommended)* | End-to-end ruthless release auditing, adversarial bug verification, automated docker test execution, and strict coverage gating. |
-| **`spec-driven-development`** | Autonomous Delivery | `pr-craftsman`<br>`retrospective-agent` | **Optional** *(Recommended)* | Automated high-signal PR generation from specs, post-session retrospective learning, and institutional rule pruning. |
-| **`scope-architect`** | Autonomous Scoping & Multi-Agent Planning | *100% Standalone* *(Zero Dependencies)* | **Self-Contained** | Native 1-by-1 decision-tree client interview, Zero-Ambiguity Scope Contract (`*-scope.md`), conflict-free Multi-Agent Wave Plan (`*-plan.md` + approval artifact), and checkpointed delivery. |
-| **`migration-reviewer`** | Migration Auditor | `dba-agent` | **Optional** *(Recommended)* | DBA-grade query analysis, lock risk mitigation, table-rewrite detection, and Slack-ready rollback plans. |
-| **`frontend-architect`** | Component Architect | `image-media-engine`<br>`ux-specialist` | **Optional** *(Recommended)* | Automated high-precision vectorization, 300 DPI brandbook generation, WCAG 2.2 accessibility, and design system token alignment. |
-| **`web-pentest-agent`** | Web Penetration Testing | `security-engineer`<br>`prompt-engineering`<br>`quality-gate` | **Optional** *(Recommended)* | Deep OWASP verification, adversarial exploit refutation, CVSS v3.1 scoring, and executive HTML/PDF report synthesis. |
+| **`backend-architect`** | Backend Engineering | `software-design-review`<br>`database-engineering`<br>`engineering-review`<br>`ai-onboarding` | **Optional** *(Highly Recommended)* | Clean Architecture layers, deep module leverage, database query tuning, migration lock safety, AI context bootstrapping, and step-by-step test verification. |
+| **`engineering-review`** | Review, Bug Sweep, QA & Release Gate | `software-design-review`<br>`database-engineering`<br>`pr-craftsman` | **Optional** *(Recommended)* | Deep module analysis, SQL/migration checks, adversarial bug refutation, OWASP security audit, and visual Mermaid PR diagrams. |
+| **`feature-specification`** | Scoping, SDD & Retrospectives | `pr-craftsman`<br>`product-manager` | **Optional** *(Recommended)* | Product prioritization handoff, structured `*.spec.md` / `*.plan.md` waves, visual PR authoring, and opt-in institutional rule pruning. |
+| **`frontend-architect`** | Component Architect | `image-processing-and-vectorization`<br>`brand-and-print-production`<br>`presentation-and-media-production`<br>`ux-specialist` | **Optional** *(Recommended)* | Automated SVG vectorization, web media optimization, print preflight, 300 DPI brandbook generation, WCAG 2.2 accessibility, and design system token alignment. |
+| **`web-pentest-agent`** | Web Penetration Testing | `engineering-review`<br>`prompt-engineering`<br>`feature-specification` | **Optional** *(Recommended)* | Adversarial verification, CVSS v3.1 scoring, scope specification, and executive HTML/PDF report synthesis. |
 
 ---
 
@@ -231,45 +249,26 @@ However, high-order cognitive skills feature **dynamic delegation hooks**: when 
 Install complete, pre-configured skill suites with a single command:
 
 #### 1. 🏗️ Enterprise Backend & Data Engineering Suite
-Installs the complete NestJS, Clean Architecture, and database architecture stack:
 ```bash
-# Antigravity (Global)
-npx github:fabioferreccio/antigravity-skills install backend-architect clean-architecture codebase-design dba-agent migration-reviewer --global
-
-# Claude Code (Global)
-npx github:fabioferreccio/antigravity-skills install backend-architect clean-architecture codebase-design dba-agent migration-reviewer --claude --global
+npx github:fabioferreccio/antigravity-skills install backend-architect software-design-review engineering-systems-review database-engineering --global
 ```
 
-#### 2. 🔍 Full Code Review & Architecture Suite
-Installs the complete review ecosystem with deep module auditing, security, database, and visual PR craft:
+#### 2. 🛡️ Engineering Review, AppSec & QA Suite
 ```bash
-# Antigravity (Global)
-npx github:fabioferreccio/antigravity-skills install code-review codebase-design clean-architecture dba-agent security-engineer qa-engineer pr-craftsman --global
-
-# Claude Code (Global)
-npx github:fabioferreccio/antigravity-skills install code-review codebase-design clean-architecture dba-agent security-engineer qa-engineer pr-craftsman --claude --global
+npx github:fabioferreccio/antigravity-skills install engineering-review web-pentest-agent pr-craftsman --global
 ```
 
-#### 3. 🛡️ Autonomous Quality & Production Gate
-Installs the full testing and defect-prevention stack:
+#### 3. 📋 Feature Specification & Product Discovery Suite
 ```bash
-npx github:fabioferreccio/antigravity-skills install quality-gate bug-hunter security-engineer qa-engineer execute-in-sandbox --global
+npx github:fabioferreccio/antigravity-skills install product-manager feature-specification prompt-engineering pr-craftsman --global
 ```
 
-#### 4. 📋 Spec-Driven Delivery & Team Memory
-Installs the autonomous client scoping, structured specification, PR craftsmanship, and compound learning loop:
+#### 4. 🎨 Frontend Architecture & Brand Media Suite
 ```bash
-npx github:fabioferreccio/antigravity-skills install scope-architect spec-driven-development pr-craftsman retrospective-agent --global
+npx github:fabioferreccio/antigravity-skills install frontend-architect image-processing-and-vectorization brand-and-print-production presentation-and-media-production --global
 ```
 
-#### 5. 🎨 Frontend Architecture & Design System Suite
-Installs the component engineering, brandbook generation, and UX accessibility engine:
-```bash
-npx github:fabioferreccio/antigravity-skills install frontend-architect image-media-engine ux-specialist --global
-```
-
-#### 6. ⚡ Local AI & Token Optimization Suite
-Installs token-saving tools for offline or local AI workflows (Ollama, Claude, Antigravity):
+#### 5. ⚡ Local AI & Token Optimization Suite
 ```bash
 npx github:fabioferreccio/antigravity-skills install local-ai-orchestrator apply-structural-patch explore-codebase-ast read-file-chunked execute-in-sandbox --global
 ```
@@ -285,7 +284,7 @@ Within an Antigravity or Claude Code session, simply say:
 
 > *"/skill-creator create a new skill called `my-skill` that validates Docker configurations."*
 
-The `skill-creator` meta-skill guides you from interactive discovery and architecture selection through validation (`npm run validate`) and catalog synchronization (`npm run catalog:sync`).
+The `skill-creator` meta-skill guides you from interactive discovery and architecture selection through validation (`pnpm run validate`) and catalog synchronization (`pnpm run catalog:sync`).
 
 ### Option 2: Copy from `.agents/templates/`
 
@@ -299,7 +298,7 @@ pnpm install
 mkdir -p skills/my-skill/examples skills/my-skill/tests
 cp .agents/templates/SKILL.template.md skills/my-skill/SKILL.md
 cp .agents/templates/README.template.md skills/my-skill/README.md
-npm run catalog:sync && npm run validate
+pnpm run catalog:sync && pnpm run validate
 ```
 
 ### Skill Structure
@@ -316,23 +315,25 @@ skills/<skill-name>/
 └── resources/        # Templates and static assets (OPTIONAL)
 ```
 
-### SKILL.md Frontmatter
+### SKILL.md Frontmatter (Portable Core + Registry `metadata`)
 
 ```yaml
 ---
 name: my-skill
 description: >
   Third-person, keyword-rich description for precise agent activation.
-version: 1.0.0
-author: Your Name <your@email.com>
-tags: [category, technology, use-case]
-triggers: ["when to activate", "another trigger"]
-scope: workspace
-tools: [filesystem, terminal]
-security:
-  network: false
-  filesystem: read
-  terminal: sandboxed
+compatibility: Optional runtime/tool requirement note
+metadata:
+  version: "1.0.0"
+  author: Your Name <your@email.com>
+  tags: [category, technology, use-case]
+  triggers: ["when to activate", "another trigger"]
+  scope: workspace
+  tools: [filesystem, terminal]
+  security:
+    network: false
+    filesystem: read
+    terminal: sandboxed
 ---
 ```
 
@@ -345,7 +346,7 @@ security:
 ### For Contributors
 
 1. Create a feature branch: `git checkout -b feat/skill-name`
-2. Develop and test: `npm run validate`
+2. Develop and test: `pnpm run validate && pnpm test`
 3. Update `CHANGELOG.md`
 4. Open a Pull Request using the template
 5. Pass all CI quality gates
@@ -355,17 +356,17 @@ security:
 ### For Maintainers
 
 ```bash
-# 1. Bump version in package.json
-npm version minor
+# 1. Bump version in package.json and sync catalog/manifests
+pnpm version minor
+pnpm run catalog:sync
 
 # 2. Push with tags
 git push origin main --tags
 
 # 3. CI automatically:
-#    - Validates everything
-#    - Publishes to npm
-#    - Creates GitHub Release
-#    - Syncs catalog
+#    - Validates everything and runs tests
+#    - Builds Antigravity & ChatGPT/Codex plugin ZIPs
+#    - Creates GitHub Release with catalog + bundle artifacts
 ```
 
 ---
@@ -375,8 +376,10 @@ git push origin main --tags
 ```
 antigravity-skills/
 ├── .antigravity-plugin/  # Native Antigravity Plugin manifest (ferreccio-engineering-suite)
+├── .claude-plugin/       # Native Claude Code Plugin manifest
+├── plugin.json           # Portable ChatGPT/Codex Agent Plugin manifest
 ├── assets/               # Square 1:1 plugin SVG logo
-├── skills/               # Canonical published skills registry (31 skills)
+├── skills/               # Canonical published skills registry (source of truth)
 ├── config/               # Thematic sub-plugin suite definitions (plugin-bundles.json)
 ├── .agents/              # Antigravity workspace orientation
 │   ├── skills.json       # Maps workspace discovery to ./skills (zero duplication)

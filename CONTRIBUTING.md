@@ -33,7 +33,7 @@ git clone https://github.com/<your-username>/antigravity-skills.git
 cd antigravity-skills
 
 # 2. Install dependencies
-npm install
+pnpm install --frozen-lockfile
 
 # 3. Create a new skill using the /skill-creator meta-skill (or copy .agents/templates/)
 mkdir -p skills/my-skill/examples skills/my-skill/tests
@@ -42,7 +42,7 @@ mkdir -p skills/my-skill/examples skills/my-skill/tests
 # Edit skills/my-skill/SKILL.md
 
 # 5. Validate before committing
-npm run validate
+pnpm run validate
 
 # 6. Commit using conventional commits
 git commit -m "feat(skills): add my-skill v1.0.0"
@@ -86,33 +86,34 @@ skills/<skill-name>/
 
 ## SKILL.md Specification
 
-Every `SKILL.md` must begin with valid YAML frontmatter:
+Every `SKILL.md` must begin with valid YAML frontmatter using the portable Agent Skills core fields and registry `metadata:`:
 
 ```yaml
 ---
 name: skill-name
 description: >
   Third-person description, keyword-rich, specific enough for precise
-  agent activation. Example: "Validates SQL schemas against ISO-27001
-  compliance standards and generates migration scripts."
-version: 1.0.0
-author: Your Name <your@email.com>
-tags:
-  - category-tag
-  - technology-tag
-  - use-case-tag
-triggers:
-  - "semantic trigger phrase 1"
-  - "semantic trigger phrase 2"
-scope: workspace | global
-tools:
-  - terminal
-  - filesystem
-  - browser
-security:
-  network: false
-  filesystem: read | write | read-write
-  terminal: sandboxed | unrestricted
+  agent activation (<= 1024 chars). Example: "Validates SQL schemas against
+  ISO-27001 compliance standards and generates migration scripts."
+compatibility: Optional runtime/tool requirement note
+metadata:
+  version: "1.0.0"
+  author: Your Name <your@email.com>
+  tags:
+    - category-tag
+    - technology-tag
+    - use-case-tag
+  triggers:
+    - "semantic trigger phrase 1"
+    - "semantic trigger phrase 2"
+  scope: workspace
+  tools:
+    - terminal
+    - filesystem
+  security:
+    network: false
+    filesystem: read
+    terminal: sandboxed
 ---
 ```
 
@@ -205,7 +206,7 @@ Use the skill name as scope: `feat(sql-architect): add index validation`
 
 2. **Develop and test locally**
    ```bash
-   npm run validate
+   pnpm run validate && pnpm test
    ```
 
 3. **Update CHANGELOG.md** with your changes
@@ -239,8 +240,8 @@ Your PR will be automatically validated against:
 
 - **Issues**: [Open an issue](https://github.com/fabioferreccio/antigravity-skills/issues)
 - **Discussions**: Use GitHub Discussions for questions and ideas
-- **Antigravity Agent**: Use the `repository-maintainer` skill within Antigravity to get AI-powered help
+- **Antigravity Agent**: Use the `skill-registry-audit` skill within Antigravity to get AI-powered help
 
 ---
 
-> **Note**: This repository is designed to be maintained by both humans and AI agents. The `repository-maintainer` skill can automatically review contributions and suggest improvements.
+> **Note**: This repository is designed to be maintained by both humans and AI agents. The `skill-registry-audit` skill can automatically review contributions and suggest improvements.

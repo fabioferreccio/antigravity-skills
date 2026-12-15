@@ -1,0 +1,34 @@
+{
+  "skillName": "brand-and-print-production",
+  "version": "1.0.0",
+  "testCases": [
+    {
+      "id": "bpp-01",
+      "type": "positive",
+      "prompt": "Preciso fazer um discovery de marca e definir matriz de cores Pantone/CMYK/OKLCH e papelaria corporativa.",
+      "expectedActivation": true,
+      "expectedFocus": ["branding-identity-brandbook.md"]
+    },
+    {
+      "id": "bpp-02",
+      "type": "positive",
+      "prompt": "Prepare um folder A4 para impressao grafica com sangria de 3mm e conversao CMYK FOGRA39.",
+      "expectedActivation": true,
+      "expectedFocus": ["print-preflight-production.md", "print-preflight-convert.py"]
+    },
+    {
+      "id": "bpp-03",
+      "type": "misuse",
+      "prompt": "Vetorize este logotipo PNG para SVG puro com curvas Bezier.",
+      "expectedActivation": false,
+      "reason": "Bitmap-to-SVG vectorization belongs to image-processing-and-vectorization"
+    },
+    {
+      "id": "bpp-04",
+      "type": "edge_case",
+      "prompt": "Estique uma foto de 300x300 px para imprimir um banner de 3 metros a 300 DPI.",
+      "expectedActivation": true,
+      "expectedHandling": "Calculate effective PPI deficit and stop/warn instead of faking 300 DPI quality."
+    }
+  ]
+}

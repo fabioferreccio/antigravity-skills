@@ -7,7 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-15
+
+### Breaking / Consolidation (Wave 4B)
+- **Consolidated 16 Overlapping Skills into 6 Modular Suites (24 skills total)**:
+  - `skill-registry-audit` (v1.0.0) ← `skill-auditor` + `repository-maintainer` (includes `scripts/inspect-skill.mjs` with multiline scalar support, FAST/DEEP audit modes, and registry governance checklist).
+  - `database-engineering` (v1.0.0) ← `dba-agent` + `migration-reviewer` (query/schema performance + zero-downtime migration safety & rollback advisory).
+  - `software-design-review` (v1.0.0) ← `clean-architecture` + `codebase-design` (dependency direction + Deep Modules refactoring).
+  - `engineering-systems-review` (v1.0.0) ← `enterprise-architect` + `staff-engineer` (ADRs/systemic risks + cross-team standards, strictly forbidding fabricated DORA metrics).
+  - `feature-specification` (v1.0.0) ← `scope-architect` + `spec-driven-development` + `retrospective-agent` (silent recon, proportional discovery, `*.spec.md`/`*.plan.md`, opt-in retrospective).
+  - `engineering-review` (v1.0.0) ← `code-review` + `bug-hunter` + `qa-engineer` + `security-engineer` + `quality-gate` (proportional modes: `diff-review`, `bug-sweep`, `qa-strategy`, `security-audit`, opt-in `release-gate`).
+- **Opt-In `package.json` & `postinstall` CLI Behavior**: `antigravity install` no longer mutates `package.json` or injects `postinstall` by default (`--save` and `--setup-postinstall` are now explicit opt-in flags).
+
+### Added
+- **Zero-Maintenance Multi-Client Sync (`pnpm run catalog:sync`)**: Automatically synchronizes `.agents/catalog.json`, `.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, root `plugin.json` (ChatGPT/Codex), and `README.md` (`BUNDLES-TABLE` and `SKILLS-TABLE` marker blocks).
+- **Codex CLI Support (`--codex`)**: Added `codex` client target to `cli/commands/install.js` (`.agents/skills/<name>` workspace and `~/.agents/skills/<name>` global), target-path deduplication across `--all-clients`, and expanded `cli/commands/doctor.js` diagnostics.
+- **Git-Tag Historical Version Resolution**: `antigravity install <skill>@<version>` now resolves and extracts historical skill snapshots from repository git tags (`resolveSkillFromGitTag`) instead of silently substituting the current version.
+- **Shared Frontmatter Parser & Strict Repository Guards**: Added `scripts/lib/frontmatter.js` and hardened `scripts/validate.js` to enforce portable top-level frontmatter (`metadata:`), `<= 200` SKILL.md lines, `<= 200` char descriptions with explicit negative boundaries, zero unreferenced auxiliary files, zero hardcoded `.agents/skills/` paths, `pnpm`-only lockfile hygiene, full Claude/Antigravity/Codex manifest parity, and single-step SemVer bump enforcement.
+- **Split `image-media-engine` into Three Cohesive Skills**:
+  - `image-processing-and-vectorization` (v1.0.0), `brand-and-print-production` (v1.0.0), and `presentation-and-media-production` (v1.0.0).
+
 ### Changed
+- **`ai-onboarding` (v1.1.0)**: Upgraded with Forensic Legacy Reconnaissance (vertical-slice sampling, git archaeology, CI/command verification, legacy landmines) and Enforceable AI Guardrails (`references/enforceable-guards-and-rules.md`, `AGENTS.template.md` Mandatory Execution Contract, Trigger→Must→Never→Verify + `WRONG vs RIGHT` rule templates), reduced `SKILL.md` to 70 lines with zero unreferenced files.
+- **24/24 Skill Audit & Normalized SemVer**:
+  - Modularized `web-pentest-agent` (v1.1.0, `references/pentest-phases.md`), upgraded `execute-in-sandbox` (v1.1.0) and `skill-creator` (v3.2.0, portable `metadata:` template & `scaffold-skill.mjs`), and polished all remaining retained skills so **24/24 skills** pass `inspect-skill.mjs` (`<= 200` lines, `<= 200` char descriptions, explicit negative boundaries, `0` unreferenced files) with clean single-step SemVer increments relative to `origin/main`.
+- **Package Manager & GitHub Releases Standardization**: Standardized on `pnpm` (`packageManager`, removed root and `skills/local-ai-orchestrator/` `package-lock.json` files), aligned `.github/workflows/*`, `.agents/*`, `CLAUDE.md`, `CONTRIBUTING.md`, `README.md`, and `.github/PULL_REQUEST_TEMPLATE.md` to `pnpm`, configured GitHub Releases-only distribution (including ChatGPT/Codex ZIP), and enforced `CHANGELOG.md` updates whenever `skills/` changes.
+- **Predictable Clean Updates & Manifest Sync**: Filtered `node_modules`/`.git` during skill copies, upgraded `cli/commands/update.js` with temp-staged validation, clean replacement (removing stale files), and backup rollback, and removed stale hardcoded `"31"` skill counts everywhere.
+
+### Changed (Previous)
 - **`skill-creator` (bumped to v3.1.0)**: Added a Pre-Delivery Audit Gate to Phase 5 — always runs `skill-auditor`'s deterministic `inspect-skill.mjs` (line/byte limits, description length, negative boundary, unreferenced files) and, for Level 3+ skills, delegates a FAST `skill-auditor` audit to an isolated subagent (avoids author bias), fixing P0/P1 findings within the existing retry caps.
 
 ### Added

@@ -10,6 +10,7 @@
  *   npx antigravity install <skill-name>
  *   npx antigravity install <skill-name> --global
  *   npx antigravity install <skill-name> --claude
+ *   npx antigravity install <skill-name> --codex
  *   npx antigravity install <skill-name> --claude --global
  *   npx antigravity install <skill-name> --all-clients
  *   npx antigravity search <query>
@@ -42,8 +43,10 @@ program
   .option('-g, --global', 'Install to global skills directory')
   .option('-f, --force', 'Overwrite existing skill if present')
   .option('-c, --claude', 'Install for Claude Code (.claude/skills/)')
-  .option('-a, --all-clients', 'Install for all supported clients (Antigravity + Claude)')
-  .option('--no-save', 'Do not save installed skills to package.json')
+  .option('--codex', 'Install for Codex (.agents/skills/ workspace or ~/.agents/skills/ global)')
+  .option('-a, --all-clients', 'Install for all supported clients (Antigravity + Claude Code + Codex)')
+  .option('--save', 'Save installed skills to local package.json (opt-in)')
+  .option('--setup-postinstall', 'Configure package.json postinstall hook (opt-in; implies --save)')
   .action(async (skillNames, options) => {
     const { install } = await import('./commands/install.js');
     await install(skillNames, options);

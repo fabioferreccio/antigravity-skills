@@ -5,6 +5,8 @@ on:
     paths:
       - 'skills/**'
       - '.antigravity-plugin/**'
+      - '.claude-plugin/**'
+      - 'plugin.json'
       - 'config/**'
       - 'scripts/**'
   push:
@@ -12,6 +14,8 @@ on:
     paths:
       - 'skills/**'
       - '.antigravity-plugin/**'
+      - '.claude-plugin/**'
+      - 'plugin.json'
       - 'config/**'
 
 permissions:
@@ -27,25 +31,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
 
       - name: Validate directory structure
-        run: npm run validate:structure
+        run: pnpm run validate:structure
 
       - name: Validate frontmatter
-        run: npm run validate:frontmatter
+        run: pnpm run validate:frontmatter
 
       - name: Validate catalog consistency
-        run: npm run validate:catalog
+        run: pnpm run validate:catalog
 
       - name: Validate Antigravity plugin & sub-bundles
-        run: npm run validate:plugin
+        run: pnpm run validate:plugin
 
   detect-changes:
     name: Detect Changed Skills
@@ -81,13 +89,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
 
       - name: Check version bumps for changed skills
         run: |
@@ -100,13 +112,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '24'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
 
       - name: Check for duplicate skill names
         run: node scripts/validate.js --duplicates

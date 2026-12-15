@@ -1,24 +1,26 @@
 ---
 name: skill-template
 description: >
-  Base template for creating new Antigravity Skills. Replace all
-  placeholder content with your skill's specific information.
-version: 1.0.0
-author: Your Name <your@email.com>
-tags:
-  - tag-1
-  - tag-2
-  - tag-3
-triggers:
-  - "describe when this skill should activate"
-  - "another trigger phrase"
-scope: workspace
-tools:
-  - filesystem
-security:
-  network: false
-  filesystem: read
-  terminal: sandboxed
+  Performs base template workflows for new Antigravity Skills.
+  Do NOT use for unrelated tasks outside this skill's scope.
+compatibility: Requires workspace read access.
+metadata:
+  version: "1.0.0"
+  author: Your Name <your@email.com>
+  tags:
+    - tag-1
+    - tag-2
+    - tag-3
+  triggers:
+    - "describe when this skill should activate"
+    - "another trigger phrase"
+  scope: workspace
+  tools:
+    - filesystem
+  security:
+    network: false
+    filesystem: read
+    terminal: sandboxed
 ---
 
 # Goal

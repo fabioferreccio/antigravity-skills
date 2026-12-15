@@ -1,76 +1,76 @@
 ---
 name: frontend-architect
 description: >
-  Supreme Front-End Architecture & Component Engineering Skill. Expert cognitive system
-  for component design (Atomic, Compound, Headless), state management, monorepos,
-  performance optimization, tooling, testing (TDD/Triple AAA), and UX/Accessibility (WCAG 2.2).
-version: 1.1.0
-author: Fábio Ferreccio <fabio@example.com>
-tags:
-  - frontend
-  - react
-  - typescript
-  - component-architecture
-  - ux
-  - accessibility
-  - monorepo
-  - performance
-  - tailwindcss
-  - tdd
-  - mobile-design-system
-  - yuno-sdk
-triggers:
-  - "frontend architecture"
-  - "arquitetura de front-end"
-  - "component architecture"
-  - "design system architecture"
-  - "compound components"
-  - "atomic design"
-  - "headless ui"
-  - "state management strategy"
-  - "otimizar renderizacao react"
-  - "auditar acessibilidade e ux"
-  - "auditar componente"
-  - "turborepo setup"
-  - "vitest tdd setup"
-  - "pwa offline setup"
-  - "whitelabel design tokens"
-  - "auditar lgpd gdpr front"
-  - "cybersecurity xss csp"
-  - "rate limit client backoff"
-  - "shadow dom web components"
-  - "next app router rsc vs vite"
-  - "multi adquirentes whitelabel"
-  - "isolamento fraude antifraude"
-  - "websockets sse long polling"
-  - "responsividade mobile wearable tablet desktop"
-  - "container queries clamp dvh"
-  - "safe area inset notch"
-  - "refatorar componente"
-  - "plano de migracao"
-  - "auditar dependencias cve"
-  - "classificar debito tecnico bug"
-  - "ensinar padrao de projeto"
-  - "criar backlog tasks"
-  - "boas praticas html css js ts"
-  - "paleta de cores oklch hsl hue"
-  - "formatar moeda intl"
-  - "tabelas tanstack table virtuoso"
-  - "i18n recursos traducao"
-  - "sdkgen rpc contratos"
-  - "sdkgen api client"
-  - "mobile design system"
-  - "base ui mds"
-  - "yuno sdk pagamento"
-  - "yuno hosted fields pci"
-scope: workspace
-tools:
-  - filesystem
-  - terminal
-security:
-  network: false
-  filesystem: read-write
-  terminal: sandboxed
+  Architects accessible frontend components, state management, monorepos, and TDD
+  suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.
+metadata:
+  version: 1.1.1
+  author: Fábio Ferreccio <fabio@example.com>
+  tags:
+    - frontend
+    - react
+    - typescript
+    - component-architecture
+    - ux
+    - accessibility
+    - monorepo
+    - performance
+    - tailwindcss
+    - tdd
+    - mobile-design-system
+    - yuno-sdk
+  triggers:
+    - frontend architecture
+    - arquitetura de front-end
+    - component architecture
+    - design system architecture
+    - compound components
+    - atomic design
+    - headless ui
+    - state management strategy
+    - otimizar renderizacao react
+    - auditar acessibilidade e ux
+    - auditar componente
+    - turborepo setup
+    - vitest tdd setup
+    - pwa offline setup
+    - whitelabel design tokens
+    - auditar lgpd gdpr front
+    - cybersecurity xss csp
+    - rate limit client backoff
+    - shadow dom web components
+    - next app router rsc vs vite
+    - multi adquirentes whitelabel
+    - isolamento fraude antifraude
+    - websockets sse long polling
+    - responsividade mobile wearable tablet desktop
+    - container queries clamp dvh
+    - safe area inset notch
+    - refatorar componente
+    - plano de migracao
+    - auditar dependencias cve
+    - classificar debito tecnico bug
+    - ensinar padrao de projeto
+    - criar backlog tasks
+    - boas praticas html css js ts
+    - paleta de cores oklch hsl hue
+    - formatar moeda intl
+    - tabelas tanstack table virtuoso
+    - i18n recursos traducao
+    - sdkgen rpc contratos
+    - sdkgen api client
+    - mobile design system
+    - base ui mds
+    - yuno sdk pagamento
+    - yuno hosted fields pci
+  scope: workspace
+  tools:
+    - filesystem
+    - terminal
+  security:
+    network: false
+    filesystem: read-write
+    terminal: sandboxed
 ---
 
 # Goal
@@ -125,26 +125,26 @@ Execute the following internal cognitive simulation when processing front-end ar
 
 # Modular Knowledge Routing
 
-To optimize context efficiency, use `view_file` to load relevant references from `.agents/skills/frontend-architect/references/` based on the user's specific context:
+To optimize context efficiency, read relevant references from `references/` (relative to this skill directory) based on the user's specific context:
 
 | Domain / Need | Reference File |
 | :--- | :--- |
-| **UX, WCAG 2.2, Nielsen Heuristics, Microcopy** | `.agents/skills/frontend-architect/references/ux-accessibility.md` |
-| **Atomic Design, Compound Components, Headless UI** | `.agents/skills/frontend-architect/references/component-patterns.md` |
-| **State Management (Local, Global, TanStack Query)** | `.agents/skills/frontend-architect/references/state-management.md` |
-| **Performance, VDOM, Web Vitals, SSR/SSG/ISR** | `.agents/skills/frontend-architect/references/performance-rendering.md` |
-| **Monorepo, Turborepo, Vite, Strict TS, ESLint/Prettier** | `.agents/skills/frontend-architect/references/monorepo-tooling.md` |
-| **TDD, Vitest, React Testing Library, Triple AAA** | `.agents/skills/frontend-architect/references/testing-tdd.md` |
-| **Design Systems, Tokens, TailwindCSS, CVA** | `.agents/skills/frontend-architect/references/design-systems.md` |
-| **Micro-Frontends, Module Federation, Shared Packages** | `.agents/skills/frontend-architect/references/micro-frontends.md` |
-| **Security (XSS/CSP), LGPD/GDPR, PWA, Rate-Limit, White-Label** | `.agents/skills/frontend-architect/references/security-compliance-pwa.md` |
-| **Next/Vite (SSR/CSR), Multi-Acquirer, Fraud Isolation, WebSockets/SSE, Storage** | `.agents/skills/frontend-architect/references/enterprise-payments-rendering.md` |
-| **Responsiveness (Wearables, Mobile, Foldables, Tablet, Desktop, 4K/TV), Container Queries** | `.agents/skills/frontend-architect/references/responsive-design-devices.md` |
-| **Refactoring Mentorship, Migration Playbooks, Dependency CVEs, Task Breakdown** | `.agents/skills/frontend-architect/references/refactoring-planning-security.md` |
-| **HTML/JS/TS Standards, OKLCH/HSL Math Color Systems, i18n Currency, Virtual Tables** | `.agents/skills/frontend-architect/references/core-standards-color-i18n-tables.md` |
-| **sdkgen RPC Contracts, Code Generation, Error Normalization & Adapter Isolation** | `.agents/skills/frontend-architect/references/sdkgen-rpc-contracts.md` |
-| **Mobile Design System (MDS), Base UI Primitives, OKLCH Tokens, Superior Components** | `.agents/skills/frontend-architect/references/mobile-design-system.md` |
-| **Yuno SDK Integration (Seamless, Lite, Headless, PCI SAQ A Hosted Fields vs Direct)** | `.agents/skills/frontend-architect/references/yuno-sdk-integration.md` |
+| **UX, WCAG 2.2, Nielsen Heuristics, Microcopy** | `references/ux-accessibility.md` |
+| **Atomic Design, Compound Components, Headless UI** | `references/component-patterns.md` |
+| **State Management (Local, Global, TanStack Query)** | `references/state-management.md` |
+| **Performance, VDOM, Web Vitals, SSR/SSG/ISR** | `references/performance-rendering.md` |
+| **Monorepo, Turborepo, Vite, Strict TS, ESLint/Prettier** | `references/monorepo-tooling.md` |
+| **TDD, Vitest, React Testing Library, Triple AAA** | `references/testing-tdd.md` |
+| **Design Systems, Tokens, TailwindCSS, CVA** | `references/design-systems.md` |
+| **Micro-Frontends, Module Federation, Shared Packages** | `references/micro-frontends.md` |
+| **Security (XSS/CSP), LGPD/GDPR, PWA, Rate-Limit, White-Label** | `references/security-compliance-pwa.md` |
+| **Next/Vite (SSR/CSR), Multi-Acquirer, Fraud Isolation, WebSockets/SSE, Storage** | `references/enterprise-payments-rendering.md` |
+| **Responsiveness (Wearables, Mobile, Foldables, Tablet, Desktop, 4K/TV), Container Queries** | `references/responsive-design-devices.md` |
+| **Refactoring Mentorship, Migration Playbooks, Dependency CVEs, Task Breakdown** | `references/refactoring-planning-security.md` |
+| **HTML/JS/TS Standards, OKLCH/HSL Math Color Systems, i18n Currency, Virtual Tables** | `references/core-standards-color-i18n-tables.md` |
+| **sdkgen RPC Contracts, Code Generation, Error Normalization & Adapter Isolation** | `references/sdkgen-rpc-contracts.md` |
+| **Mobile Design System (MDS), Base UI Primitives, OKLCH Tokens, Superior Components** | `references/mobile-design-system.md` |
+| **Yuno SDK Integration (Seamless, Lite, Headless, PCI SAQ A Hosted Fields vs Direct)** | `references/yuno-sdk-integration.md` |
 
 ---
 

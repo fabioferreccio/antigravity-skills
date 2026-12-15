@@ -1,19 +1,24 @@
 #!/usr/bin/env node
 
 /**
- * Catalog Sync Script
+ * Catalog & Multi-Client Sync Script
  *
- * Scans all skill directories in .agents/skills/ and regenerates
- * .agents/catalog.json with current metadata from each SKILL.md.
+ * Scans all skill directories in `skills/` and regenerates `.agents/catalog.json`.
+ * When running on the main repository, automatically synchronizes:
+ *   - `.antigravity-plugin/plugin.json`
+ *   - `.claude-plugin/plugin.json`
+ *   - `.claude-plugin/marketplace.json`
+ *   - `plugin.json` (ChatGPT / Codex portable manifest)
+ *   - `README.md` auto-generated Bundles & Available Skills tables
  *
  * Usage:
  *   node scripts/sync-catalog.js
  */
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'fs';
-import { join, resolve } from 'path';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
+import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+import { parseFrontmatter, extractSkillMetadata } from './lib/frontmatter.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -21,88 +26,71 @@ const ROOT = resolve(__dirname, '..');
 const SKILLS_DIR = process.env.ANTIGRAVITY_SKILLS_ROOT || join(ROOT, 'skills');
 const CATALOG_PATH = process.env.ANTIGRAVITY_CATALOG_PATH || join(ROOT, '.agents', 'catalog.json');
 const PKG_PATH = join(ROOT, 'package.json');
+const BUNDLES_CONFIG_PATH = join(ROOT, 'config', 'plugin-bundles.json');
 const PLUGIN_MANIFEST_PATH = join(ROOT, '.antigravity-plugin', 'plugin.json');
 const CLAUDE_PLUGIN_MANIFEST_PATH = join(ROOT, '.claude-plugin', 'plugin.json');
+const CLAUDE_MARKETPLACE_PATH = join(ROOT, '.claude-plugin', 'marketplace.json');
+const CHATGPT_PLUGIN_MANIFEST_PATH = join(ROOT, 'plugin.json');
+const README_PATH = join(ROOT, 'README.md');
 
-/**
- * Parse YAML frontmatter from SKILL.md content.
- */
-function parseFrontmatter(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return null;
+const CLEAN_CLAUDE_KEYWORDS = [
+  'antigravity',
+  'claude-code',
+  'codex',
+  'skills',
+  'software-engineering',
+  'architecture',
+  'security',
+  'quality',
+  'multi-agent',
+];
 
-  const yaml = match[1].replace(/\r/g, '');
-  const result = {};
-  let currentKey = null;
-  let isMultilineString = false;
-
-  for (const line of yaml.split('\n')) {
-    const kvMatch = line.match(/^(\w[\w-]*):\s*(.*)$/);
-    if (kvMatch) {
-      currentKey = kvMatch[1];
-      const value = kvMatch[2].trim();
-      isMultilineString = value === '>' || value === '|';
-
-      if (isMultilineString) {
-        result[currentKey] = '';
-      } else if (value === 'true') {
-        result[currentKey] = true;
-      } else if (value === 'false') {
-        result[currentKey] = false;
-      } else if (value === '') {
-        result[currentKey] = '';
-      } else {
-        result[currentKey] = value;
-      }
-    } else if (line.match(/^\s+-\s+/) && currentKey) {
-      const item = line.replace(/^\s+-\s+/, '').replace(/^["']|["']$/g, '');
-      if (!Array.isArray(result[currentKey])) {
-        result[currentKey] = [];
-      }
-      result[currentKey].push(item);
-    } else if (line.match(/^\s+\w/) && currentKey && isMultilineString) {
-      result[currentKey] = (result[currentKey] + ' ' + line.trim()).trim();
-    } else if (line.match(/^\s+\w/) && currentKey && typeof result[currentKey] === 'object' && !Array.isArray(result[currentKey])) {
-      // Nested YAML object
-      const nestedMatch = line.match(/^\s+(\w[\w-]*):\s*(.*)$/);
-      if (nestedMatch) {
-        if (typeof result[currentKey] !== 'object' || Array.isArray(result[currentKey])) {
-          result[currentKey] = {};
-        }
-        let val = nestedMatch[2].trim();
-        if (val === 'true') val = true;
-        else if (val === 'false') val = false;
-        result[currentKey][nestedMatch[1]] = val;
-      }
-    }
+function writeJsonIfChanged(filePath, nextObj, label) {
+  const nextRaw = JSON.stringify(nextObj, null, 2) + '\n';
+  const prevRaw = existsSync(filePath) ? readFileSync(filePath, 'utf8') : null;
+  if (prevRaw !== nextRaw) {
+    writeFileSync(filePath, nextRaw);
+    console.log(`  🧩 Synced ${label}`);
   }
-
-  return result;
 }
 
-/**
- * Parse security section from frontmatter.
- */
-function parseSecurity(content) {
-  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!match) return {};
-
-  const yaml = match[1].replace(/\r/g, '');
-  const securityMatch = yaml.match(/security:\n((?:\s+\w.*\n)*)/);
-  if (!securityMatch) return {};
-
-  const security = {};
-  const lines = securityMatch[1].split('\n').filter(Boolean);
-  for (const line of lines) {
-    const kvMatch = line.match(/^\s+(\w+):\s*(.+)$/);
-    if (kvMatch) {
-      let val = kvMatch[2].trim();
-      if (val === 'true') val = true;
-      else if (val === 'false') val = false;
-      security[kvMatch[1]] = val;
-    }
+function replaceMarkerBlock(content, markerName, renderedBlock) {
+  const startMarker = `<!-- AUTO-GENERATED:${markerName}:START -->`;
+  const endMarker = `<!-- AUTO-GENERATED:${markerName}:END -->`;
+  const startIdx = content.indexOf(startMarker);
+  const endIdx = content.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+    return content;
   }
-  return security;
+  const before = content.slice(0, startIdx + startMarker.length);
+  const after = content.slice(endIdx);
+  return `${before}\n${renderedBlock}\n${after}`;
+}
+
+function renderBundlesTable(bundlesCfg, totalSkills) {
+  const lines = [
+    '| Antigravity Plugin Bundle | Type | Skills | Focus |',
+    '|---|---|---|---|',
+    `| **\`${bundlesCfg.master.name}\`** | Master Plugin | **All ${totalSkills} catalog skills** | ${bundlesCfg.master.description} |`,
+  ];
+  for (const b of bundlesCfg.bundles) {
+    const skillList = b.skills.map((s) => `\`${s}\``).join(', ');
+    lines.push(`| **\`${b.name}\`** | Thematic Suite | **${b.skills.length}** | ${skillList} |`);
+  }
+  return lines.join('\n');
+}
+
+function renderSkillsTable(sortedSkills) {
+  const lines = [
+    '| Skill | Version | Description | Tags |',
+    '|---|---|---|---|',
+  ];
+  for (const s of sortedSkills) {
+    const desc = (s.description || '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+    const tags = (s.tags || []).join(', ');
+    lines.push(`| \`${s.name}\` | ${s.version} | ${desc} | ${tags} |`);
+  }
+  return lines.join('\n');
 }
 
 // ─── Main ───────────────────────────────────────────────────────
@@ -137,50 +125,102 @@ for (const dir of skillDirs) {
     continue;
   }
 
-  const security = parseSecurity(content);
+  const meta = extractSkillMetadata(fm);
 
   skills.push({
-    name: fm.name || dir,
-    version: fm.version || '0.0.0',
-    description: (fm.description || '').trim(),
-    author: fm.author || 'Unknown',
-    tags: Array.isArray(fm.tags) ? fm.tags : [],
-    scope: fm.scope || 'workspace',
+    name: meta.name || dir,
+    version: meta.version || '0.0.0',
+    description: meta.description || '',
+    author: meta.author || 'Unknown',
+    tags: meta.tags,
+    scope: meta.scope || 'workspace',
     path: `skills/${dir}`,
-    security: Object.keys(security).length > 0 ? security : undefined,
+    security: meta.security,
   });
 
-  console.log(`  ✅ Indexed: ${fm.name || dir} v${fm.version || '?'}`);
+  console.log(`  ✅ Indexed: ${meta.name || dir} v${meta.version || '?'}`);
 }
 
-// Read package version
 let packageVersion = '1.0.0';
 if (existsSync(PKG_PATH)) {
   const pkg = JSON.parse(readFileSync(PKG_PATH, 'utf8'));
   packageVersion = pkg.version;
 }
 
-// Sync root Antigravity & Claude plugin.json versions when running on main repository
+const sortedSkills = skills.sort((a, b) => a.name.localeCompare(b.name));
+
+// Sync all multi-client manifests and README tables when running on main repository
 if (!process.env.ANTIGRAVITY_SKILLS_ROOT) {
-  for (const [label, manifestPath] of [
-    ['.antigravity-plugin/plugin.json', PLUGIN_MANIFEST_PATH],
-    ['.claude-plugin/plugin.json', CLAUDE_PLUGIN_MANIFEST_PATH],
-  ]) {
-    if (!existsSync(manifestPath)) continue;
+  const bundlesCfg = existsSync(BUNDLES_CONFIG_PATH)
+    ? JSON.parse(readFileSync(BUNDLES_CONFIG_PATH, 'utf8'))
+    : null;
+  const masterDesc =
+    bundlesCfg?.master?.description ||
+    'Production-grade software engineering, autonomous scoping, modular design review, security, and QA skills.';
+
+  if (existsSync(PLUGIN_MANIFEST_PATH)) {
     try {
-      const pluginManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-      if (pluginManifest.version !== packageVersion) {
-        pluginManifest.version = packageVersion;
-        writeFileSync(manifestPath, JSON.stringify(pluginManifest, null, 2) + '\n');
-        console.log(`  🧩 Synced ${label} version to v${packageVersion}`);
+      const m = JSON.parse(readFileSync(PLUGIN_MANIFEST_PATH, 'utf8'));
+      m.version = packageVersion;
+      if (bundlesCfg?.master?.description) {
+        m.description = bundlesCfg.master.description;
       }
+      writeJsonIfChanged(PLUGIN_MANIFEST_PATH, m, `.antigravity-plugin/plugin.json (v${packageVersion})`);
     } catch {
-      // Ignore parse errors here; validate.js --plugin reports them
+      // Reported by validate.js --plugin
+    }
+  }
+
+  if (existsSync(CLAUDE_PLUGIN_MANIFEST_PATH)) {
+    try {
+      const m = JSON.parse(readFileSync(CLAUDE_PLUGIN_MANIFEST_PATH, 'utf8'));
+      m.version = packageVersion;
+      m.description = masterDesc;
+      m.keywords = CLEAN_CLAUDE_KEYWORDS;
+      writeJsonIfChanged(CLAUDE_PLUGIN_MANIFEST_PATH, m, `.claude-plugin/plugin.json (v${packageVersion})`);
+    } catch {
+      // Reported by validate.js --plugin
+    }
+  }
+
+  if (existsSync(CLAUDE_MARKETPLACE_PATH)) {
+    try {
+      const m = JSON.parse(readFileSync(CLAUDE_MARKETPLACE_PATH, 'utf8'));
+      m.description = masterDesc;
+      m.metadata = m.metadata || {};
+      m.metadata.version = packageVersion;
+      m.metadata.description = `Ferreccio Engineering Suite — dual Antigravity & Claude Code plugin bundling ${sortedSkills.length} production-grade skills.`;
+      if (Array.isArray(m.plugins) && m.plugins[0]) {
+        m.plugins[0].version = packageVersion;
+        m.plugins[0].description = masterDesc;
+      }
+      writeJsonIfChanged(CLAUDE_MARKETPLACE_PATH, m, `.claude-plugin/marketplace.json (v${packageVersion})`);
+    } catch {
+      // Reported by validate.js --plugin
+    }
+  }
+
+  if (existsSync(CHATGPT_PLUGIN_MANIFEST_PATH)) {
+    try {
+      const m = JSON.parse(readFileSync(CHATGPT_PLUGIN_MANIFEST_PATH, 'utf8'));
+      m.version = packageVersion;
+      writeJsonIfChanged(CHATGPT_PLUGIN_MANIFEST_PATH, m, `plugin.json (v${packageVersion})`);
+    } catch {
+      // Reported by validate.js --plugin
+    }
+  }
+
+  if (existsSync(README_PATH) && bundlesCfg) {
+    const prevReadme = readFileSync(README_PATH, 'utf8');
+    const normalized = prevReadme.replace(/\r\n/g, '\n');
+    let nextReadme = replaceMarkerBlock(normalized, 'BUNDLES-TABLE', renderBundlesTable(bundlesCfg, sortedSkills.length));
+    nextReadme = replaceMarkerBlock(nextReadme, 'SKILLS-TABLE', renderSkillsTable(sortedSkills));
+    if (nextReadme !== normalized) {
+      writeFileSync(README_PATH, nextReadme);
+      console.log(`  📖 Synced README.md tables (${sortedSkills.length} skills, ${bundlesCfg.bundles.length} suites)`);
     }
   }
 }
-
-const sortedSkills = skills.sort((a, b) => a.name.localeCompare(b.name));
 
 let generatedTimestamp = new Date().toISOString();
 let isUnchanged = false;
