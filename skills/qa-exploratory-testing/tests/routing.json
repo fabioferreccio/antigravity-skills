@@ -1,0 +1,42 @@
+{
+  "skill": "qa-exploratory-testing",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "happy-heuristics",
+      "prompt": "Apply exploratory testing heuristics to our new checkout refund flow",
+      "expected_trigger": true,
+      "expected_mode": "heuristics"
+    },
+    {
+      "id": "happy-risk-matrix",
+      "prompt": "Prioritize what to test first using an Impact x Likelihood risk matrix and decision tables",
+      "expected_trigger": true,
+      "expected_mode": "risk-strategy"
+    },
+    {
+      "id": "happy-e2e-triage",
+      "prompt": "Triage why our Playwright E2E test started failing on staging",
+      "expected_trigger": true,
+      "expected_mode": "e2e-triage"
+    },
+    {
+      "id": "happy-visual-audit",
+      "prompt": "Run a design-to-code visual audit comparing our checkout page against design tokens",
+      "expected_trigger": true,
+      "expected_mode": "visual-audit"
+    },
+    {
+      "id": "false-positive-code-review",
+      "prompt": "Review this PR diff for security vulnerabilities and code smells",
+      "expected_trigger": false,
+      "expected_route": "engineering-review"
+    },
+    {
+      "id": "false-positive-unit-scaffold",
+      "prompt": "Scaffold a NestJS use case with Vitest unit tests",
+      "expected_trigger": false,
+      "expected_route": "backend-architect"
+    }
+  ]
+}

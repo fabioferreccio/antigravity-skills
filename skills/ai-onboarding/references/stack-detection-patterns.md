@@ -17,6 +17,7 @@ category with indicator files, config patterns, and dependency names.
 | **Java** | `pom.xml`, `build.gradle` | `settings.gradle`, `gradle.properties` | `.java` |
 | **Kotlin** | `build.gradle.kts` (with kotlin plugin) | `kotlin-js-store/` | `.kt`, `.kts` |
 | **C#** | `*.csproj`, `*.sln` | `nuget.config`, `global.json` | `.cs` |
+| **VB.NET** | `*.vbproj`, `*.sln` | `nuget.config`, `global.json` | `.vb` |
 | **Ruby** | `Gemfile` | `Gemfile.lock`, `.ruby-version` | `.rb`, `.erb` |
 | **PHP** | `composer.json` | `composer.lock`, `phpunit.xml` | `.php` |
 | **Swift** | `Package.swift` | `*.xcodeproj`, `*.xcworkspace` | `.swift` |

@@ -154,5 +154,5 @@ shared_lenses:
 mutual_exclusion:
   description: "Groups where only one agent fires"
   groups: []
-  # Note: Unlike the Zig-specific version, the polyglot version has no
-  # mutual exclusion groups. All agents can fire simultaneously.
+  # Note: The polyglot router has no mutual exclusion groups;
+  # all relevant specialist agents can fire simultaneously.

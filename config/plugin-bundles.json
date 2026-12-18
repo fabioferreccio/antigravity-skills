@@ -44,6 +44,7 @@
       "description": "Proportional polyglot code review, adversarial bug sweeps, QA test strategy, OWASP AppSec auditing, release gating, and web pentesting.",
       "skills": [
         "engineering-review",
+        "qa-exploratory-testing",
         "web-pentest-agent"
       ],
       "suggestedPrompts": [
@@ -60,7 +61,8 @@
         "brand-and-print-production",
         "frontend-architect",
         "image-processing-and-vectorization",
-        "presentation-and-media-production"
+        "presentation-and-media-production",
+        "product-design-ux"
       ],
       "suggestedPrompts": [
         "Design an accessible compound React component architecture with /frontend-architect",

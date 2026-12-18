@@ -1,11 +1,11 @@
 {
-  "version": "2.0.0",
-  "generated": "2026-12-15T10:34:22.429Z",
-  "total_skills": 24,
+  "version": "2.1.0",
+  "generated": "2026-12-18T11:09:44.466Z",
+  "total_skills": 26,
   "skills": [
     {
       "name": "ai-onboarding",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -45,7 +45,7 @@
     },
     {
       "name": "backend-architect",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ, and observability. Do NOT use for standalone SQL tuning or frontend architecture.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -140,7 +140,7 @@
     },
     {
       "name": "engineering-review",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Reviews PRs, hunts bugs, audits AppSec, designs QA strategies, and runs release gates. Do NOT use for active web pentesting or writing PR summaries alone.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -222,7 +222,7 @@
     },
     {
       "name": "feature-specification",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Clarifies ambiguous scope, authors specs and multi-agent plans, and extracts retrospective learnings. Do NOT use for product prioritization or PR code reviews.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -243,7 +243,7 @@
     },
     {
       "name": "frontend-architect",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Architects accessible frontend components, state management, monorepos, and TDD suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.",
       "author": "Fábio Ferreccio <fabio@example.com>",
       "tags": [
@@ -310,7 +310,7 @@
     },
     {
       "name": "pr-craftsman",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors, and draft visual PR summaries. Do NOT use for full bug/security code reviews.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -350,8 +350,29 @@
       }
     },
     {
+      "name": "product-design-ux",
+      "version": "1.0.0",
+      "description": "Guides UX discovery, multi-path ideation, navigable code prototyping, and user research synthesis. Do NOT use for React/CSS engineering or print/brand assets.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "product-design",
+        "ux-discovery",
+        "ideation",
+        "prototyping",
+        "user-research",
+        "design-process"
+      ],
+      "scope": "workspace",
+      "path": "skills/product-design-ux",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
+    {
       "name": "product-manager",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -385,6 +406,28 @@
       ],
       "scope": "workspace",
       "path": "skills/prompt-engineering",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
+    {
+      "name": "qa-exploratory-testing",
+      "version": "1.0.0",
+      "description": "Designs exploratory test charters, risk-based test matrices, formal test-design cases, and E2E/visual failure triage. Do NOT use for static code reviews or unit-test scaffolding.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "qa",
+        "exploratory-testing",
+        "heuristics",
+        "risk-based-testing",
+        "e2e-triage",
+        "visual-audit",
+        "test-design"
+      ],
+      "scope": "workspace",
+      "path": "skills/qa-exploratory-testing",
       "security": {
         "network": false,
         "filesystem": "read-write",
@@ -432,7 +475,7 @@
     },
     {
       "name": "skill-creator",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "description": "Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -452,7 +495,7 @@
     },
     {
       "name": "skill-registry-audit",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Audits Agent Skills and maintains the skills registry for quality, token efficiency, and governance. Do NOT use to create new skills or review app code.",
       "author": "Fábio Ferreccio",
       "tags": [

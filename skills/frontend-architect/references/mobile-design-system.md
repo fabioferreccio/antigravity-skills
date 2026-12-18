@@ -1,8 +1,8 @@
-# Mobile Design System (MDS) & Base UI Architecture Reference
+# Mobile Design System & Base UI Architecture Reference
 
 ## 1. Overview & Architecture
 
-A high-performance, accessible, and themeable Mobile Design System (MDS) built on unstyled headless primitives and CSS-first design tokens.
+A high-performance, accessible, and themeable Mobile Design System built on unstyled headless primitives and CSS-first design tokens.
 
 ### Core Stack Foundation:
 - **Primitives**: Base UI (`@base-ui/react`) headless unstyled primitives.

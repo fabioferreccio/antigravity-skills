@@ -228,3 +228,16 @@ describe('OrdersController (E2E)', () => {
   });
 });
 ```
+
+
+---
+
+## 6. Backend Exploratory & Contract Heuristics
+
+Before finalizing any backend module or API surface, verify test coverage against these five high-defect dimensions:
+
+1. **API Contract & Authorization Boundaries:** Validate HTTP verbs/status codes (no `200 OK` wrapping errors), missing/expired tokens, cross-tenant IDOR attempts, role escalation, missing required fields, unknown extra properties, and uniform RFC 7807 error responses (zero stack-trace leaks).
+2. **Aggregate State Transitions:** Test every valid transition, illegal state jumps (e.g., `DRAFT → SHIPPED`), repeated transitions (double pay / double refund), and mutations on terminal states.
+3. **Concurrency, Races & Idempotency:** Verify parallel writes to the same aggregate (optimistic locking / version mismatch), duplicate webhook or command deliveries with the same idempotency key, and partial failure rollback inside transactions.
+4. **Cardinality & Pagination Boundaries:** Cover `0` items (empty list), `1` item, `pageSize - 1 / exact / + 1` off-by-one boundaries, invalid cursor/page numbers, and large-volume query timeouts.
+5. **Contract Coverage Mapping:** Cross-check every exposed Controller route or RPC/OpenAPI/GraphQL contract against existing integration/E2E suites and flag untested endpoints prioritized by business risk (P0–P3).

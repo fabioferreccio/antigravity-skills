@@ -1,0 +1,42 @@
+{
+  "skill": "product-design-ux",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "happy-ux-discovery",
+      "prompt": "Run UX discovery and build a CSD matrix for our new onboarding journey",
+      "expected_trigger": true,
+      "expected_mode": "ux-discovery"
+    },
+    {
+      "id": "happy-ux-ideation",
+      "prompt": "Ideate 3 competing UX solution paths with trade-offs for bulk approval",
+      "expected_trigger": true,
+      "expected_mode": "ux-ideation"
+    },
+    {
+      "id": "happy-prototype",
+      "prompt": "Build an interactive clickable journey prototype to validate with users",
+      "expected_trigger": true,
+      "expected_mode": "interactive-prototype"
+    },
+    {
+      "id": "happy-research-synthesis",
+      "prompt": "Synthesize these raw user interview transcripts into prioritized UX insights",
+      "expected_trigger": true,
+      "expected_mode": "research-synthesis"
+    },
+    {
+      "id": "false-positive-frontend-code",
+      "prompt": "Refactor this React hook and write Vitest unit tests",
+      "expected_trigger": false,
+      "expected_route": "frontend-architect"
+    },
+    {
+      "id": "false-positive-brand-print",
+      "prompt": "Prepare a CMYK print preflight and 300 DPI brandbook PDF",
+      "expected_trigger": false,
+      "expected_route": "brand-and-print-production"
+    }
+  ]
+}
