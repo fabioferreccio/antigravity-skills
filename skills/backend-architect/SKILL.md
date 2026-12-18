@@ -4,7 +4,7 @@ description: >
   Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ,
   and observability. Do NOT use for standalone SQL tuning or frontend architecture.
 metadata:
-  version: 1.1.1
+  version: 1.2.0
   author: Fábio Ferreccio
   tags:
     - backend

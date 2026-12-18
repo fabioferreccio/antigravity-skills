@@ -4,7 +4,7 @@ description: >
   Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors,
   and draft visual PR summaries. Do NOT use for full bug/security code reviews.
 metadata:
-  version: 1.0.1
+  version: 1.1.0
   author: Fábio Ferreccio
   tags:
     - pull-request
@@ -72,7 +72,7 @@ Load reference files on-demand:
    - 🔴 **One-Way Door**: Schema changes with locks, public API breaking changes, auth/crypto mutations, billing/monetary calculations.
    - 🟢 **Two-Way Door**: Internal refactors behind deep modules, new endpoints, additive nullable migrations, UI tweaks, test suites.
 2. **Assign Blast Radius Tier**: Tier 1 (Critical Core), Tier 2 (Internal Feature), or Tier 3 (Cosmetic/Leaf).
-3. **Map Impacted Entities**: List touched tables, consumers, and dependencies.
+3. **Map Impacted Entities & Test Coverage:** List touched tables, consumers, and dependencies. Cross-check modified source files against touched test files (`*.spec.*`, `*.test.*`, `e2e/`) and explicitly flag any untested changed surfaces in the PR summary instead of leaving generic empty checkboxes.
 
 ## Phase 3: Visual Summary Generation (Show Me)
 

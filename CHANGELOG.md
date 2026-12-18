@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-18
+
+### Added
+- **`qa-exploratory-testing` (v1.0.0)**: New agnostic QA skill providing on-demand exploratory testing heuristics (`references/heuristics-catalog.md`), Impact × Likelihood risk matrices and formal test design techniques (`references/risk-and-techniques.md`), and E2E failure root-cause triage + design-to-code visual auditing (`references/e2e-and-visual-triage.md`), with structured `tests/routing.json` evals and strict anti-hallucination guardrails.
+- **`product-design-ux` (v1.0.0)**: New agnostic Product Design & UX skill covering CSD Matrix & UX discovery, 2–3 competing UX ideation paths with trade-offs, navigable code prototyping with scenario switcher and honest real-vs-simulated handoff, and evidence-backed user research synthesis — driven by 1-by-1 investigative `ask_question` decision-tree interviews.
+
+### Changed
+- **`frontend-architect` (v1.2.0)**: Expanded `references/testing-tdd.md` with MSW integration testing (async UI states), Playwright E2E + axe-core + design-to-code visual audit checklists, and frontend exploratory heuristics.
+- **`backend-architect` (v1.2.0)**: Added API contract/authorization, aggregate state-transition, concurrency/idempotency, cardinality/pagination, and contract-coverage mapping heuristics to `references/testing-strategy.md`.
+- **`engineering-review` (v1.1.0)**: Added Impact × Likelihood risk prioritization, formal test design techniques, and E2E failure root-cause triage to `references/test-strategies.md`, plus explicit untrusted-data boundaries and capped retry guardrails in `SKILL.md`.
+- **`pr-craftsman` (v1.1.0)**: Added modified-file vs. test-file coverage cross-check in Phase 2 to flag untested changed surfaces in PR descriptions.
+- **`feature-specification` (v1.1.0)**: Added `references/clarity-breakdown-and-delta.md` (8-dimension clarity & scope-cutting audit, 1-task = 1-PR engineering breakdown with transcript noise cleaning, conditional end-to-end solution blueprint, and surgical delta refinement mode) and standardized investigative 1-by-1 `ask_question` decision-tree interviews.
+- **`product-manager` (v1.2.0)**: Added `references/bet-size-and-refinement.md` (Small/Medium/Large bet-size calibration, Socratic 1-by-1 `ask_question` investigative protocol, Delta/Refinement mode preserving stable IDs, and INVEST/traceability gate) plus untrusted-data boundaries.
+- **`skill-creator` (v3.3.0)** & **`skill-registry-audit` (v1.1.0)**: Standardized `tests/routing.json` trigger/mode assertions, untrusted external data boundaries, and explicit anti-hallucination (`not provided`) requirements.
+
 ## [2.0.0] - 2026-12-15
 
 ### Breaking / Consolidation (Wave 4B)

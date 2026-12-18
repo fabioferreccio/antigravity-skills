@@ -3,7 +3,7 @@ name: skill-creator
 description: Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when
   creating or adding a new skill. Do NOT use to audit existing skills or write app code.
 metadata:
-  version: 3.2.0
+  version: 3.3.0
   author: Fábio Ferreccio
   tags:
     - scaffolding
@@ -94,14 +94,14 @@ Load `references/conventions-and-safety.md` when verifying security profiles, fr
 1. **`SKILL.md`** — Lean kernel (< 200 lines), third-person `description` (< 200 chars) with explicit positive **and** negative boundaries (`Do NOT use for...`), clear constraints, and capped retry loops.
 2. **`README.md`** — Purpose, When to Use / NOT to Use, installation (`workspace` + `global`), examples, limitations, and security table.
 3. **`examples/`** — At least 1 concrete, realistic usage example.
-4. **`tests/`** — Eval suite with happy path, edge/adversarial case (including prompt injection or broken input), and false-positive case (must NOT trigger).
+4. **`tests/`** — Eval suite with happy path, edge/adversarial case (including prompt injection or broken input), false-positive case (must NOT trigger), and optional `routing.json` for structured trigger/mode assertions.
 5. **`scripts/` / `references/`** — Only if Level 3+ / Level 4+ and justified by real determinism or Progressive Disclosure.
 
 **Quality Gate Checklist:**
 - [ ] Precise triggering (positive + negative boundaries, `< 200 chars` description)
 - [ ] Token-efficient (`SKILL.md` < 200 lines, no redundant micro-files)
 - [ ] Deterministic work delegated to `scripts/` where appropriate
-- [ ] Trust boundaries & capped retry loops defined
+- [ ] Trust boundaries (untrusted external data), anti-hallucination (`not provided` for missing inputs), & capped retry loops defined
 - [ ] Actionable, expert-grade utility on day 1
 
 If any check fails, revise (up to **2 revisions**). If still unresolved, stop and escalate to the user.

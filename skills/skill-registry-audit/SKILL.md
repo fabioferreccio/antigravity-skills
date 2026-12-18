@@ -5,7 +5,7 @@ description: >
   and governance. Do NOT use to create new skills or review app code.
 compatibility: Requires Node.js >= 18 for inspect-skill.mjs and registry validation scripts.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: Fábio Ferreccio
   tags:
     - audit
@@ -69,7 +69,7 @@ MODE DECISION
    - **Token & Context Efficiency (20%):** Effective Progressive Disclosure across Static, Dynamic, Execution, and Operational layers?
    - **Architecture & Instructions (20%):** Clear hierarchy, zero contradictions, zero unreferenced dead files.
    - **Tooling & Determinism (15%):** Deterministic work delegated to `scripts/` with skill-relative paths?
-   - **Security & Reliability (15%):** Trust boundaries, explicit confirmation before destructive/external writes, retry caps, no secrets.
+   - **Security & Reliability (15%):** Trust boundaries (untrusted external data), anti-hallucination rules (explicit `not provided` for missing inputs), explicit confirmation before destructive/external writes, retry caps, no secrets.
    - **Market Differentiation (10%):** Value over zero-shot frontier models (network search ONLY in DEEP/Comparative mode).
 3. **Quality Gates:** **P0** (blocker: security flaw, silent destruction, unimplemented core promise), **P1** (high: avoidable token burn, trigger overlap, path drift), **P2** (medium: structural/test refinements).
 

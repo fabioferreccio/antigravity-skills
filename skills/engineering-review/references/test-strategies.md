@@ -102,3 +102,32 @@ Use this guide to select the right test strategy for any scenario.
 | E2E testing the full stack             | ❌        | ✅        |
 | Testing error paths (timeout, 503)     | ✅        | ❌        |
 | Testing data persistence               | ❌        | ✅        |
+
+
+---
+
+## Risk-Based Prioritization (Impact × Likelihood)
+
+Rank every changed flow or module on **Business Impact (1–5)** × **Failure Likelihood (1–5)** before writing test plans:
+- **P0 (16–25):** Unit + Integration + E2E + Exploratory negative/resilience paths.
+- **P1 (10–15):** Unit + Integration + Targeted E2E on critical path.
+- **P2 (5–9):** Unit + Core integration or happy-path verification.
+- **P3 (1–4):** Smoke check or defer if time-boxed.
+
+## Formal Test Design Techniques
+
+Apply the matching technique instead of ad-hoc guessing:
+- **Equivalence Partitioning & Boundary Value Analysis:** Numeric limits, string lengths, pagination (`min-1`, `min`, `max`, `max+1`).
+- **Decision Tables:** Multi-condition rules (pricing, discounts, permissions/RBAC).
+- **State Transition:** Lifecycle workflows (valid transitions, illegal jumps, terminal states).
+- **Pairwise:** Multi-parameter combinations (browser × OS × locale × payment method).
+
+## E2E Failure Root-Cause Triage
+
+When auditing a failing E2E test, classify with evidence before recommending a fix:
+1. **Product Bug** (violates contract/spec)
+2. **Intended Feature Change** (verified via `git log` / PR diff)
+3. **Test / Selector Fragility** (DOM works, brittle locator or race condition)
+4. **Environment / Config Drift** (seed data, feature flag, or downstream 5xx)
+
+For deep exploratory charters and design-to-code visual audits, route to `qa-exploratory-testing`.

@@ -4,7 +4,7 @@ description: >
   Architects accessible frontend components, state management, monorepos, and TDD
   suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.
 metadata:
-  version: 1.1.1
+  version: 1.2.0
   author: Fábio Ferreccio <fabio@example.com>
   tags:
     - frontend
@@ -60,7 +60,7 @@ metadata:
     - sdkgen rpc contratos
     - sdkgen api client
     - mobile design system
-    - base ui mds
+    - base ui headless primitives
     - yuno sdk pagamento
     - yuno hosted fields pci
   scope: workspace
@@ -143,7 +143,7 @@ To optimize context efficiency, read relevant references from `references/` (rel
 | **Refactoring Mentorship, Migration Playbooks, Dependency CVEs, Task Breakdown** | `references/refactoring-planning-security.md` |
 | **HTML/JS/TS Standards, OKLCH/HSL Math Color Systems, i18n Currency, Virtual Tables** | `references/core-standards-color-i18n-tables.md` |
 | **sdkgen RPC Contracts, Code Generation, Error Normalization & Adapter Isolation** | `references/sdkgen-rpc-contracts.md` |
-| **Mobile Design System (MDS), Base UI Primitives, OKLCH Tokens, Superior Components** | `references/mobile-design-system.md` |
+| **Mobile Design System, Base UI Primitives, OKLCH Tokens, Superior Components** | `references/mobile-design-system.md` |
 | **Yuno SDK Integration (Seamless, Lite, Headless, PCI SAQ A Hosted Fields vs Direct)** | `references/yuno-sdk-integration.md` |
 
 ---
