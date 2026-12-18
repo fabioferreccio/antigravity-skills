@@ -5,7 +5,7 @@ description: >
   release gates. Do NOT use for active web pentesting or writing PR summaries alone.
 compatibility: Requires workspace read access; optional git, gh/glab CLI, or Docker for release-gate.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Fábio Ferreccio
   tags:
     - code-review
@@ -63,10 +63,10 @@ Never load all files upfront. Inline selected lens/agent contents when launching
 
 # Procedure
 
-1. **Resolve Target & Mode:** Detect PR/MR URL, branch, file, or implicit branch diff; keep simple reviews in `diff-review` without escalating to `release-gate` unless asked.
+1. **Resolve Target, Stacked Base & Mode:** Detect PR/MR URL, branch, file, or implicit branch diff. If the branch is stacked on another open PR, diff against its **real base** (not `main`) and state the scoped file count. Keep simple reviews in `diff-review` without escalating to `release-gate` unless asked.
 2. **Read-Only Discovery:** Inspect project rules (`AGENTS.md`, `coding-standards.md`), changed files, and security/test surfaces.
 3. **Parallel Lens Evaluation:** Run only the relevant specialist lenses (dispatch subagents in parallel when the host supports them; otherwise evaluate sequentially).
-4. **Adversarial Verification:** For every `CRITICAL`/`HIGH` (`Crítico`/`Importante`) finding, re-read the exact `file:line` and surrounding guards; downgrade or drop refuted findings and report the verified vs. refuted count.
+4. **Adversarial & Diff Verification:** For every `CRITICAL`/`HIGH` (`Crítico`/`Importante`) finding, re-read the exact `file:line` on `HEAD` (never claim a deletion from diff `-` lines alone, never quote counts from truncated outputs, and flag verbose prose comments that outweigh the code they explain). Downgrade or drop refuted findings and report verified vs. refuted counts.
 5. **Present Results:** Render severity-ranked findings with `file:line`, impact, and concrete fix (plus One-Way/Two-Way Door triage when relevant). State `"No issues found"` if clean — never invent findings.
 
 # Safety & Side-Effect Guardrails

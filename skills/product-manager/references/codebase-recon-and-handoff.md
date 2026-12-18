@@ -53,3 +53,13 @@ Once an initiative receives a **GO** recommendation (or when the user asks to tr
 ```
 
 > **Synergy Note**: Works 100% standalone using the schema above, or hands off seamlessly to `scope-architect` / `spec-driven-development` when installed.
+
+
+---
+
+## Regression Guardrails & Story Readiness Matrix ("What Must Not Break")
+
+Before handing an approved backlog to engineering, append a compact **Handoff Contract** block:
+1. **What Must Not Break (Production Invariants):** Explicit list of existing production behaviors, contracts, or data invariants that cannot regress.
+2. **Rule-to-Story Traceability:** Map each Epic business rule (`BR-XX`) and edge case (`EC-XX`) to the exact Story ID that verifies it (never rewrite acceptance criteria here — point to the story).
+3. **Story Readiness Status:** Mark every story explicitly as `READY` or `BLOCKED` (listing the exact unresolved dependency or open decision).

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-18
+
+### Changed
+- **`engineering-review` (v1.2.0)**: Added stacked-PR real-base diff scoping, `HEAD`-verified deletion/count discipline (no false removals from re-indentation or truncated outputs), and anti-verbose-comment checks.
+- **`qa-exploratory-testing` (v1.1.0)**: Added Empathetic Usage & Misuse Scenarios (3-scenario pressure test covering stressed operators, degraded environments, and intentional misuse) to `references/heuristics-catalog.md`.
+- **`product-manager` (v1.3.0)**: Added Regression Guardrails ("What Must Not Break" + Rule-to-Story traceability + `READY/BLOCKED` status) to `references/codebase-recon-and-handoff.md` and new `Release & Launch Docs` mode (`references/release-and-launch-docs.md`) for Release Notes, Product Manuals, Support FAQs, and Launch Announcements.
+
 ## [2.1.0] - 2026-12-18
 
 ### Added
