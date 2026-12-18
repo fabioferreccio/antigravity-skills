@@ -5,7 +5,7 @@ description: >
   for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design.
 compatibility: Requires repository read/write access; optional git for commit archaeology.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: Fábio Ferreccio
   tags:
     - onboarding

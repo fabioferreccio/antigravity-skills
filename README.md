@@ -184,7 +184,7 @@ npx github:fabioferreccio/antigravity-skills install software-design-review --se
 <!-- AUTO-GENERATED:SKILLS-TABLE:START -->
 | Skill | Version | Description | Tags |
 |---|---|---|---|
-| `ai-onboarding` | 1.1.0 | Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design. | onboarding, initialization, multi-tool, ai-config, legacy, guardrails |
+| `ai-onboarding` | 1.1.1 | Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design. | onboarding, initialization, multi-tool, ai-config, legacy, guardrails |
 | `apply-structural-patch` | 1.0.1 | Applies surgical code edits via unified Git patches instead of full file rewrites. Do NOT use when native file-edit tools already handle the change cleanly. | patch, git, token-optimization, surgical-edit |
 | `backend-architect` | 1.2.0 | Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ, and observability. Do NOT use for standalone SQL tuning or frontend architecture. | backend, nestjs, clean-architecture, domain-driven-design, typescript, tdd, integration-tests, testcontainers, prisma, typeorm, redis, bullmq, opentelemetry, pino, monorepo, compliance, security, cve-audit, supreme |
 | `brand-and-print-production` | 1.0.0 | Designs brand identity systems, Pantone/CMYK specs, dielines, and print preflight. Do NOT use for SVG vectorization, web AVIF/WebP, or AI photo retouching. | branding, brand-identity, print-preflight, cmyk, pantone |

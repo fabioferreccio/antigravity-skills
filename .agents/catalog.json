@@ -1,11 +1,11 @@
 {
   "version": "2.1.0",
-  "generated": "2026-12-18T11:04:54.654Z",
+  "generated": "2026-12-18T11:09:44.466Z",
   "total_skills": 26,
   "skills": [
     {
       "name": "ai-onboarding",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design.",
       "author": "Fábio Ferreccio",
       "tags": [
