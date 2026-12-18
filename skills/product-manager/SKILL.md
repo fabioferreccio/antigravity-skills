@@ -4,7 +4,7 @@ description: >
   Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff
   specs grounded in repo feasibility. Do NOT use for code reviews or feature plans.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: Fábio Ferreccio
   tags:
     - product-management
@@ -91,6 +91,7 @@ Select based on user request:
 | **Initiative Audit** | Existing roadmap/RFC to evaluate | Impact vs. cost analysis with go/no-go |
 | **Experiment Design** | Hypothesis to validate | A/B experiment spec with guardrails + rollback trigger |
 | **Delta / Refinement** | Surgical update to an existing PRD, Epic, or Story | Before/after diff preserving stable IDs + downstream impact alert (`references/bet-size-and-refinement.md`) |
+| **Release & Launch Docs** | Delivered feature needing release notes, manual, FAQ, or launch comms | Grounded Release Notes, Product Manual, Support FAQ, or Launch Announcement (`references/release-and-launch-docs.md`) |
 | **Engineering & Agent Handoff** | Approved GO initiative / "handoff para engenharia" | Wave DAG, specialist agent divisions, disjoint file paths & verification gates (`references/codebase-recon-and-handoff.md`) |
 
 # Operational Principles

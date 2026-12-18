@@ -67,3 +67,15 @@ For each selected lens, output:
 2. **High-Value Questions / Risks (P0–P3):** Concrete failure modes.
 3. **Test Scenarios:** Actionable steps, test data, and expected outcome.
 4. **Fact vs. Inference:** Explicitly tag what was observed in code/specs vs. hypothesized.
+
+
+---
+
+## Empathetic Usage & Misuse Scenarios (3-Scenario Pressure Test)
+
+When pressure-testing a requirement, epic, or user story before development, craft **3 concrete lived narratives** featuring named personas in realistic adverse contexts:
+1. **Stressed / Hurried Operator:** Real user under time pressure, distracted, or on a small/bright screen (exposes unclear CTAs, accidental destructive clicks, missing undo).
+2. **Degraded Environment:** Flaky network, mid-action app/tab close, expired session, or device switch (exposes orphan state, lost drafts, duplicate submissions).
+3. **Intentional Misuse / Gaming:** User attempting to bypass limits, exploit coupons/refunds, access another tenant's resource, or submit malformed data (exposes missing server-side guards).
+
+For each scenario, output: **Persona & Situation → Friction / Failure Point → Open Decision / Missing Guardrail (P0–P2)**.

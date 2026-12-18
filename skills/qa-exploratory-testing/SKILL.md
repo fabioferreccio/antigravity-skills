@@ -5,7 +5,7 @@ description: >
   cases, and E2E/visual failure triage. Do NOT use for static code reviews or unit-test scaffolding.
 compatibility: Requires workspace read access; optional git CLI or browser/MCP tools for live E2E or visual checks.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: Fábio Ferreccio
   tags:
     - qa
