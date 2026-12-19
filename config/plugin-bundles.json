@@ -43,6 +43,7 @@
       "displayName": "Ferreccio Quality Gate, Review & AppSec Suite",
       "description": "Proportional polyglot code review, adversarial bug sweeps, QA test strategy, OWASP AppSec auditing, release gating, and web pentesting.",
       "skills": [
+        "bug-diagnosis",
         "engineering-review",
         "qa-exploratory-testing",
         "web-pentest-agent"

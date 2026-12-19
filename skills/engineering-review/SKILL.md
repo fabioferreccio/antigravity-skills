@@ -5,7 +5,7 @@ description: >
   release gates. Do NOT use for active web pentesting or writing PR summaries alone.
 compatibility: Requires workspace read access; optional git, gh/glab CLI, or Docker for release-gate.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: Fábio Ferreccio
   tags:
     - code-review
@@ -63,9 +63,9 @@ Never load all files upfront. Inline selected lens/agent contents when launching
 
 # Procedure
 
-1. **Resolve Target, Stacked Base & Mode:** Detect PR/MR URL, branch, file, or implicit branch diff. If the branch is stacked on another open PR, diff against its **real base** (not `main`) and state the scoped file count. Keep simple reviews in `diff-review` without escalating to `release-gate` unless asked.
+1. **Resolve Target, Stacked Base & Pre-Flight Check:** Detect PR/MR URL, branch, file, or implicit branch diff. Verify the fixed-point base (`git rev-parse`), confirm non-empty diff + untracked files (`git ls-files --others --exclude-standard`) **before** dispatching subagents, and if stacked on another open PR, diff against its **real base** (not `main`). Keep simple reviews in `diff-review` without escalating to `release-gate` unless asked.
 2. **Read-Only Discovery:** Inspect project rules (`AGENTS.md`, `coding-standards.md`), changed files, and security/test surfaces.
-3. **Parallel Lens Evaluation:** Run only the relevant specialist lenses (dispatch subagents in parallel when the host supports them; otherwise evaluate sequentially).
+3. **Parallel Two-Axis & Lens Evaluation:** When a spec/ticket is provided alongside a diff, run **Standards** (repo conventions + overridable 12-item Fowler smell baseline, where repo standards always win and smells remain judgement calls) and **Spec-Conformance** (missing requirements, scope creep, wrong behavior) in **isolated parallel subagents and never merge or rerank their findings**. Also run only the relevant specialist lenses, flagging **Mock Drift** (ungrounded mocks) and **Side-Channel Verification** (querying DB instead of asserting via public interface) in tests.
 4. **Adversarial & Diff Verification:** For every `CRITICAL`/`HIGH` (`Crítico`/`Importante`) finding, re-read the exact `file:line` on `HEAD` (never claim a deletion from diff `-` lines alone, never quote counts from truncated outputs, and flag verbose prose comments that outweigh the code they explain). Downgrade or drop refuted findings and report verified vs. refuted counts.
 5. **Present Results:** Render severity-ranked findings with `file:line`, impact, and concrete fix (plus One-Way/Two-Way Door triage when relevant). State `"No issues found"` if clean — never invent findings.
 

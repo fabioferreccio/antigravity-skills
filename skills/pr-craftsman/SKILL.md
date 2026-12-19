@@ -4,7 +4,7 @@ description: >
   Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors,
   and draft visual PR summaries. Do NOT use for full bug/security code reviews.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   author: Fábio Ferreccio
   tags:
     - pull-request
@@ -74,16 +74,15 @@ Load reference files on-demand:
 2. **Assign Blast Radius Tier**: Tier 1 (Critical Core), Tier 2 (Internal Feature), or Tier 3 (Cosmetic/Leaf).
 3. **Map Impacted Entities & Test Coverage:** List touched tables, consumers, and dependencies. Cross-check modified source files against touched test files (`*.spec.*`, `*.test.*`, `e2e/`) and explicitly flag any untested changed surfaces in the PR summary instead of leaving generic empty checkboxes.
 
-## Phase 3: Visual Summary Generation (Show Me)
+## Phase 3: Visual Summary Generation (Smallest-Clear-View)
 
 → Read `references/visual-diagrams.md`.
 
-Generate a clean, compact Mermaid diagram (max 8 nodes) illustrating:
-- Architecture before vs. after, OR
-- Sequence of calls across components, OR
-- State machine transition changes.
+Select the **smallest visual representation** that makes the key change immediately clear:
+- A compact **Mermaid diagram** (max 8 nodes: before/after, sequence, or state transition), OR
+- A **conceptual `diff` block** (diffing component trees, file layouts, call stacks, or control-flow pseudocode).
 
-> **Crucial Rule**: The Mermaid diagram accelerates cognitive comprehension, but does NOT replace textual explanations.
+> **Crucial Rule**: The visual accelerates cognitive comprehension, but does NOT replace textual explanations.
 
 ## Phase 4: Construct High-Signal PR Description
 
@@ -119,10 +118,10 @@ Assemble the PR description using the standard template:
 
 ---
 
-## 🧪 Como foi testado?
-- [ ] Testes unitários cobrindo casos de borda executados com sucesso
-- [ ] Testes de integração com banco/containers validados
-- [ ] Sem regressão em fluxos adjacentes
+## 🧪 Evidência Antes / Depois (Como foi testado)
+- **Antes:** {Comportamento anterior, erro reproduzido, ou print/log pré-fix}
+- **Depois:** {S-tier: screenshot/vídeo para UI | A-tier: saída real de execução/testes passando}
+- **Superfícies sem cobertura:** {Listar arquivos alterados sem teste correspondente, ou "Nenhuma"}
 ```
 
 ## Phase 5: Verification & Presentation
