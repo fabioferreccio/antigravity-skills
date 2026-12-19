@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-19
+
+### Added
+- **`bug-diagnosis` (v1.0.0)**: New phase-gated, feedback-loop-first debugging & performance regression skill (10-step reproduction ladder, one-cut minimization, 3–5 falsifiable ranked hypotheses, tagged `[DEBUG-*]` instrumentation, correct-seam regression gate, and secret redaction).
+- **`session-handoff` (v1.0.0)**: New ephemeral OS-temp handoff brief generator (timestamped, secret-redacted, zero-duplication, with temporal decay warnings and suggested skills) plus a 5-step Phase-Boundary Context Hygiene decision tree (`Continue → Clear → Handoff → Subagent → Compact`).
+- **`issue-triage` (v1.0.0)**: New incoming issue & external PR triage skill with a 5-state machine, domain-concept redundancy checks, `.out-of-scope/` institutional memory, claim verification, and durable path-free Agent Briefs.
+
+### Changed
+- **Categorized `README.md` Catalog (`scripts/sync-catalog.js`)**: Reorganized the auto-generated Available Skills section into 6 thematic categories (Scoping & Productivity, Backend & Architecture, Quality & Debugging, Frontend & Media, DevOps & Governance, Local AI & Token Optimization) with compact tag previews.
+- **Wave 1 (Meta-Skills & Governance)**:
+  - `skill-creator` (v3.4.0): Added invocation-mode selection (`disable-model-invocation: true`), Context-Pointer discipline, checkable step completion criteria, positive-first phrasing, and Frontier-Round discovery.
+  - `skill-registry-audit` (v1.2.0): Added Context-Pointer synonym bloat, no-op/environment-cache detection, and premature-completion risk checks to Pillars 1–3.
+  - `prompt-engineering` (v1.2.0): Added leading-word refactoring, anti-negation, Two-Load Budget (*Context Load* vs. *Cognitive Load*), and context-boundary splitting against premature completion.
+  - `ai-onboarding` (v1.2.0): Added Environment-as-SSOT pruning, positive-first `Trigger → Must → Never → Verify` pairing, and "Prove the Rules Bite" (*pass → fail → pass*) verification.
+- **Wave 2 (Core Engineering Lifecycle)**:
+  - `feature-specification` (v1.2.0): Added Frontier-Round interviewing + subagent fact-finding, No-Interview Synthesis fast-path, Expand–Contract slicing, volatile-path guardrail, Mechanical-vs-Judgement retrospective + 7-category environment audit, async stakeholder questionnaire, and automation spec vocabulary.
+  - `engineering-review` (v1.3.0): Added fail-fast pre-flight diff + untracked check, isolated parallel Two-Axis review (Standards vs. Spec-Conformance), overridable 12-smell baseline, and Mock Drift / Side-Channel Verification checks.
+  - `software-design-review` (v1.1.0): Added git-hotspot YAGNI scoping, 4-Tier Dependency Matrix, Deletion Test, Seam Cardinality Rule, Rejected Framings, Replace-Don't-Layer testing, and optional "Design It Twice" parallel subagent exploration.
+  - `pr-craftsman` (v1.2.0): Added Smallest-Clear-View visual palette (conceptual `diff` blocks + Mermaid) and tiered Before/After Evidence replacing static checkboxes.
+- **Wave 3 (Domain, Architecture, UX & QA)**:
+  - `backend-architect` (v1.3.0) & `frontend-architect` (v1.3.0): Added pre-agreed seams, vertical tracer-bullet slicing (banning horizontal slicing), Mock Drift guard (including MSW), SDK-style ports, Replace-Don't-Layer testing, and inline `GLOSSARY.md` maintenance.
+  - `product-design-ux` (v1.1.0): Split prototyping into UI Branch (`?variant=` in-place structural variants + prod-hidden keyboard switcher) and Logic Branch (single-file zero-dep HTML reducer demo) + unmerged `prototype/<name>` archival.
+  - `qa-exploratory-testing` (v1.2.0): Added flake-rate escalation + minimization in `e2e-triage` and structured HITL `KEY=VALUE` loop fallback.
+  - `engineering-systems-review` (v1.1.0), `product-manager` (v1.4.0), `devops-agent` (v1.1.0), and `database-engineering` (v1.1.0): Added 3-Part ADR Gate, Fog-of-War vs. Out-of-Scope distinction, deterministic pre-execution safety hooks, and differential baseline measurement.
+
 ## [2.1.1] - 2026-12-18
 
 ### Changed

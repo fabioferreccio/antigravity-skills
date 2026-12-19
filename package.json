@@ -1,6 +1,6 @@
 {
   "name": "@antigravity-skills/registry",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "packageManager": "pnpm@10.32.1",
   "description": "Production-grade public registry of reusable Antigravity Skills — versioned, documented, testable, and installable via npx.",
   "type": "module",

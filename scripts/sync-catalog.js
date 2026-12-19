@@ -80,17 +80,49 @@ function renderBundlesTable(bundlesCfg, totalSkills) {
   return lines.join('\n');
 }
 
-function renderSkillsTable(sortedSkills) {
-  const lines = [
-    '| Skill | Version | Description | Tags |',
-    '|---|---|---|---|',
-  ];
-  for (const s of sortedSkills) {
-    const desc = (s.description || '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
-    const tags = (s.tags || []).join(', ');
-    lines.push(`| \`${s.name}\` | ${s.version} | ${desc} | ${tags} |`);
+const CATEGORY_TITLES = {
+  'ferreccio-scoping-sdd': '### 🧭 Scoping, Product & Productivity',
+  'ferreccio-backend-data': '### 🏗️ Backend, Architecture & Data',
+  'ferreccio-quality-security': '### 🛡️ Quality, Debugging & Security',
+  'ferreccio-frontend-media': '### 🎨 Frontend, UX & Brand Media',
+  'ferreccio-devops-governance': '### ⚙️ DevOps, Triage & Governance',
+  'ferreccio-local-mcp': '### ⚡ Local AI & Token Optimization',
+};
+
+function renderSkillsTable(sortedSkills, bundlesCfg) {
+  const skillMap = new Map(sortedSkills.map((s) => [s.name, s]));
+  const rendered = new Set();
+  const sections = [];
+
+  const renderRows = (skillList) => {
+    const rows = ['| Skill | Version | Description | Tags |', '|---|---|---|---|'];
+    for (const s of skillList) {
+      const desc = (s.description || '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+      const tags = (s.tags || []).slice(0, 4).join(', ');
+      rows.push(`| \`${s.name}\` | ${s.version} | ${desc} | ${tags} |`);
+    }
+    return rows.join('\n');
+  };
+
+  if (bundlesCfg && Array.isArray(bundlesCfg.bundles)) {
+    for (const b of bundlesCfg.bundles) {
+      const groupSkills = b.skills
+        .map((name) => skillMap.get(name))
+        .filter(Boolean)
+        .sort((a, bSkill) => a.name.localeCompare(bSkill.name));
+      if (groupSkills.length === 0) continue;
+      for (const s of groupSkills) rendered.add(s.name);
+      const heading = CATEGORY_TITLES[b.name] || `### 📦 ${b.displayName || b.name}`;
+      sections.push(`${heading}\n\n${renderRows(groupSkills)}`);
+    }
   }
-  return lines.join('\n');
+
+  const remaining = sortedSkills.filter((s) => !rendered.has(s.name));
+  if (remaining.length > 0) {
+    sections.push(`### 📦 Other Skills\n\n${renderRows(remaining)}`);
+  }
+
+  return sections.join('\n\n');
 }
 
 // ─── Main ───────────────────────────────────────────────────────
@@ -214,7 +246,7 @@ if (!process.env.ANTIGRAVITY_SKILLS_ROOT) {
     const prevReadme = readFileSync(README_PATH, 'utf8');
     const normalized = prevReadme.replace(/\r\n/g, '\n');
     let nextReadme = replaceMarkerBlock(normalized, 'BUNDLES-TABLE', renderBundlesTable(bundlesCfg, sortedSkills.length));
-    nextReadme = replaceMarkerBlock(nextReadme, 'SKILLS-TABLE', renderSkillsTable(sortedSkills));
+    nextReadme = replaceMarkerBlock(nextReadme, 'SKILLS-TABLE', renderSkillsTable(sortedSkills, bundlesCfg));
     if (nextReadme !== normalized) {
       writeFileSync(README_PATH, nextReadme);
       console.log(`  📖 Synced README.md tables (${sortedSkills.length} skills, ${bundlesCfg.bundles.length} suites)`);
