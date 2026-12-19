@@ -4,7 +4,7 @@ description: >
   Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff
   specs grounded in repo feasibility. Do NOT use for code reviews or feature plans.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   author: Fábio Ferreccio
   tags:
     - product-management
@@ -103,7 +103,7 @@ Select based on user request:
 3. Never accept "feature factory"
 4. Differentiate: problem vs. solution vs. symptom
 5. Ground effort and Confidence scores in actual repository inspection when available
-6. Detect inflated scope and lock explicit Non-Goals
+6. Detect inflated scope, lock explicit **Non-Goals**, and distinguish **Fog-of-War** (*"Not yet specified"* — in-scope unknowns that graduate as decisions resolve) from *"Out of scope"* (never graduates); cross-check PRD/Epic terminology against `GLOSSARY.md` when present.
 7. Interview stakeholders **one branch at a time** using the interactive `ask_question` UI component with `(Recommended)` first, brief *why*, and `"Not sure — log as gap"` fallback until zero blocking ambiguity remains; calibrate ceremony by Bet Size (`Small / Medium / Large`)
 8. Generate conflict-free multi-agent execution clarity for engineering upon GO
 9. Always estimate future maintenance cost alongside build cost

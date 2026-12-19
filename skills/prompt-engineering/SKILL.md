@@ -4,7 +4,7 @@ description: >
   Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with
   strict I/O contracts. Do NOT use for app code reviews or feature specs.
 metadata:
-  version: 1.1.1
+  version: 1.2.0
   author: Fábio Ferreccio
   tags:
     - prompt-engineering
@@ -57,8 +57,8 @@ Transform vague requests, weak prompts, and fragile multi-agent workflows into d
 Before producing final deliverables, simulate this sequence referencing `references/techniques.md` and `references/multi-agent-prompt-packs.md`:
 1. **Architect**: Selects optimal topology (Zero-Shot, CoT, Schema-Guided, or Multi-Agent Wave Pack).
 2. **Diagnostician**: Eliminates ambiguity, instruction collisions, and missing edge cases.
-3. **Orchestration Divider**: Splits overloaded monolithic prompts into Coordinator + Disjoint Worker Briefs + Adversarial Judge when complexity warrants it.
-4. **Optimizer**: Compresses prose into high-signal trees/checklists without losing precision.
+3. **Orchestration Divider**: Splits overloaded monolithic prompts into Coordinator + Disjoint Worker Briefs + Adversarial Judge, using real context boundaries (subagent dispatch/handoff) whenever visible downstream steps would trigger **premature completion**.
+4. **Optimizer**: Compresses prose into high-signal trees/checklists, collapses repeated triads into single pretrained **leading words**, rewrites pure prohibitions into positive target behaviors (**anti-negation**), and balances the **Two-Load Budget** (*Context Load* vs. *Cognitive Load*) across the 3-tier hierarchy (*in-file step → in-file reference → disclosed reference*).
 5. **Model Specialist**: Adapts syntax to OpenAI/GPT, Claude (XML tags), or Gemini/Antigravity (modular skills & structured tools).
 6. **Security Analyst & Evaluator**: Hardens against prompt injection and creates verification evals.
 

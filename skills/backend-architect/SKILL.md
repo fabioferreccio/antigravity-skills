@@ -4,7 +4,7 @@ description: >
   Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ,
   and observability. Do NOT use for standalone SQL tuning or frontend architecture.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: Fábio Ferreccio
   tags:
     - backend
@@ -135,9 +135,9 @@ Before proposing or editing backend code:
 3. Suggest safe semver-compatible patch/minor updates to the user before or alongside code modifications.
 
 ## Protocol 3: Scaffolding a Bounded Context / Module
-1. **Domain First**: Model Aggregate Root, Entities, and Value Objects. Enforce business invariants. Define Repository Ports.
+1. **Domain First**: Model Aggregate Root, Entities, and Value Objects. Enforce business invariants. Maintain `GLOSSARY.md` inline (with `_Avoid_` synonyms and code-vs-speech contradiction checks) and define SDK-style Repository Ports (specific typed methods per operation, never generic `request()` wrappers).
 2. **Application**: Write Use Cases (Commands/Queries) using pure TypeScript.
-3. **Unit Tests**: Test domain and use cases with zero mocks or in-memory fakes.
+3. **Seam-First Vertical-Slice TDD**: Agree on public test seams (what each catches/misses) before writing tests; enforce **vertical tracer-bullet slices** (ban horizontal slicing of all tests upfront) with zero mocks or contract-grounded in-memory fakes (preventing **Mock Drift**).
 4. **Infrastructure**: Implement Repository Ports via ORM Data Mappers, configure Redis cache or BullMQ workers if needed.
 5. **Presentation**: Implement Controller, Zod/Validation pipes, and RFC 7807 Exception Filters.
 6. **NestJS Module**: Wire dependencies using custom providers and Symbol tokens.

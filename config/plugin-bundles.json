@@ -12,9 +12,11 @@
       "skills": [
         "ai-onboarding",
         "feature-specification",
+        "interactive-tutor",
         "pr-craftsman",
         "product-manager",
-        "prompt-engineering"
+        "prompt-engineering",
+        "session-handoff"
       ],
       "suggestedPrompts": [
         "Use /feature-specification to interview me 1-by-1 and build a multi-agent execution plan",
@@ -43,6 +45,7 @@
       "displayName": "Ferreccio Quality Gate, Review & AppSec Suite",
       "description": "Proportional polyglot code review, adversarial bug sweeps, QA test strategy, OWASP AppSec auditing, release gating, and web pentesting.",
       "skills": [
+        "bug-diagnosis",
         "engineering-review",
         "qa-exploratory-testing",
         "web-pentest-agent"
@@ -76,6 +79,8 @@
       "description": "CI/CD platform engineering, Docker/Kubernetes homelab diagnostics, guided skill creation, and skill/registry auditing.",
       "skills": [
         "devops-agent",
+        "docs-architecture",
+        "issue-triage",
         "query-homelab-state",
         "skill-creator",
         "skill-registry-audit"

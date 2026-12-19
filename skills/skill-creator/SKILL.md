@@ -3,7 +3,7 @@ name: skill-creator
 description: Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when
   creating or adding a new skill. Do NOT use to audit existing skills or write app code.
 metadata:
-  version: 3.3.0
+  version: 3.4.0
   author: Fábio Ferreccio
   tags:
     - scaffolding
@@ -64,7 +64,7 @@ CONTEXT DECISION
 
 Interview the user in Portuguese about every relevant aspect of the skill until you reach a shared, unambiguous understanding — **with no fixed limit on the number of questions**.
 
-- **One question at a time:** Walk down each branch of the design tree, resolving dependencies between decisions one by one.
+- **One question at a time (or Frontier Round):** Walk down each branch of the design tree one by one; when multiple independent branches have settled prerequisites, you may batch them into a single numbered **Frontier Round** framed so replying `"yes"` accepts all `(Recommended)` defaults.
 - **Recommend an option:** For every question, provide your recommended answer (e.g., prefixed with `(Recommended)`).
 - **Explore before asking:** If a question can be answered by inspecting the repository, explore the codebase silently instead of asking the user.
 - **Use `ask_question`:** Prefer the `ask_question` tool when structured choices help resolve design decisions cleanly.
@@ -79,7 +79,7 @@ Before creating any files, verify the request satisfies **at least one** objecti
 
 ## Phase 3: Architecture & Deterministic Scaffolding
 
-1. Classify the architecture type and complexity level (1–5) following the Context Loading Graph. If a similar skill exists in `skills/`, skim 1 peer `SKILL.md` to align frontmatter and security conventions.
+1. Classify the architecture type, complexity level (1–5), and **invocation mode** (model-invoked vs. user-invoked `disable-model-invocation: true` for manual-only workflows so permanent context load stays minimal). If a similar skill exists in `skills/`, skim 1 peer `SKILL.md` to align frontmatter and security conventions.
 2. Run the deterministic scaffolder to create `skills/<skill-name>/` from `.agents/templates/`:
 
 ```bash
@@ -91,15 +91,16 @@ Never overwrite an existing skill directory unless the user explicitly approves 
 ## Phase 4: Content Authoring & Quality Gate (max 2 revisions)
 
 Load `references/conventions-and-safety.md` when verifying security profiles, frontmatter rules, or trust boundaries. Populate:
-1. **`SKILL.md`** — Lean kernel (< 200 lines), third-person `description` (< 200 chars) with explicit positive **and** negative boundaries (`Do NOT use for...`), clear constraints, and capped retry loops.
+1. **`SKILL.md`** — Lean kernel (< 200 lines), third-person `description` (< 200 chars) acting as a crisp **Context Pointer** (front-loaded leading word, 1 trigger per distinct branch without synonym bloat, explicit positive **and** negative boundaries `Do NOT use for...`), checkable completion criteria per step, positive-first phrasing, and capped retry loops.
 2. **`README.md`** — Purpose, When to Use / NOT to Use, installation (`workspace` + `global`), examples, limitations, and security table.
 3. **`examples/`** — At least 1 concrete, realistic usage example.
 4. **`tests/`** — Eval suite with happy path, edge/adversarial case (including prompt injection or broken input), false-positive case (must NOT trigger), and optional `routing.json` for structured trigger/mode assertions.
 5. **`scripts/` / `references/`** — Only if Level 3+ / Level 4+ and justified by real determinism or Progressive Disclosure.
 
 **Quality Gate Checklist:**
-- [ ] Precise triggering (positive + negative boundaries, `< 200 chars` description)
-- [ ] Token-efficient (`SKILL.md` < 200 lines, no redundant micro-files)
+- [ ] Precise triggering (positive + negative boundaries, `< 200 chars` context-pointer description, right invocation mode)
+- [ ] Token-efficient (`SKILL.md` < 200 lines, zero no-op sentences, no redundant micro-files)
+- [ ] Checkable completion criteria per step & positive-first phrasing (pair prohibitions with positive targets)
 - [ ] Deterministic work delegated to `scripts/` where appropriate
 - [ ] Trust boundaries (untrusted external data), anti-hallucination (`not provided` for missing inputs), & capped retry loops defined
 - [ ] Actionable, expert-grade utility on day 1

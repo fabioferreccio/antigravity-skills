@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ferreccio-engineering-suite",
   "displayName": "Ferreccio Engineering Suite",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Complete software engineering, autonomous scoping, modular design review, security, and QA suite.",
   "logo": "assets/logo.svg",
   "author": {

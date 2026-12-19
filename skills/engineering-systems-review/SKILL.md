@@ -5,7 +5,7 @@ description: >
   standards. Do NOT use for module refactoring, PR diffs, or database tuning.
 compatibility: Requires workspace read access to inspect repositories, pipelines, or ADRs.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: Fábio Ferreccio
   tags:
     - architecture
@@ -50,7 +50,7 @@ Assess distributed system architecture, ADRs, organizational technical standards
 ## Mode 1: System Architecture & ADRs
 1. Inspect existing ADRs, service boundaries, data flows, and failure modes in the repository.
 2. Evaluate scalability limits, single points of failure, domain coupling, and governance trade-offs.
-3. Produce an ADR review or system risk assessment with explicit assumptions, options, and reversibility notes.
+3. Produce an ADR review or system risk assessment with explicit assumptions, options, and reversibility notes. Apply the **3-Part ADR Gate** (recommend a new ADR only when *all three* hold: hard to reverse, surprising without context, and result of a real trade-off; keep ADRs concise and delete superseded ADRs since Git preserves history). Surface contradictions with existing ADRs only when real friction justifies reopening them.
 
 ## Mode 2: Org Scalability & Standards
 1. Inspect code duplication, shared package candidates, CI/CD pipelines, and onboarding friction across modules/repos.

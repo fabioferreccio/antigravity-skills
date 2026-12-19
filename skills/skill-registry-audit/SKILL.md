@@ -5,7 +5,7 @@ description: >
   and governance. Do NOT use to create new skills or review app code.
 compatibility: Requires Node.js >= 18 for inspect-skill.mjs and registry validation scripts.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Fábio Ferreccio
   tags:
     - audit
@@ -65,9 +65,9 @@ MODE DECISION
    ```
    In **DEEP** or **Registry Maintenance** mode, also run `pnpm run validate` and safe script checks (`--help`, `pnpm test`).
 2. **6-Pillar Evaluation (Score 0–10):**
-   - **Adherence & Triggering (20%):** Clear positive + negative boundaries (`<= 200 chars` local style target; `<= 1024 chars` portable spec)? Promised capabilities implemented?
-   - **Token & Context Efficiency (20%):** Effective Progressive Disclosure across Static, Dynamic, Execution, and Operational layers?
-   - **Architecture & Instructions (20%):** Clear hierarchy, zero contradictions, zero unreferenced dead files.
+   - **Adherence & Triggering (20%):** Crisp Context Pointer (`<= 200 chars` local target; `<= 1024 chars` portable spec), distinct branches without synonym bloat, explicit positive + negative boundaries, and appropriate invocation mode (`disable-model-invocation: true` for manual-only skills)?
+   - **Token & Context Efficiency (20%):** Effective Progressive Disclosure across Static, Dynamic, Execution, and Operational layers? Flag no-op sentences, sediment, environment-cache duplication (restating `package.json` or folder trees), and scattered rules that belong co-located.
+   - **Architecture & Instructions (20%):** Clear hierarchy, checkable step completion criteria (flag vague bounds that invite **premature completion** when downstream steps are visible), positive-first phrasing (pair prohibitions with positive targets), zero contradictions, and zero unreferenced dead files.
    - **Tooling & Determinism (15%):** Deterministic work delegated to `scripts/` with skill-relative paths?
    - **Security & Reliability (15%):** Trust boundaries (untrusted external data), anti-hallucination rules (explicit `not provided` for missing inputs), explicit confirmation before destructive/external writes, retry caps, no secrets.
    - **Market Differentiation (10%):** Value over zero-shot frontier models (network search ONLY in DEEP/Comparative mode).

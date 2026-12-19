@@ -5,7 +5,7 @@ description: >
   for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design.
 compatibility: Requires repository read/write access; optional git for commit archaeology.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: Fábio Ferreccio
   tags:
     - onboarding
@@ -57,10 +57,10 @@ Load files **only** when their phase activates (inline agent prompts if delegati
    - Cross-pollinate any existing AI configs without discarding user customizations; switch to **guide mode** if no repo is accessible.
 2. **Classification & Target Selection (Phase 2–3):** Present stack, complexity, maturity, verified commands, and legacy landmines in pt-BR; ask one question for target AI tools.
 3. **Generate Enforceable Configs (Phase 4):**
-   - Keep `AGENTS.md` (≤ 150 lines) as canonical truth with a **Mandatory Execution Contract**, **Golden-Path References (`file:line`)**, **Verified Commands**, and **Legacy Landmines**.
-   - Generate concise rule files (≤ 60 lines) using **Trigger → Must → Never → Verify** + repo `WRONG vs RIGHT` snippets (not vague prose), delegating syntax/formatting to linters and flagging missing mechanical CI/hook gates.
+   - Keep `AGENTS.md` (≤ 150 lines) as canonical truth with a **Mandatory Execution Contract**, **Golden-Path References (`file:line`)**, **Verified Commands**, and **Legacy Landmines** — apply **Environment-as-SSOT pruning** (never cache obvious folder trees or `package.json` listings; use 1-line context pointers for co-located module docs).
+   - Generate concise rule files (≤ 60 lines) using **Trigger → Must → Never → Verify** (always pairing every `Never` with a concrete positive `Must` target) + repo `WRONG vs RIGHT` snippets, delegating syntax/formatting to linters and flagging missing mechanical CI/hook gates.
    - Deduplicate `CLAUDE.md`, `GEMINI.md`, and tool files; configure `.antigravity/mcp.json` using `${ENV_VAR}` placeholders only.
-4. **Validate & Deliver (Phase 5–6):** Verify zero `{{placeholders}}`, real paths/commands, no secrets, and present the generated manifest + per-tool verification checklist in pt-BR.
+4. **Validate & Deliver (Phase 5–6):** Verify zero `{{placeholders}}`, real paths/commands, no secrets; for any newly added mechanical guardrail (linter, boundary check, hook), apply the **"Prove the Rules Bite"** protocol (*pass → deliberate violation fail → revert pass*); present the generated manifest + per-tool verification checklist in pt-BR.
 
 # Constraints
 
