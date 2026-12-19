@@ -66,12 +66,12 @@ npx github:fabioferreccio/antigravity-skills plugin install ferreccio-backend-da
 <!-- AUTO-GENERATED:BUNDLES-TABLE:START -->
 | Antigravity Plugin Bundle | Type | Skills | Focus |
 |---|---|---|---|
-| **`ferreccio-engineering-suite`** | Master Plugin | **All 29 catalog skills** | Complete software engineering, autonomous scoping, modular design review, security, and QA suite. |
-| **`ferreccio-scoping-sdd`** | Thematic Suite | **6** | `ai-onboarding`, `feature-specification`, `pr-craftsman`, `product-manager`, `prompt-engineering`, `session-handoff` |
+| **`ferreccio-engineering-suite`** | Master Plugin | **All 31 catalog skills** | Complete software engineering, autonomous scoping, modular design review, security, and QA suite. |
+| **`ferreccio-scoping-sdd`** | Thematic Suite | **7** | `ai-onboarding`, `feature-specification`, `interactive-tutor`, `pr-craftsman`, `product-manager`, `prompt-engineering`, `session-handoff` |
 | **`ferreccio-backend-data`** | Thematic Suite | **4** | `backend-architect`, `database-engineering`, `engineering-systems-review`, `software-design-review` |
 | **`ferreccio-quality-security`** | Thematic Suite | **4** | `bug-diagnosis`, `engineering-review`, `qa-exploratory-testing`, `web-pentest-agent` |
 | **`ferreccio-frontend-media`** | Thematic Suite | **5** | `brand-and-print-production`, `frontend-architect`, `image-processing-and-vectorization`, `presentation-and-media-production`, `product-design-ux` |
-| **`ferreccio-devops-governance`** | Thematic Suite | **5** | `devops-agent`, `issue-triage`, `query-homelab-state`, `skill-creator`, `skill-registry-audit` |
+| **`ferreccio-devops-governance`** | Thematic Suite | **6** | `devops-agent`, `docs-architecture`, `issue-triage`, `query-homelab-state`, `skill-creator`, `skill-registry-audit` |
 | **`ferreccio-local-mcp`** | Thematic Suite | **5** | `apply-structural-patch`, `execute-in-sandbox`, `explore-codebase-ast`, `local-ai-orchestrator`, `read-file-chunked` |
 <!-- AUTO-GENERATED:BUNDLES-TABLE:END -->
 
@@ -188,6 +188,7 @@ npx github:fabioferreccio/antigravity-skills install software-design-review --se
 |---|---|---|---|
 | `ai-onboarding` | 1.2.0 | Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design. | onboarding, initialization, multi-tool, ai-config |
 | `feature-specification` | 1.2.0 | Clarifies ambiguous scope, authors specs and multi-agent plans, and extracts retrospective learnings. Do NOT use for product prioritization or PR code reviews. | scoping, specification, sdd, planning |
+| `interactive-tutor` | 1.0.0 | Runs stateful multi-session interactive tutoring workspaces with verified resources, ZPD learning records, and retrieval-practice lessons. Do NOT use for quick Q&A or app docs. | learning, pedagogy, tutoring, onboarding |
 | `pr-craftsman` | 1.2.0 | Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors, and draft visual PR summaries. Do NOT use for full bug/security code reviews. | pull-request, blast-radius, one-way-door, mermaid |
 | `product-manager` | 1.4.0 | Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans. | product-management, discovery, prioritization, strategy |
 | `prompt-engineering` | 1.2.0 | Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with strict I/O contracts. Do NOT use for app code reviews or feature specs. | prompt-engineering, optimization, multi-agent, orchestration |
@@ -226,6 +227,7 @@ npx github:fabioferreccio/antigravity-skills install software-design-review --se
 | Skill | Version | Description | Tags |
 |---|---|---|---|
 | `devops-agent` | 1.1.0 | Designs CI/CD pipelines, IaC, observability, and platform resilience workflows. Do NOT use for read-only container status checks or Docker test sandboxes. | devops, sre, automation, cicd |
+| `docs-architecture` | 1.0.0 | Designs single-home documentation sites with acyclic learning graphs and automated CI verification checks. Do NOT use for interactive tutoring or PR descriptions. | documentation, docs-as-code, information-architecture, ci-checks |
 | `issue-triage` | 1.0.0 | Triages incoming issues and external PRs via state machine, redundancy and out-of-scope checks, and durable Agent Briefs. Do NOT use for PR summaries or PRDs. | triage, issues, pull-requests, maintainer |
 | `query-homelab-state` | 1.0.1 | Queries read-only container health, CPU/RAM metrics, and truncated logs via Docker or kubectl. Do NOT use for CI/CD pipeline design or mutating infrastructure. | devops, monitoring, docker, kubernetes |
 | `skill-creator` | 3.4.0 | Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code. | scaffolding, creation, automation, meta-skill |

@@ -221,7 +221,7 @@ if (!process.env.ANTIGRAVITY_SKILLS_ROOT) {
       m.description = masterDesc;
       m.metadata = m.metadata || {};
       m.metadata.version = packageVersion;
-      m.metadata.description = `Ferreccio Engineering Suite — dual Antigravity & Claude Code plugin bundling ${sortedSkills.length} production-grade skills.`;
+      m.metadata.description = 'Ferreccio Engineering Suite — dual Antigravity & Claude Code plugin bundling production-grade skills.';
       if (Array.isArray(m.plugins) && m.plugins[0]) {
         m.plugins[0].version = packageVersion;
         m.plugins[0].description = masterDesc;

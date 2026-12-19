@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`bug-diagnosis` (v1.0.0)**: New phase-gated, feedback-loop-first debugging & performance regression skill (10-step reproduction ladder, one-cut minimization, 3–5 falsifiable ranked hypotheses, tagged `[DEBUG-*]` instrumentation, correct-seam regression gate, and secret redaction).
 - **`session-handoff` (v1.0.0)**: New ephemeral OS-temp handoff brief generator (timestamped, secret-redacted, zero-duplication, with temporal decay warnings and suggested skills) plus a 5-step Phase-Boundary Context Hygiene decision tree (`Continue → Clear → Handoff → Subagent → Compact`).
 - **`issue-triage` (v1.0.0)**: New incoming issue & external PR triage skill with a 5-state machine, domain-concept redundancy checks, `.out-of-scope/` institutional memory, claim verification, and durable path-free Agent Briefs.
+- **`interactive-tutor` (v1.0.0)**: New stateful multi-session interactive tutoring skill with `MISSION.md`, verified `RESOURCES.md`, ZPD `learning-records/`, single-win interactive HTML lessons, and retrieval-practice quizzes.
+- **`docs-architecture` (v1.0.0)**: New docs-as-code information architecture skill enforcing single-home `Quick start` / `Learn` (acyclic, zero forward mentions) / `Guides` / `Reference` structure and 5 deterministic CI verification checks.
 
 ### Changed
 - **Categorized `README.md` Catalog (`scripts/sync-catalog.js`)**: Reorganized the auto-generated Available Skills section into 6 thematic categories (Scoping & Productivity, Backend & Architecture, Quality & Debugging, Frontend & Media, DevOps & Governance, Local AI & Token Optimization) with compact tag previews.

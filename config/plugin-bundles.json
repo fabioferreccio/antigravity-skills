@@ -12,6 +12,7 @@
       "skills": [
         "ai-onboarding",
         "feature-specification",
+        "interactive-tutor",
         "pr-craftsman",
         "product-manager",
         "prompt-engineering",
@@ -78,6 +79,7 @@
       "description": "CI/CD platform engineering, Docker/Kubernetes homelab diagnostics, guided skill creation, and skill/registry auditing.",
       "skills": [
         "devops-agent",
+        "docs-architecture",
         "issue-triage",
         "query-homelab-state",
         "skill-creator",
