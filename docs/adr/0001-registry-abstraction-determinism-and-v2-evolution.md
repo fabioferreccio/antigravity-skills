@@ -1,6 +1,6 @@
 # ADR-0001: Registry Abstraction, Determinism, and Non-Breaking `v2.x` Evolution
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-19
 - **Deciders:** Repository Maintainers
 - **Versioning Policy:** Strictly non-breaking minor releases within `v2.x` (`v2.3.0` → `v2.6.0`). No breaking changes and no premature major jump to `v3.0.0`.
@@ -25,9 +25,9 @@ While end-to-end engineering coverage is now complete, a critical architectural 
 We will evolve the registry through **four strictly backward-compatible `v2.x` minor releases**, preserving all existing skill names, CLI commands, and plugin bundle contracts:
 
 ### `v2.3.0` — Abstraction, Vendor-Agnostic Core & Context-Load Pruning
-- **Decouple vendor/client specifics:** Move niche vendor/client references out of core skill kernels into optional on-demand `references/` (or examples), keeping core `SKILL.md` files 100% stack- and vendor-agnostic.
+- **Agnostic Core + On-Demand Stack/Vendor References (Zero Breaking Changes):** Keep every skill kernel (`SKILL.md`) 100% stack- and vendor-agnostic, moving specific stack/vendor details (e.g., NestJS, `yuno-sdk`, `sdkgen`) into on-demand `references/` so existing capabilities remain available without bloating the core.
 - **Context-Pointer Trigger Discipline:** Prune redundant synonym triggers in older skills to **5–7 distinct branch triggers** per skill.
-- **Two-Load Budget Optimization:** Audit all 31 skills and apply `disable-model-invocation: true` where appropriate for strictly manual-only workflows to minimize permanent context load.
+- **Selective Invocation Policy (`disable-model-invocation: true`):** Apply `disable-model-invocation: true` **only** to strictly manual/meta workflows (`skill-creator`, `skill-registry-audit`, `ai-onboarding`, `session-handoff`), keeping all other skills model-invoked across Antigravity, Claude Code, and Codex.
 - **Sediment & Anti-Negation Cleanup:** Remove model-default no-op sentences and pair every prohibition (`Never`) with a concrete positive target (`Must`).
 
 ### `v2.4.0` — Deterministic Tooling in `scripts/`
@@ -37,13 +37,13 @@ We will evolve the registry through **four strictly backward-compatible `v2.x` m
   - `docs-architecture/scripts/`: Internal relative-link resolver and public-export coverage checker.
   - `pr-craftsman` / `software-design-review`: Deterministic `git log` churn-hotspot and untested-surface collector.
 
-### `v2.5.0` — Automated Routing Evals & CI Collision Gate
+### `v2.5.0` — Deterministic Routing Evals & CI Collision Gate
 - Standardize `tests/routing.json` across all 31 skills (covering Happy Path, Edge/Adversarial, and False Positive cases naming the expected neighboring skill).
-- Add `pnpm run test:routing` to CI to detect trigger/tag collisions, missing negative boundaries, or description regressions automatically.
+- Add a **100% deterministic `pnpm run test:routing`** gate in CI (zero LLM cost, zero API keys required) to validate `routing.json` schemas, detect trigger/tag collisions across skills, and enforce negative boundaries and `<= 200`-char descriptions.
 - Run a full `/skill-registry-audit` (Registry + DEEP on flagship skills) targeting `>= 9.0 / 10` weighted score and `0` P0/P1 findings.
 
-### `v2.6.0` — Long-Term Registry Governance & Healthy Ceiling
-- Formalize a **Healthy Ceiling Policy (~30–35 skills)**: new standalone skills require passing the `/skill-creator` Skill Fit Test and proving strict orthogonality; otherwise, new capabilities are added as **modes** or **on-demand `references/`** inside existing skills.
+### `v2.6.0` — Long-Term Registry Governance & Healthy Ceiling (Soft Cap)
+- Formalize a **Healthy Ceiling Soft-Cap Policy (~30–35 skills)** enforced through the `/skill-creator` Skill Fit Test and PR review (not a hard CI blocker): prefer adding new **modes** or on-demand `references/` to existing skills before introducing a new standalone skill.
 - Keep `pnpm run catalog:sync` as the single source of truth for `.agents/catalog.json`, multi-client plugin manifests, and the categorized root `README.md`.
 
 ---
