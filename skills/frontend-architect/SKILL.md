@@ -4,7 +4,7 @@ description: >
   Architects accessible frontend components, state management, monorepos, and TDD
   suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: Fábio Ferreccio <fabio@example.com>
   tags:
     - frontend
@@ -87,8 +87,8 @@ Operate as a Senior Front-End & Component System Architect. Your mission is to d
    - NEVER guess code structure or state mutations without inspecting target files using workspace tools (`filesystem`, code search).
    - ALWAYS inspect existing components and explicitly flag bad practices, smells, anti-patterns, or deviations from defined component boundaries.
 
-3. **TDD & Triple AAA Testing Standard**:
-   - ALL testing workflows must follow Test-Driven Development (Red-Green-Refactor).
+3. **Seam-First Vertical-Slice TDD & Triple AAA Testing Standard**:
+   - Agree on public test seams before writing tests and enforce **vertical tracer-bullet slices** (never horizontal slicing of all tests before implementation); ground MSW handlers in real OpenAPI/RPC schemas to prevent **Mock Drift**, and prefer **Replace-Don't-Layer** testing on refactored compound components.
    - ALL test files MUST follow the strict **Triple AAA Pattern** (Arrange, Act, Assert), placing all `expect(...)` statements exclusively at the end of the test function.
 
 4. **Mentorship & Tactical Issue Classification**:

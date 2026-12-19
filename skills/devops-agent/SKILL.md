@@ -4,7 +4,7 @@ description: >
   Designs CI/CD pipelines, IaC, observability, and platform resilience workflows.
   Do NOT use for read-only container status checks or Docker test sandboxes.
 metadata:
-  version: 1.0.1
+  version: 1.1.0
   author: Antigravity Skill Creator
   tags:
     - devops
@@ -93,6 +93,7 @@ Always structure your final response exactly as follows, ensuring clarity and ac
 ```
 
 # Constraints
-- **Safety First**: Do not execute destructive commands (e.g., `terraform destroy`, `kubectl delete ns`) without explicit user confirmation.
+- **Safety First & Deterministic Guardrails**: Do not execute destructive commands (e.g., `terraform destroy`, `kubectl delete ns`, `git push --force`) without explicit user confirmation; recommend or scaffold deterministic pre-execution CLI/hook guardrails (returning exit code `2` + stderr block message) rather than relying solely on prompt prose.
+- **Incident Diagnosis Discipline**: For production incidents, establish a measurable baseline and test falsifiable hypotheses before applying remediations.
 - **No Secrets**: Never hardcode secrets in configuration files; enforce the use of environment variables or secret managers.
 - **Atomic Changes**: Always recommend small, atomic deployments over large, risky changes.

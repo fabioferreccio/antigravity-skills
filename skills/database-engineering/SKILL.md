@@ -5,7 +5,7 @@ description: >
   locks, and rollback. Do NOT use for application code review or backend service design.
 compatibility: Requires workspace read access to schemas, queries, or migration files.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: Fábio Ferreccio
   tags:
     - database
@@ -52,7 +52,7 @@ Load supporting files **only** when the matching mode activates:
 ## Mode 1: Query & Schema Performance
 1. Inspect the query, schema, ORM definitions, and any provided `EXPLAIN ANALYZE` or lock metrics.
 2. Identify sequential scans, missing/redundant indexes, N+1 loops, implicit type casts, skew, or transaction/lock contention.
-3. Evaluate read vs. write trade-offs and propose incremental, reversible changes with rollback SQL.
+3. Evaluate read vs. write trade-offs using **differential baseline measurement** (compare baseline vs. proposed `EXPLAIN ANALYZE` plan/timing) and propose incremental, reversible changes with rollback SQL.
 
 ## Mode 2: Migration Safety & Rollback
 1. Parse the migration (Knex, Prisma, TypeORM, Sequelize, Django, Rails, or raw SQL) into equivalent DDL operations.

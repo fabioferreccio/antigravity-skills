@@ -1,7 +1,7 @@
 {
   "version": "2.1.1",
-  "generated": "2026-12-19T11:20:13.465Z",
-  "total_skills": 27,
+  "generated": "2026-12-19T11:21:25.175Z",
+  "total_skills": 29,
   "skills": [
     {
       "name": "ai-onboarding",
@@ -45,7 +45,7 @@
     },
     {
       "name": "backend-architect",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ, and observability. Do NOT use for standalone SQL tuning or frontend architecture.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -120,7 +120,7 @@
     },
     {
       "name": "database-engineering",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Analyzes SQL queries, schema integrity, and database migrations for safety, locks, and rollback. Do NOT use for application code review or backend service design.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -141,7 +141,7 @@
     },
     {
       "name": "devops-agent",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Designs CI/CD pipelines, IaC, observability, and platform resilience workflows. Do NOT use for read-only container status checks or Docker test sandboxes.",
       "author": "Antigravity Skill Creator",
       "tags": [
@@ -182,7 +182,7 @@
     },
     {
       "name": "engineering-systems-review",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Evaluates system architecture, ADRs, cross-team patterns, and technical standards. Do NOT use for module refactoring, PR diffs, or database tuning.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -264,7 +264,7 @@
     },
     {
       "name": "frontend-architect",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Architects accessible frontend components, state management, monorepos, and TDD suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.",
       "author": "Fábio Ferreccio <fabio@example.com>",
       "tags": [
@@ -303,6 +303,27 @@
       ],
       "scope": "workspace",
       "path": "skills/image-processing-and-vectorization",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
+    {
+      "name": "issue-triage",
+      "version": "1.0.0",
+      "description": "Triages incoming issues and external PRs via state machine, redundancy and out-of-scope checks, and durable Agent Briefs. Do NOT use for PR summaries or PRDs.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "triage",
+        "issues",
+        "pull-requests",
+        "maintainer",
+        "agent-brief",
+        "governance"
+      ],
+      "scope": "workspace",
+      "path": "skills/issue-triage",
       "security": {
         "network": false,
         "filesystem": "read-write",
@@ -372,7 +393,7 @@
     },
     {
       "name": "product-design-ux",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Guides UX discovery, multi-path ideation, navigable code prototyping, and user research synthesis. Do NOT use for React/CSS engineering or print/brand assets.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -393,7 +414,7 @@
     },
     {
       "name": "product-manager",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "description": "Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -435,7 +456,7 @@
     },
     {
       "name": "qa-exploratory-testing",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Designs exploratory test charters, risk-based test matrices, formal test-design cases, and E2E/visual failure triage. Do NOT use for static code reviews or unit-test scaffolding.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -491,6 +512,26 @@
       "security": {
         "network": false,
         "filesystem": "read",
+        "terminal": "sandboxed"
+      }
+    },
+    {
+      "name": "session-handoff",
+      "version": "1.0.0",
+      "description": "Packages active conversations into ephemeral, redacted handoff briefs and guides phase-boundary context hygiene. Do NOT use for writing feature specs or PR summaries.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "handoff",
+        "context-hygiene",
+        "productivity",
+        "session-transfer",
+        "multi-session"
+      ],
+      "scope": "workspace",
+      "path": "skills/session-handoff",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
         "terminal": "sandboxed"
       }
     },

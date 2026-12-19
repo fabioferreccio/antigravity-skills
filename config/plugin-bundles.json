@@ -14,7 +14,8 @@
         "feature-specification",
         "pr-craftsman",
         "product-manager",
-        "prompt-engineering"
+        "prompt-engineering",
+        "session-handoff"
       ],
       "suggestedPrompts": [
         "Use /feature-specification to interview me 1-by-1 and build a multi-agent execution plan",
@@ -77,6 +78,7 @@
       "description": "CI/CD platform engineering, Docker/Kubernetes homelab diagnostics, guided skill creation, and skill/registry auditing.",
       "skills": [
         "devops-agent",
+        "issue-triage",
         "query-homelab-state",
         "skill-creator",
         "skill-registry-audit"
