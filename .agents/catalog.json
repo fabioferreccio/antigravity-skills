@@ -1,11 +1,11 @@
 {
   "version": "2.1.1",
-  "generated": "2026-12-18T11:32:55.892Z",
+  "generated": "2026-12-19T11:19:09.242Z",
   "total_skills": 26,
   "skills": [
     {
       "name": "ai-onboarding",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -394,7 +394,7 @@
     },
     {
       "name": "prompt-engineering",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with strict I/O contracts. Do NOT use for app code reviews or feature specs.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -475,7 +475,7 @@
     },
     {
       "name": "skill-creator",
-      "version": "3.3.0",
+      "version": "3.4.0",
       "description": "Designs, scaffolds, and validates new Antigravity Skills in `skills/<name>/`. Use when creating or adding a new skill. Do NOT use to audit existing skills or write app code.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -495,7 +495,7 @@
     },
     {
       "name": "skill-registry-audit",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Audits Agent Skills and maintains the skills registry for quality, token efficiency, and governance. Do NOT use to create new skills or review app code.",
       "author": "Fábio Ferreccio",
       "tags": [
