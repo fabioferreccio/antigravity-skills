@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **`prompt-engineering` (v1.3.0)**: Added universal **Hybrid Pre-Prompt Refiner** mode (fast-track execution for clear requests, preview-and-confirm for complex/ambiguous requests) and expanded the modular Progressive Disclosure knowledge base with 2024–2026 techniques (`references/techniques.md`: Reasoning-Model Goal-First, CoVe, CoD, Self-Refine, Meta-Prompting, ReAct, Structured Outputs; new `references/context-and-model-guides.md`: Context Engineering, Prompt Caching, Lost-in-the-Middle, updated OpenAI/Claude/Gemini guides, and Prompt Injection hardening).
+
 ## [2.2.0] - 2026-12-19
 
 ### Added

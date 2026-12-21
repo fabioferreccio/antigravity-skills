@@ -191,7 +191,7 @@ npx github:fabioferreccio/antigravity-skills install software-design-review --se
 | `interactive-tutor` | 1.0.0 | Runs stateful multi-session interactive tutoring workspaces with verified resources, ZPD learning records, and retrieval-practice lessons. Do NOT use for quick Q&A or app docs. | learning, pedagogy, tutoring, onboarding |
 | `pr-craftsman` | 1.2.0 | Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors, and draft visual PR summaries. Do NOT use for full bug/security code reviews. | pull-request, blast-radius, one-way-door, mermaid |
 | `product-manager` | 1.4.0 | Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans. | product-management, discovery, prioritization, strategy |
-| `prompt-engineering` | 1.2.0 | Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with strict I/O contracts. Do NOT use for app code reviews or feature specs. | prompt-engineering, optimization, multi-agent, orchestration |
+| `prompt-engineering` | 1.3.0 | Refines any prompt as a hybrid pre-prompt and designs single-LLM or multi-agent prompt architectures using modern techniques. Do NOT use for app code reviews or feature specs. | prompt-engineering, pre-prompt, meta-prompting, context-engineering |
 | `session-handoff` | 1.0.0 | Packages active conversations into ephemeral, redacted handoff briefs and guides phase-boundary context hygiene. Do NOT use for writing feature specs or PR summaries. | handoff, context-hygiene, productivity, session-transfer |
 
 ### 🏗️ Backend, Architecture & Data
