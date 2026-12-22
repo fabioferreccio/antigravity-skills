@@ -1,6 +1,6 @@
 {
   "version": "2.2.0",
-  "generated": "2026-12-21T14:27:30.428Z",
+  "generated": "2026-12-22T12:16:39.242Z",
   "total_skills": 31,
   "skills": [
     {
@@ -456,14 +456,17 @@
     },
     {
       "name": "product-manager",
-      "version": "1.4.0",
-      "description": "Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans.",
+      "version": "2.0.0",
+      "description": "Guides field discovery, product behavior design, vertical value slicing, SemVer release planning, and engineering handoffs. Do NOT use for code reviews or coding.",
       "author": "Fábio Ferreccio",
       "tags": [
         "product-management",
         "discovery",
+        "field-research",
+        "product-thinking",
+        "semver",
+        "impact-first",
         "prioritization",
-        "strategy",
         "prd",
         "backlog",
         "multi-agent-handoff"
@@ -471,7 +474,7 @@
       "scope": "workspace",
       "path": "skills/product-manager",
       "security": {
-        "network": false,
+        "network": true,
         "filesystem": "read-write",
         "terminal": "sandboxed"
       }

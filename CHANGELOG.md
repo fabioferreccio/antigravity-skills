@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **`product-manager` (v2.0.0)**: Major upgrade adding active **Field Research / Market Discovery** (`network: true` + `web_search` with untrusted-data boundary), **Impact-First & Matt LeMay Pragmatism** (`Goals → Bets → Work`, Riskiest Assumption Test / RAT, 1-Page Bet Brief, constructive trade-off framing, explicit Context Loading Graph, and verifiable Phase Exit Gates), deep **Product Thinking & Behavior Specification** (`references/product-thinking-and-discovery.md`), **Vertical Value Slicing & Scope Discipline**, and strict **SemVer + Release Lifecycle Governance** (`0.x.y`, `X.0.0`, `X.Y.0`, `X.Y.Z` + `alpha`/`beta`/`rc`/Official GA in `references/semver-and-value-slicing.md`).
 - **`prompt-engineering` (v1.3.0)**: Added universal **Hybrid Pre-Prompt Refiner** mode (fast-track execution for clear requests, preview-and-confirm for complex/ambiguous requests) and expanded the modular Progressive Disclosure knowledge base with 2024–2026 techniques (`references/techniques.md`: Reasoning-Model Goal-First, CoVe, CoD, Self-Refine, Meta-Prompting, ReAct, Structured Outputs; new `references/context-and-model-guides.md`: Context Engineering, Prompt Caching, Lost-in-the-Middle, updated OpenAI/Claude/Gemini guides, and Prompt Injection hardening).
 
 ## [2.2.0] - 2026-12-19
