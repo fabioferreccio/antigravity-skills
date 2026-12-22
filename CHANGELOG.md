@@ -7,7 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`delivery-manager` (v1.0.0)**: New delivery & flow specialist skill grounded in *Actionable Agile Metrics* (Vacanti), *Kanban* (Anderson), *Accelerate* (DORA), *Scrum* (Sutherland), *PMBOK 7*, and *The Mythical Man-Month* (Brooks).
+- **`engineering-manager` (v1.0.0)**: New engineering leadership & org-systems skill grounded in *The Manager's Path* (Fournier), *An Elegant Puzzle* (Larson), and *Empowered* (Cagan & Jones).
+- **`ai-engineer` (v1.0.0)**: New end-to-end AI/ML systems engineering skill (RAG, evals, fine-tuning vs. prompting, guardrails, drift) grounded in *AI Engineering* & *Designing ML Systems* (Chip Huyen) and *Hands-On Machine Learning* (Géron), complementing `prompt-engineering`.
+
 ### Changed
+- **Bibliographic Specialist Upgrade (10 Existing Skills)**:
+  - `backend-architect` (v1.4.0): Added `references/distributed-and-integration-patterns.md` covering **Saga Pattern** (Orchestration vs. Choreography), **Temporal** durable execution, DDIA, DDD, PoEAA, EIP, and Building Microservices.
+  - `engineering-systems-review` (v1.2.0): Added `references/architecture-fitness-and-capacity.md` (*Architectural Fitness Functions*, *Back-of-the-Envelope Capacity Estimation*, DDIA, and Saga/Temporal evaluation).
+  - `database-engineering` (v1.2.0): Added `references/ddia-storage-and-isolation.md` (B-Tree vs. LSM-Tree, isolation levels, Write Skew / Lost Updates, Outbox & replication lag).
+  - `software-design-review` (v1.2.0): Added PoEAA & Pragmatic heuristics (*Domain Model vs. Transaction Script*, *Law of Demeter*, *Tell Don't Ask*, *Orthogonality*).
+  - `frontend-architect` (v1.4.0): Added `references/design-system-and-ui-craft.md` (*Atomic Design*, *Design Systems*, *Expressive Design Systems*, *Refactoring UI*, *YDKJS Yet*, *Learning React*).
+  - `product-design-ux` (v1.2.0): Added `references/usability-and-grid-heuristics.md` (*Don't Make Me Think*, *The Design of Everyday Things*, *Grid Systems*).
+  - `feature-specification` (v1.3.0): Added flow predictability (*Actionable Agile Metrics*), *Brooks's Law / Conceptual Integrity*, and *PMBOK 7* tailoring.
+  - `devops-agent` (v1.2.0): Integrated *Accelerate* DORA 4 Metrics evaluation gate.
+  - `prompt-engineering` (v1.4.0): Added *AI Engineering* Evaluation-Driven Prompting and explicit boundary delegating full AI/ML system architecture to `ai-engineer`.
+  - `product-manager` (v2.0.0): Enriched discovery with Opportunity Solution Tree (Torres), 4 Product Risks (Cagan), and PMF Pyramid (Olsen).
 - **`product-manager` (v2.0.0)**: Major upgrade adding active **Field Research / Market Discovery** (`network: true` + `web_search` with untrusted-data boundary), **Impact-First & Matt LeMay Pragmatism** (`Goals → Bets → Work`, Riskiest Assumption Test / RAT, 1-Page Bet Brief, constructive trade-off framing, explicit Context Loading Graph, and verifiable Phase Exit Gates), deep **Product Thinking & Behavior Specification** (`references/product-thinking-and-discovery.md`), **Vertical Value Slicing & Scope Discipline**, and strict **SemVer + Release Lifecycle Governance** (`0.x.y`, `X.0.0`, `X.Y.0`, `X.Y.Z` + `alpha`/`beta`/`rc`/Official GA in `references/semver-and-value-slicing.md`).
 - **`prompt-engineering` (v1.3.0)**: Added universal **Hybrid Pre-Prompt Refiner** mode (fast-track execution for clear requests, preview-and-confirm for complex/ambiguous requests) and expanded the modular Progressive Disclosure knowledge base with 2024–2026 techniques (`references/techniques.md`: Reasoning-Model Goal-First, CoVe, CoD, Self-Refine, Meta-Prompting, ReAct, Structured Outputs; new `references/context-and-model-guides.md`: Context Engineering, Prompt Caching, Lost-in-the-Middle, updated OpenAI/Claude/Gemini guides, and Prompt Injection hardening).
 
