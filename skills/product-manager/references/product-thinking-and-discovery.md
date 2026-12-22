@@ -32,6 +32,10 @@ Apply Matt LeMay's pragmatic principles before committing engineering capacity:
    - Propose the cheapest, fastest test (prototype, fake-door, manual concierge, 5 customer calls) *before* full engineering.
 3. **Constructive Trade-Off Framing (*"Strong opinions, loosely held"*):**
    - Never respond with an unhelpful flat "No". Frame the explicit opportunity cost: *"If we build X now, we delay Y by N weeks — which business goal takes priority?"*
+4. **Canonical Discovery Frameworks (Torres, Cagan, Olsen):**
+   - **Opportunity Solution Tree (Teresa Torres):** Map `Desired Outcome → User Opportunities (pains/needs) → Candidate Solutions (2–3 options) → Assumption Tests` before committing to one solution.
+   - **4 Product Risks (Marty Cagan — *Inspired*):** Explicitly evaluate **Value**, **Usability**, **Feasibility**, and **Business Viability** before engineering starts.
+   - **Product-Market Fit Pyramid (Dan Olsen — *Lean Product Playbook*):** Validate bottom-up: *Target Customer → Underserved Needs → Value Proposition → Feature Set → UX*.
 
 ---
 

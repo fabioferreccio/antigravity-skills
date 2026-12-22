@@ -5,7 +5,7 @@ description: >
   standards. Do NOT use for module refactoring, PR diffs, or database tuning.
 compatibility: Requires workspace read access to inspect repositories, pipelines, or ADRs.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Fábio Ferreccio
   tags:
     - architecture
@@ -42,7 +42,7 @@ Assess distributed system architecture, ADRs, organizational technical standards
 
 | Mode | Trigger | Load On Demand |
 |---|---|---|
-| **System Architecture & ADRs** | ADRs, domain boundaries, distributed scale, systemic risks | `references/enterprise-principles.md`, `references/enterprise-anti-patterns.md`, `references/enterprise-artifacts.md`, `references/enterprise-templates.md`, `graph/enterprise-heuristics.yaml`, `graph/enterprise-ontology.yaml`, `graph/enterprise-workflows.yaml` |
+| **System Architecture & ADRs** | ADRs, domain boundaries, distributed scale, systemic risks, Saga/Temporal | `references/enterprise-principles.md`, `references/enterprise-anti-patterns.md`, `references/enterprise-artifacts.md`, `references/enterprise-templates.md`, `references/architecture-fitness-and-capacity.md`, `graph/enterprise-heuristics.yaml`, `graph/enterprise-ontology.yaml`, `graph/enterprise-workflows.yaml` |
 | **Org Scalability & Standards** | Cross-team duplication, shared libs, tech debt, delivery bottlenecks | `references/staff-principles.md`, `references/staff-anti-patterns.md`, `references/staff-templates.md`, `graph/staff-heuristics.yaml` |
 
 # Modes & Procedure

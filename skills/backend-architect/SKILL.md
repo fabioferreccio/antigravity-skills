@@ -4,7 +4,7 @@ description: >
   Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ,
   and observability. Do NOT use for standalone SQL tuning or frontend architecture.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   author: Fábio Ferreccio
   tags:
     - backend
@@ -85,6 +85,7 @@ To optimize token usage and accuracy, read reference files on-demand using `view
 | `references/redis-cache-and-messaging.md` | Redis caching, BullMQ queues/workers, Dead Letter Queues, Pub/Sub | Caching strategies, asynchronous processing, background tasks |
 | `references/resilience-and-availability.md` | Terminus probes, graceful shutdown, Throttler with Redis, memory limits | Health checks, connection pools, rate limiting, crash prevention |
 | `references/resilience-and-patterns.md` | Transactional Outbox, Result Pattern, Idempotency, Circuit Breakers | Distributed reliability and fault-tolerant workflows |
+| `references/distributed-and-integration-patterns.md` | Saga Pattern (Orchestration/Choreography), Temporal durable execution, DDIA, EIP, ACL | Multi-service workflows, long-running sagas, Temporal, enterprise integration |
 | `references/security-and-observability.md` | Pino logging, OpenTelemetry, LGPD/GDPR/PCI DSS redaction, RBAC | Tracing, structured logs, data privacy, authentication/guards |
 | `references/monorepo-and-tooling.md` | Turborepo/Nx change-based deploy, dependency-cruiser, Biome/ESLint | Multi-package repositories, CI/CD change filtering, linting |
 

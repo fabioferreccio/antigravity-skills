@@ -5,7 +5,7 @@ description: >
   locks, and rollback. Do NOT use for application code review or backend service design.
 compatibility: Requires workspace read access to schemas, queries, or migration files.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Fábio Ferreccio
   tags:
     - database
@@ -44,7 +44,7 @@ Load supporting files **only** when the matching mode activates:
 
 | Mode | Trigger | Load On Demand |
 |---|---|---|
-| **Query & Schema Performance** | Slow queries, `EXPLAIN`, N+1, indexes, partitioning | `references/dba-principles.md`, `graph/dba-heuristics.yaml` |
+| **Query & Schema Performance** | Slow queries, `EXPLAIN`, N+1, indexes, partitioning, isolation/anomalies | `references/dba-principles.md`, `references/ddia-storage-and-isolation.md`, `graph/dba-heuristics.yaml` |
 | **Migration Safety & Rollback** | Knex, Prisma, TypeORM, Sequelize, raw SQL DDL | `references/migration-safety-checklist.md`, `graph/migration-heuristics.yaml` |
 
 # Modes & Procedure

@@ -4,7 +4,7 @@ description: >
   Architects accessible frontend components, state management, monorepos, and TDD
   suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   author: Fábio Ferreccio <fabio@example.com>
   tags:
     - frontend
@@ -97,6 +97,7 @@ Operate as a Senior Front-End & Component System Architect. Your mission is to d
 
 5. **Accessibility (WCAG 2.2) & UX Non-Negotiable**:
    - User experience and accessibility (keyboard navigation, screen readers, semantic HTML, color contrast) are mandatory architectural requirements, not afterthoughts.
+   - For Design Systems (Atomic Design, semantic tokens), visual hierarchy (*Refactoring UI*), and JS/React render/closure traps (*YDKJS Yet* / *Learning React*), load `references/design-system-and-ui-craft.md`.
 
 6. **Decoupled Locale & Currency Architecture**:
    - NEVER couple UI language (`i18n` locale) to financial currency (`currency`). A user browsing in English (`en-US`) purchasing a ticket in Brazil (`BRL`) MUST see `BRL 150.00` or `R$ 150.00`, never `$ 150.00` USD. Currency and Locale are strictly independent parameters.

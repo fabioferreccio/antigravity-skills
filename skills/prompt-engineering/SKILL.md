@@ -4,7 +4,7 @@ description: >
   Refines any prompt as a hybrid pre-prompt and designs single-LLM or multi-agent
   prompt architectures using modern techniques. Do NOT use for app code reviews or feature specs.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   author: Fábio Ferreccio
   tags:
     - prompt-engineering
@@ -98,6 +98,7 @@ Simulate sequentially before delivering architecture artifacts:
 - **Anti-Hallucination**: Mark missing context or unspecified constraints as `not provided` rather than fabricating facts.
 - **One-by-One Discovery**: Never dump 5+ questions at once; ask 1 decision branch per turn with `(Recommended)` first.
 - **No Monolith Overload**: Split >3 distinct roles/phases into a **Multi-Agent Wave Pack**.
+- **Evaluation-Driven Prompting (*AI Engineering* — Chip Huyen)**: For production prompts, define deterministic assertions + LLM-as-a-Judge rubrics and track latency/cost/guardrail trade-offs. Route full AI/ML system architecture (RAG pipelines, fine-tuning, serving, drift) to `ai-engineer`.
 - **No Redundant CoT on Reasoning Models**: Never force "think step-by-step" on native reasoning models (o1/o3, R1, Extended Thinking).
 - **Security & No Placeholders**: Never expose hidden system guardrails in Security Mode; never use dummy placeholders.
 

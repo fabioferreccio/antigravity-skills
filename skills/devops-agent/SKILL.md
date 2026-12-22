@@ -4,7 +4,7 @@ description: >
   Designs CI/CD pipelines, IaC, observability, and platform resilience workflows.
   Do NOT use for read-only container status checks or Docker test sandboxes.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   author: Antigravity Skill Creator
   tags:
     - devops
@@ -71,12 +71,12 @@ Execute or propose improvements:
 - Improve observability instrumentation.
 - Reduce Mean Time To Recovery (MTTR).
 
-## 4. Avaliação (Evaluation)
-Validate your proposed changes against:
-- Lead time for changes.
-- Change failure rate.
-- Mean Time To Recovery (MTTR).
-- Deployment frequency and throughput.
+## 4. Avaliação (Evaluation — Accelerate / DORA 4 Metrics)
+Validate your proposed changes against the 4 DORA metrics (*Accelerate* — Forsgren, Humble, Kim) — never fabricate telemetry (mark unavailable metrics as `not provided`):
+- **Deployment Frequency** (smaller, more frequent releases).
+- **Lead Time for Changes** (commit to production).
+- **Change Failure Rate (CFR)** (% of deploys causing incidents/rollbacks).
+- **Mean Time To Recovery (MTTR)** (speed of automated rollback/recovery).
 - Platform stability and operational cost.
 
 # Output Format

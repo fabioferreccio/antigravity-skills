@@ -5,7 +5,7 @@ description: >
   Modules principles. Do NOT use for PR bug sweeps, database tuning, or frontend styling.
 compatibility: Requires workspace read access to inspect source modules and dependencies.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Fábio Ferreccio
   tags:
     - architecture
@@ -55,7 +55,7 @@ Always inspect existing project conventions first. Load **only** the reference f
 
 1. **Select Lens & Scope Proportionally:**
    - If no target module is named, scan `git log` churn hotspots first (YAGNI scoping).
-   - **Clean Architecture & Dependency Mode**: Audit layer boundaries, ports/adapters, DIP violations (`graph/dependency-rules.mermaid`), domain invariants, and Saga/Orchestrator needs. Apply the **4-Tier Dependency Matrix** (in-process → merge; local-substitutable → internal seam; remote-owned → Ports & Adapters; true external → injected port).
+   - **Clean Architecture & Dependency Mode**: Audit layer boundaries, ports/adapters, DIP violations (`graph/dependency-rules.mermaid`), domain invariants, and Saga/Orchestrator needs. Apply the **4-Tier Dependency Matrix** (in-process → merge; local-substitutable → internal seam; remote-owned → Ports & Adapters; true external → injected port) and PoEAA/Pragmatic checks (**Domain Model vs. Transaction Script**, **Law of Demeter**, **Tell Don't Ask**, **Orthogonality**).
    - **Deep Modules & Simplification Mode**: Detect shallow pass-through chains (`Controller -> Service -> Manager -> Helper`), information leakage, and tautological mock-heavy tests. Apply the **Deletion Test** (if deleting a module makes complexity vanish, it was pass-through), **Seam Cardinality Rule** (*1 adapter = hypothetical indirection; 2 adapters = real seam*), **Rejected Framings** (*depth ≠ LOC ratio; interface ≠ type signature alone*), and **Replace-Don't-Layer Testing** (delete shallow unit tests once interface tests exist).
    - **Design It Twice (Optional for High-Leverage Interfaces):** Spawn 3–4 parallel fresh-context subagents with contrasting design constraints, compare on depth/locality/seam placement, and deliver an opinionated recommendation.
 2. **Respect Existing Architecture:** Do NOT impose Clean Architecture boilerplate or split simple modules if the codebase follows a simpler idiomatic pattern that already hides complexity well.
