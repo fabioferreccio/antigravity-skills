@@ -1,8 +1,31 @@
 {
   "version": "2.2.0",
-  "generated": "2026-12-19T11:23:39.634Z",
-  "total_skills": 31,
+  "generated": "2026-12-22T12:30:50.529Z",
+  "total_skills": 34,
   "skills": [
+    {
+      "name": "ai-engineer",
+      "version": "1.0.0",
+      "description": "Architects end-to-end AI and ML systems (RAG, evals, fine-tuning, model routing, guardrails, and drift monitoring). Do NOT use for standalone prompt rewriting or CRUD APIs.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "ai-engineering",
+        "llm-systems",
+        "rag",
+        "evals",
+        "machine-learning",
+        "mlops",
+        "guardrails",
+        "fine-tuning"
+      ],
+      "scope": "workspace",
+      "path": "skills/ai-engineer",
+      "security": {
+        "network": false,
+        "filesystem": "read-write",
+        "terminal": "sandboxed"
+      }
+    },
     {
       "name": "ai-onboarding",
       "version": "1.2.0",
@@ -45,7 +68,7 @@
     },
     {
       "name": "backend-architect",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "description": "Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ, and observability. Do NOT use for standalone SQL tuning or frontend architecture.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -120,7 +143,7 @@
     },
     {
       "name": "database-engineering",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Analyzes SQL queries, schema integrity, and database migrations for safety, locks, and rollback. Do NOT use for application code review or backend service design.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -140,8 +163,31 @@
       }
     },
     {
+      "name": "delivery-manager",
+      "version": "1.0.0",
+      "description": "Optimizes software delivery flow, predictability, Kanban/Scrum/PMBOK 7 practices, and DORA metrics. Do NOT use for people management or product discovery.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "delivery-management",
+        "kanban",
+        "agile-metrics",
+        "predictability",
+        "scrum",
+        "pmbok",
+        "dora",
+        "flow"
+      ],
+      "scope": "workspace",
+      "path": "skills/delivery-manager",
+      "security": {
+        "network": false,
+        "filesystem": "read",
+        "terminal": "sandboxed"
+      }
+    },
+    {
       "name": "devops-agent",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Designs CI/CD pipelines, IaC, observability, and platform resilience workflows. Do NOT use for read-only container status checks or Docker test sandboxes.",
       "author": "Antigravity Skill Creator",
       "tags": [
@@ -181,6 +227,28 @@
       }
     },
     {
+      "name": "engineering-manager",
+      "version": "1.0.0",
+      "description": "Guides engineering leadership, 1:1s, career growth, team topologies, and empowered product teams. Do NOT use for sprint flow metrics or code reviews.",
+      "author": "Fábio Ferreccio",
+      "tags": [
+        "engineering-management",
+        "leadership",
+        "team-topologies",
+        "empowered-teams",
+        "career-growth",
+        "hiring",
+        "org-design"
+      ],
+      "scope": "workspace",
+      "path": "skills/engineering-manager",
+      "security": {
+        "network": false,
+        "filesystem": "read",
+        "terminal": "sandboxed"
+      }
+    },
+    {
       "name": "engineering-review",
       "version": "1.3.0",
       "description": "Reviews PRs, hunts bugs, audits AppSec, designs QA strategies, and runs release gates. Do NOT use for active web pentesting or writing PR summaries alone.",
@@ -203,7 +271,7 @@
     },
     {
       "name": "engineering-systems-review",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Evaluates system architecture, ADRs, cross-team patterns, and technical standards. Do NOT use for module refactoring, PR diffs, or database tuning.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -264,7 +332,7 @@
     },
     {
       "name": "feature-specification",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Clarifies ambiguous scope, authors specs and multi-agent plans, and extracts retrospective learnings. Do NOT use for product prioritization or PR code reviews.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -285,7 +353,7 @@
     },
     {
       "name": "frontend-architect",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "description": "Architects accessible frontend components, state management, monorepos, and TDD suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design.",
       "author": "Fábio Ferreccio <fabio@example.com>",
       "tags": [
@@ -435,7 +503,7 @@
     },
     {
       "name": "product-design-ux",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Guides UX discovery, multi-path ideation, navigable code prototyping, and user research synthesis. Do NOT use for React/CSS engineering or print/brand assets.",
       "author": "Fábio Ferreccio",
       "tags": [
@@ -456,14 +524,17 @@
     },
     {
       "name": "product-manager",
-      "version": "1.4.0",
-      "description": "Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans.",
+      "version": "2.0.0",
+      "description": "Guides field discovery, product behavior design, vertical value slicing, SemVer release planning, and engineering handoffs. Do NOT use for code reviews or coding.",
       "author": "Fábio Ferreccio",
       "tags": [
         "product-management",
         "discovery",
+        "field-research",
+        "product-thinking",
+        "semver",
+        "impact-first",
         "prioritization",
-        "strategy",
         "prd",
         "backlog",
         "multi-agent-handoff"
@@ -471,21 +542,23 @@
       "scope": "workspace",
       "path": "skills/product-manager",
       "security": {
-        "network": false,
+        "network": true,
         "filesystem": "read-write",
         "terminal": "sandboxed"
       }
     },
     {
       "name": "prompt-engineering",
-      "version": "1.2.0",
-      "description": "Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with strict I/O contracts. Do NOT use for app code reviews or feature specs.",
+      "version": "1.4.0",
+      "description": "Refines any prompt as a hybrid pre-prompt and designs single-LLM or multi-agent prompt architectures using modern techniques. Do NOT use for app code reviews or feature specs.",
       "author": "Fábio Ferreccio",
       "tags": [
         "prompt-engineering",
+        "pre-prompt",
+        "meta-prompting",
+        "context-engineering",
         "optimization",
         "multi-agent",
-        "orchestration",
         "llm"
       ],
       "scope": "workspace",
@@ -619,7 +692,7 @@
     },
     {
       "name": "software-design-review",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Reviews and refactors software structure using Clean Architecture and Deep Modules principles. Do NOT use for PR bug sweeps, database tuning, or frontend styling.",
       "author": "Fábio Ferreccio",
       "tags": [

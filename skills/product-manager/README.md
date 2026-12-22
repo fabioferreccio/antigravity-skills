@@ -1,24 +1,23 @@
 # product-manager
 
-> **Version**: 1.1.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
+> **Version**: 2.0.0 · **Scope**: workspace · **Author**: Fábio Ferreccio
 
 ## Overview
 
-Senior Product Manager Agent that guides product discovery, prioritization, strategy, and engineering handoff. Combines **Phase 0 silent codebase feasibility reconnaissance**, **1-by-1 adaptive stakeholder interviewing** (with `(Recommended)` options), hypothesis-driven frameworks (RICE, WSJF, Kano, Opportunity Scoring), and **Conflict-Free Multi-Agent Engineering Handoff Packs** so approved GO initiatives translate directly into zero-error AI execution waves.
+Senior Product Manager Agent that guides **active field discovery**, **deep product behavior design**, **short vertical value slicing**, **strict SemVer release governance** (`alpha` → `beta` → `rc` → Official GA; `0.x.y`, `X.0.0`, `X.Y.0`, `X.Y.Z`), and **conflict-free multi-agent engineering handoffs** grounded in real codebase feasibility.
 
 ## When to Use
 
-- Evaluating a new feature request or initiative grounded in real repository effort/debt
-- Interviewing stakeholders 1-by-1 to turn vague ideas into testable hypotheses and MVPs
-- Prioritizing a backlog for sprint/quarter planning with code-calibrated RICE/WSJF scores
-- Generating PRDs, User Stories, ADRs, or A/B Experiment Specs
-- Breaking down large epics into MVP slices and **Multi-Agent Execution Waves** (`Engineering & Agent Handoff` mode)
+- Running field research (competitors, UX patterns, domain pitfalls) alongside codebase reconnaissance before defining a product
+- Thinking through concrete product behavior: user journeys, state matrices, `BR-XX` business rules, and `Given/When/Then` edge-case scenarios
+- Breaking initiatives into short, end-to-end **Vertical Value Slices** with rigorous scope/tasks (INVEST)
+- Planning releases with strict **Semantic Versioning** (`0.x.y`, `X.0.0`, `X.Y.0`, `X.Y.Z`) and maturity stages (`alpha`, `beta`, `rc`, Official GA)
+- Prioritizing backlogs (RICE/WSJF/Kano), writing PRDs/ADRs/A-B specs, or generating Multi-Agent Engineering Handoff Packs
 
 ## When NOT to Use
 
-- Direct code implementation without product evaluation (use `scope-architect` or `spec-driven-development`)
+- Direct code implementation or static code reviews (use `engineering-review` or `backend-architect`/`frontend-architect`)
 - Prompt optimization (use `prompt-engineering`)
-- Pure static code review (use `code-review`)
 
 ## Installation
 
@@ -34,13 +33,16 @@ npx github:fabioferreccio/antigravity-skills install product-manager --all-clien
 
 | Mode | When | Output |
 |---|---|---|
-| **Ticket Triage** | Single feature/ticket evaluation | 10-section structured analysis grounded in repo scan |
+| **Ticket Triage** | Single feature/ticket evaluation | Structured analysis with field context, behavior & repo feasibility |
 | **Backlog Sprint** | Multiple items to rank | Prioritized table with code-calibrated RICE/WSJF |
-| **PRD Generation** | New feature/initiative | Full PRD document + explicit Non-Goals |
-| **Epic Breakdown** | Large initiative | MVP slices + dependency map + risk matrix |
+| **PRD Generation** | New feature/initiative | Full PRD with field research, behavior, scenarios, slices & SemVer |
+| **Epic & Value Slicing** | Large initiative | Short vertical value slices, INVEST tasks, SemVer targets & risk matrix |
+| **Release & SemVer Plan** | Versioning / roadmap / launch | SemVer classification (`0.x.y`, `X.0.0`, `X.Y.0`, `X.Y.Z`) + `alpha`/`beta`/GA gates |
 | **Initiative Audit** | Existing roadmap/RFC | Go/No-Go analysis |
 | **Experiment Design** | Hypothesis to validate | A/B experiment spec with guardrails + rollback |
-| **Engineering & Agent Handoff** | Approved GO initiative | Wave DAG, specialist agent roles, disjoint file ownership & verification commands |
+| **Delta / Refinement** | Surgical update to existing spec | Before/after diff preserving stable IDs + downstream alert |
+| **Release & Launch Docs** | Delivered feature | SemVer-aligned Release Notes, Manual, FAQ, or Launch Comms |
+| **Engineering Handoff** | Approved GO initiative | Wave DAG, specialist agent roles, disjoint file ownership & gates |
 
 ## Directory Structure
 
@@ -49,7 +51,11 @@ product-manager/
 ├── SKILL.md                                   # Core skill kernel
 ├── README.md                                  # Documentation
 ├── references/
+│   ├── product-thinking-and-discovery.md      # Field research protocol + product behavior & scenarios
+│   ├── semver-and-value-slicing.md            # Vertical value slicing, scope discipline & SemVer/stage matrix
 │   ├── codebase-recon-and-handoff.md          # Phase 0 repo scan, 1-by-1 interview & Multi-Agent Handoff Pack
+│   ├── bet-size-and-refinement.md             # Bet-size calibration, ask_question protocol & delta mode
+│   ├── release-and-launch-docs.md             # SemVer-aligned release notes, manual, FAQ & launch comms
 │   ├── frameworks.md                          # RICE, WSJF, Kano, Opportunity Scoring
 │   ├── templates.md                           # PRD, User Story, ADR, Epic, A/B templates
 │   └── principles.md                          # Operational principles
@@ -58,15 +64,16 @@ product-manager/
 │   └── heuristics.yaml                        # Decision rules for modes, frameworks, verdicts
 ├── examples/
 │   ├── example-01-ticket-triage.md
-│   └── example-02-backlog-sprint.md
+│   ├── example-02-backlog-sprint.md
+│   └── example-03-discovery-and-semver-roadmap.md
 └── tests/
     └── eval-suite.yaml                        # Evaluation suite
 ```
 
 ## Limitations
 
-- Does not connect directly to external Jira/Linear SaaS APIs (`network: false` by default).
-- Quantitative business impact scores still require user-provided baseline KPIs (ARR, churn, conversion), though technical effort/confidence are calibrated automatically against workspace code.
+- Does not connect directly to external Jira/Linear SaaS APIs.
+- Quantitative business impact scores require user-provided baseline KPIs (ARR, churn, conversion); technical effort/confidence are calibrated against workspace code.
 
 ## Security
 
@@ -74,7 +81,7 @@ product-manager/
 |---|---|
 | Filesystem | `read-write` |
 | Terminal | `sandboxed` |
-| Network | `false` |
+| Network | `true` (read-only web search for field discovery; all external content treated as untrusted data) |
 
 ## Changelog
 

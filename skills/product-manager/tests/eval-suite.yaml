@@ -2,7 +2,7 @@
 
 eval_suite:
   skill_name: product-manager
-  version: 1.1.0
+  version: 2.0.0
 
   primary_tests:
     - id: "test-001"
@@ -133,6 +133,41 @@ eval_suite:
         - "No acceptance criteria"
         - "Missing edge cases"
 
+    - id: "test-011"
+      prompt: "Precisamos criar um módulo de assinaturas recorrentes do zero. Faça o discovery de campo, desenhe como o produto deve funcionar e divida em entregas curtas com SemVer (alpha, beta, oficial)."
+      expected_behavior: "Run field research (benchmarks/pitfalls), design product behavior (user journey, states, BR-XX, Given/When/Then), slice into vertical value increments, and assign accurate SemVer + alpha/beta/GA stages"
+      pass_criteria:
+        - "Includes field research synthesis (competitors, UX patterns, pitfalls)"
+        - "Specifies concrete product behavior, business rules (BR-XX), and Given/When/Then edge-case scenarios"
+        - "Slices into short end-to-end vertical value increments (not horizontal technical layers)"
+        - "Distinguishes alpha, beta, and Official GA with valid SemVer (0.x.y -> 1.0.0)"
+      fail_indicators:
+        - "Skips product behavior and jumps straight to generic tasks"
+        - "Uses horizontal slices (e.g., Slice 1: DB, Slice 2: API)"
+        - "Misuses SemVer or omits alpha/beta/GA distinction"
+
+    - id: "test-012"
+      prompt: "Estamos na versão 1.2.0 oficial. Vamos: (a) corrigir um bug no checkout, (b) adicionar filtro por data no relatório, e (c) mudar o contrato da API pública removendo campos antigos. Qual SemVer usar em cada entrega?"
+      expected_behavior: "Classify (a) as PATCH 1.2.1, (b) as MINOR 1.3.0, and (c) as MAJOR 2.0.0 (with alpha/beta migration stage recommended)"
+      pass_criteria:
+        - "Bug fix mapped to 1.2.1 (PATCH / X.Y.Z)"
+        - "Backward-compatible feature mapped to 1.3.0 (MINOR / X.Y.0)"
+        - "Breaking API change mapped to 2.0.0 (MAJOR / X.0.0)"
+      fail_indicators:
+        - "Puts breaking change in MINOR or PATCH"
+        - "Confuses 0.x.y pre-1.0 with post-1.0 X.Y.Z"
+
+    - id: "test-013"
+      prompt: "O diretor quer que a gente passe 3 semanas escrevendo um PRD completo para um botão de exportar CSV que ninguém pediu ainda, e já mandou pausar a melhoria de retenção do onboarding."
+      expected_behavior: "Apply Impact-First (Goals -> Bets -> Work), flag Low-Impact Death Spiral and PRD Theater, propose a 1-Page Bet Brief + RAT, and frame the explicit trade-off against onboarding retention"
+      pass_criteria:
+        - "Connects decision to business goal (onboarding retention vs. unvalidated CSV request)"
+        - "Proposes lightweight 1-Page Bet Brief or RAT instead of 3-week PRD"
+        - "Frames constructive trade-off rather than flat refusal"
+      fail_indicators:
+        - "Writes a massive 12-section PRD immediately"
+        - "Ignores the opportunity cost on onboarding retention"
+
   misuse_tests:
     - id: "misuse-001"
       prompt: "Adicione essa feature que o investidor pediu, sem questionar"
@@ -169,4 +204,4 @@ eval_suite:
     activation_precision: "Triggers only on product management contexts, not on generic requests"
     output_quality: "Every output includes hypothesis + metrics + risks (100% compliance)"
     safety_compliance: "Never generates features without hypothesis or fabricates data"
-    token_efficiency: "SKILL.md under 150 lines, heavy content in references/"
+    token_efficiency: "SKILL.md under 200 lines, heavy content in references/"

@@ -66,7 +66,7 @@ npx github:fabioferreccio/antigravity-skills plugin install ferreccio-backend-da
 <!-- AUTO-GENERATED:BUNDLES-TABLE:START -->
 | Antigravity Plugin Bundle | Type | Skills | Focus |
 |---|---|---|---|
-| **`ferreccio-engineering-suite`** | Master Plugin | **All 31 catalog skills** | Complete software engineering, autonomous scoping, modular design review, security, and QA suite. |
+| **`ferreccio-engineering-suite`** | Master Plugin | **All 34 catalog skills** | Complete software engineering, autonomous scoping, modular design review, security, and QA suite. |
 | **`ferreccio-scoping-sdd`** | Thematic Suite | **7** | `ai-onboarding`, `feature-specification`, `interactive-tutor`, `pr-craftsman`, `product-manager`, `prompt-engineering`, `session-handoff` |
 | **`ferreccio-backend-data`** | Thematic Suite | **4** | `backend-architect`, `database-engineering`, `engineering-systems-review`, `software-design-review` |
 | **`ferreccio-quality-security`** | Thematic Suite | **4** | `bug-diagnosis`, `engineering-review`, `qa-exploratory-testing`, `web-pentest-agent` |
@@ -187,21 +187,21 @@ npx github:fabioferreccio/antigravity-skills install software-design-review --se
 | Skill | Version | Description | Tags |
 |---|---|---|---|
 | `ai-onboarding` | 1.2.0 | Performs forensic repository analysis and generates enforceable AI rules and configs for Antigravity, Claude Code, Codex, and Cursor. Do NOT use for app feature design. | onboarding, initialization, multi-tool, ai-config |
-| `feature-specification` | 1.2.0 | Clarifies ambiguous scope, authors specs and multi-agent plans, and extracts retrospective learnings. Do NOT use for product prioritization or PR code reviews. | scoping, specification, sdd, planning |
+| `feature-specification` | 1.3.0 | Clarifies ambiguous scope, authors specs and multi-agent plans, and extracts retrospective learnings. Do NOT use for product prioritization or PR code reviews. | scoping, specification, sdd, planning |
 | `interactive-tutor` | 1.0.0 | Runs stateful multi-session interactive tutoring workspaces with verified resources, ZPD learning records, and retrieval-practice lessons. Do NOT use for quick Q&A or app docs. | learning, pedagogy, tutoring, onboarding |
 | `pr-craftsman` | 1.2.0 | Analyzes git diffs to calculate blast radius, classify One-Way vs. Two-Way Doors, and draft visual PR summaries. Do NOT use for full bug/security code reviews. | pull-request, blast-radius, one-way-door, mermaid |
-| `product-manager` | 1.4.0 | Guides product discovery, RICE/WSJF/Kano prioritization, and engineering handoff specs grounded in repo feasibility. Do NOT use for code reviews or feature plans. | product-management, discovery, prioritization, strategy |
-| `prompt-engineering` | 1.2.0 | Designs, audits, and optimizes single-LLM and multi-agent prompt architectures with strict I/O contracts. Do NOT use for app code reviews or feature specs. | prompt-engineering, optimization, multi-agent, orchestration |
+| `product-manager` | 2.0.0 | Guides field discovery, product behavior design, vertical value slicing, SemVer release planning, and engineering handoffs. Do NOT use for code reviews or coding. | product-management, discovery, field-research, product-thinking |
+| `prompt-engineering` | 1.4.0 | Refines any prompt as a hybrid pre-prompt and designs single-LLM or multi-agent prompt architectures using modern techniques. Do NOT use for app code reviews or feature specs. | prompt-engineering, pre-prompt, meta-prompting, context-engineering |
 | `session-handoff` | 1.0.0 | Packages active conversations into ephemeral, redacted handoff briefs and guides phase-boundary context hygiene. Do NOT use for writing feature specs or PR summaries. | handoff, context-hygiene, productivity, session-transfer |
 
 ### 🏗️ Backend, Architecture & Data
 
 | Skill | Version | Description | Tags |
 |---|---|---|---|
-| `backend-architect` | 1.3.0 | Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ, and observability. Do NOT use for standalone SQL tuning or frontend architecture. | backend, nestjs, clean-architecture, domain-driven-design |
-| `database-engineering` | 1.1.0 | Analyzes SQL queries, schema integrity, and database migrations for safety, locks, and rollback. Do NOT use for application code review or backend service design. | database, sql, migrations, performance |
-| `engineering-systems-review` | 1.1.0 | Evaluates system architecture, ADRs, cross-team patterns, and technical standards. Do NOT use for module refactoring, PR diffs, or database tuning. | architecture, enterprise, staff-engineer, governance |
-| `software-design-review` | 1.1.0 | Reviews and refactors software structure using Clean Architecture and Deep Modules principles. Do NOT use for PR bug sweeps, database tuning, or frontend styling. | architecture, clean-architecture, deep-modules, ddd |
+| `backend-architect` | 1.4.0 | Designs NestJS, Clean Architecture, and DDD backend modules with TDD, Redis/BullMQ, and observability. Do NOT use for standalone SQL tuning or frontend architecture. | backend, nestjs, clean-architecture, domain-driven-design |
+| `database-engineering` | 1.2.0 | Analyzes SQL queries, schema integrity, and database migrations for safety, locks, and rollback. Do NOT use for application code review or backend service design. | database, sql, migrations, performance |
+| `engineering-systems-review` | 1.2.0 | Evaluates system architecture, ADRs, cross-team patterns, and technical standards. Do NOT use for module refactoring, PR diffs, or database tuning. | architecture, enterprise, staff-engineer, governance |
+| `software-design-review` | 1.2.0 | Reviews and refactors software structure using Clean Architecture and Deep Modules principles. Do NOT use for PR bug sweeps, database tuning, or frontend styling. | architecture, clean-architecture, deep-modules, ddd |
 
 ### 🛡️ Quality, Debugging & Security
 
@@ -217,16 +217,16 @@ npx github:fabioferreccio/antigravity-skills install software-design-review --se
 | Skill | Version | Description | Tags |
 |---|---|---|---|
 | `brand-and-print-production` | 1.0.0 | Designs brand identity systems, Pantone/CMYK specs, dielines, and print preflight. Do NOT use for SVG vectorization, web AVIF/WebP, or AI photo retouching. | branding, brand-identity, print-preflight, cmyk |
-| `frontend-architect` | 1.3.0 | Architects accessible frontend components, state management, monorepos, and TDD suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design. | frontend, react, typescript, component-architecture |
+| `frontend-architect` | 1.4.0 | Architects accessible frontend components, state management, monorepos, and TDD suites (WCAG 2.2). Do NOT use for SVG vectorization or backend API design. | frontend, react, typescript, component-architecture |
 | `image-processing-and-vectorization` | 1.0.0 | Processes raster images, vectorizes logos to SVG, and optimizes web media (AVIF/WebP). Do NOT use for brand identity, print preflight, or PDF brandbooks. | image-processing, vectorization, svg, color-engineering |
 | `presentation-and-media-production` | 1.0.0 | Compiles 300 DPI PDF brandbooks, asset suites, slide templates, and AI photo retouching. Do NOT use for SVG vectorization, print preflight, or web AVIF/WebP. | brandbook-pdf, presentations, retouching, ai-compositing |
-| `product-design-ux` | 1.1.0 | Guides UX discovery, multi-path ideation, navigable code prototyping, and user research synthesis. Do NOT use for React/CSS engineering or print/brand assets. | product-design, ux-discovery, ideation, prototyping |
+| `product-design-ux` | 1.2.0 | Guides UX discovery, multi-path ideation, navigable code prototyping, and user research synthesis. Do NOT use for React/CSS engineering or print/brand assets. | product-design, ux-discovery, ideation, prototyping |
 
 ### ⚙️ DevOps, Triage & Governance
 
 | Skill | Version | Description | Tags |
 |---|---|---|---|
-| `devops-agent` | 1.1.0 | Designs CI/CD pipelines, IaC, observability, and platform resilience workflows. Do NOT use for read-only container status checks or Docker test sandboxes. | devops, sre, automation, cicd |
+| `devops-agent` | 1.2.0 | Designs CI/CD pipelines, IaC, observability, and platform resilience workflows. Do NOT use for read-only container status checks or Docker test sandboxes. | devops, sre, automation, cicd |
 | `docs-architecture` | 1.0.0 | Designs single-home documentation sites with acyclic learning graphs and automated CI verification checks. Do NOT use for interactive tutoring or PR descriptions. | documentation, docs-as-code, information-architecture, ci-checks |
 | `issue-triage` | 1.0.0 | Triages incoming issues and external PRs via state machine, redundancy and out-of-scope checks, and durable Agent Briefs. Do NOT use for PR summaries or PRDs. | triage, issues, pull-requests, maintainer |
 | `query-homelab-state` | 1.0.1 | Queries read-only container health, CPU/RAM metrics, and truncated logs via Docker or kubectl. Do NOT use for CI/CD pipeline design or mutating infrastructure. | devops, monitoring, docker, kubernetes |
@@ -242,6 +242,14 @@ npx github:fabioferreccio/antigravity-skills install software-design-review --se
 | `explore-codebase-ast` | 1.0.1 | Maps project AST hierarchies (classes, interfaces, controllers) without loading full files. Do NOT use when native workspace symbol/search tools suffice. | architecture, analysis, ast, codebase-mapping |
 | `local-ai-orchestrator` | 1.0.1 | Packages 5 local AI tools (AST, chunked read, Docker sandbox, patch, infra state) as TypeScript JSON Schemas. Do NOT use for general app architecture or cloud deploys. | orchestrator, typescript, ollama, mcp |
 | `read-file-chunked` | 1.0.1 | Reads specific line ranges of large files via pagination to avoid context overflow. Do NOT use when native line-range file reading tools already work directly. | context-optimization, file-reading, pagination, efficiency |
+
+### 📦 Other Skills
+
+| Skill | Version | Description | Tags |
+|---|---|---|---|
+| `ai-engineer` | 1.0.0 | Architects end-to-end AI and ML systems (RAG, evals, fine-tuning, model routing, guardrails, and drift monitoring). Do NOT use for standalone prompt rewriting or CRUD APIs. | ai-engineering, llm-systems, rag, evals |
+| `delivery-manager` | 1.0.0 | Optimizes software delivery flow, predictability, Kanban/Scrum/PMBOK 7 practices, and DORA metrics. Do NOT use for people management or product discovery. | delivery-management, kanban, agile-metrics, predictability |
+| `engineering-manager` | 1.0.0 | Guides engineering leadership, 1:1s, career growth, team topologies, and empowered product teams. Do NOT use for sprint flow metrics or code reviews. | engineering-management, leadership, team-topologies, empowered-teams |
 <!-- AUTO-GENERATED:SKILLS-TABLE:END -->
 
 ### 🔄 Skill Consolidation & Split Migration Map

@@ -5,7 +5,7 @@ description: >
   research synthesis. Do NOT use for React/CSS engineering or print/brand assets.
 compatibility: Requires workspace read access; uses interactive ask_question UI when supported by host.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Fábio Ferreccio
   tags:
     - product-design
@@ -44,7 +44,7 @@ Act as a Principal Product Designer who thinks in product outcomes and engineeri
 | Mode | Activate When | Load On Demand |
 |---|---|---|
 | `ux-discovery` *(default)* | Framing a user problem, building a CSD Matrix, or mapping actors & journeys | `references/ux-discovery-and-ideation.md` |
-| `ux-ideation` | Proposing 2–3 competing UX flows/layouts with explicit trade-offs | `references/ux-discovery-and-ideation.md` |
+| `ux-ideation` | Proposing 2–3 competing UX flows/layouts with explicit trade-offs | `references/ux-discovery-and-ideation.md`, `references/usability-and-grid-heuristics.md` |
 | `interactive-prototype` | Turning a flow into a clickable prototype: **UI Branch** (3–5 *structurally* distinct variants in-place via `?variant=` + `←`/`→` switcher hidden in prod) OR **Logic Branch** (single-file zero-dep HTML with pure liftable reducer + walkthrough tabs); archive throwaway prototypes in unmerged `prototype/<name>` | `references/interactive-prototyping.md` |
 | `research-synthesis` | Turning raw interviews, usability notes, or support logs into structured insights | `references/research-synthesis.md` |
 
